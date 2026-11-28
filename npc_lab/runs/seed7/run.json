@@ -1,0 +1,10405 @@
+{
+ "seed": 7,
+ "ticks": 240,
+ "probe": {
+  "asked": 8,
+  "got": 1,
+  "ids": [
+   "agent_20261128_015300",
+   "agent_20261128_015300",
+   "agent_20261128_015300",
+   "agent_20261128_015300",
+   "agent_20261128_015300",
+   "agent_20261128_015300",
+   "agent_20261128_015300",
+   "agent_20261128_015300"
+  ],
+  "unique_ids": 1,
+  "step_keys": [
+   "act",
+   "decide",
+   "observe",
+   "reflect",
+   "reflection",
+   "status",
+   "thought"
+  ],
+  "step_has_action": false,
+  "step_act_action": "wander"
+ },
+ "cast": [
+  {
+   "id": "npc_00_kit",
+   "name": "Kit",
+   "genome": "7f8133eac3dc33b85713b90af7d3d95d96f2ce8c901c2080d03b4287a0f1d79f",
+   "personality": {
+    "curiosity": 0.519,
+    "sociability": 0.335,
+    "energy": 0.754
+   },
+   "memories": 0,
+   "relationships": 0,
+   "tried_to_talk": 0,
+   "colors": {
+    "shirt": [
+     180,
+     216,
+     37
+    ],
+    "hair": [
+     84,
+     52,
+     30
+    ]
+   }
+  },
+  {
+   "id": "npc_01_cleo",
+   "name": "Cleo",
+   "genome": "0395f4296a27124047c82236293c686daa07a7f56b435220c6e5fa89ef291f2c",
+   "personality": {
+    "curiosity": 0.342,
+    "sociability": 0.354,
+    "energy": 0.712
+   },
+   "memories": 0,
+   "relationships": 0,
+   "tried_to_talk": 0,
+   "colors": {
+    "shirt": [
+     216,
+     87,
+     120
+    ],
+    "hair": [
+     120,
+     120,
+     130
+    ]
+   }
+  },
+  {
+   "id": "npc_02_greta",
+   "name": "Greta",
+   "genome": "6186658270b9cd94908782f405586ab8ea9a7d7e7a0766563084c4a3db129e4b",
+   "personality": {
+    "curiosity": 0.434,
+    "sociability": 0.676,
+    "energy": 0.974
+   },
+   "memories": 0,
+   "relationships": 0,
+   "tried_to_talk": 78,
+   "colors": {
+    "shirt": [
+     64,
+     216,
+     121
+    ],
+    "hair": [
+     235,
+     235,
+     225
+    ]
+   }
+  },
+  {
+   "id": "npc_03_pia",
+   "name": "Pia",
+   "genome": "5a34c9626ae467702efb4beec5be2f7b4cfe0f4a3af2b3e13e00fbb23f8df3de",
+   "personality": {
+    "curiosity": 0.886,
+    "sociability": 0.328,
+    "energy": 0.929
+   },
+   "memories": 0,
+   "relationships": 0,
+   "tried_to_talk": 0,
+   "colors": {
+    "shirt": [
+     177,
+     72,
+     216
+    ],
+    "hair": [
+     170,
+     60,
+     40
+    ]
+   }
+  },
+  {
+   "id": "npc_04_ada",
+   "name": "Ada",
+   "genome": "3147360340ac14acefa0f37011803def2130ef46d93b141c9359285c17106d70",
+   "personality": {
+    "curiosity": 0.371,
+    "sociability": 0.485,
+    "energy": 0.908
+   },
+   "memories": 0,
+   "relationships": 0,
+   "tried_to_talk": 0,
+   "colors": {
+    "shirt": [
+     184,
+     216,
+     96
+    ],
+    "hair": [
+     60,
+     70,
+     130
+    ]
+   }
+  },
+  {
+   "id": "npc_05_bram",
+   "name": "Bram",
+   "genome": "425a5f7930368ff34aea0c04cf59fe9b14282ed589c7ba85d735b69e9ea0d08a",
+   "personality": {
+    "curiosity": 0.683,
+    "sociability": 0.523,
+    "energy": 0.774
+   },
+   "memories": 0,
+   "relationships": 0,
+   "tried_to_talk": 0,
+   "colors": {
+    "shirt": [
+     66,
+     216,
+     101
+    ],
+    "hair": [
+     150,
+     96,
+     40
+    ]
+   }
+  },
+  {
+   "id": "npc_06_ines",
+   "name": "Ines",
+   "genome": "f8cdb783f65fa17b36de33f996516d729bf9248b02b0e445365547c9da1e4d47",
+   "personality": {
+    "curiosity": 0.424,
+    "sociability": 0.708,
+    "energy": 0.714
+   },
+   "memories": 0,
+   "relationships": 0,
+   "tried_to_talk": 68,
+   "colors": {
+    "shirt": [
+     110,
+     64,
+     216
+    ],
+    "hair": [
+     120,
+     120,
+     130
+    ]
+   }
+  },
+  {
+   "id": "npc_07_moss",
+   "name": "Moss",
+   "genome": "c6ebab5b2afc8bb91cf9001f3fbaf06fab7343fdc9f95159e1887cfa024cca1b",
+   "personality": {
+    "curiosity": 0.572,
+    "sociability": 0.48,
+    "energy": 0.897
+   },
+   "memories": 0,
+   "relationships": 0,
+   "tried_to_talk": 0,
+   "colors": {
+    "shirt": [
+     77,
+     74,
+     216
+    ],
+    "hair": [
+     214,
+     170,
+     80
+    ]
+   }
+  }
+ ],
+ "frames": [
+  {
+   "npc_00_kit": [
+    3.75,
+    43.36,
+    null
+   ],
+   "npc_01_cleo": [
+    82.69,
+    12.38,
+    null
+   ],
+   "npc_02_greta": [
+    57.71,
+    39.67,
+    null
+   ],
+   "npc_03_pia": [
+    28.96,
+    14.43,
+    null
+   ],
+   "npc_04_ada": [
+    18.07,
+    58.16,
+    null
+   ],
+   "npc_05_bram": [
+    6.28,
+    5.96,
+    null
+   ],
+   "npc_06_ines": [
+    31.41,
+    58.56,
+    null
+   ],
+   "npc_07_moss": [
+    69.9,
+    24.41,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    4.49,
+    43.62,
+    null
+   ],
+   "npc_01_cleo": [
+    80.56,
+    17.18,
+    null
+   ],
+   "npc_02_greta": [
+    54.23,
+    39.56,
+    null
+   ],
+   "npc_03_pia": [
+    29.69,
+    18.18,
+    null
+   ],
+   "npc_04_ada": [
+    19.02,
+    58.96,
+    null
+   ],
+   "npc_05_bram": [
+    6.02,
+    7.6,
+    null
+   ],
+   "npc_06_ines": [
+    36.35,
+    61.78,
+    null
+   ],
+   "npc_07_moss": [
+    71.59,
+    19.64,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    0.66,
+    39.21,
+    null
+   ],
+   "npc_01_cleo": [
+    78.04,
+    16.09,
+    null
+   ],
+   "npc_02_greta": [
+    54.72,
+    43.39,
+    null
+   ],
+   "npc_03_pia": [
+    28.84,
+    16.77,
+    null
+   ],
+   "npc_04_ada": [
+    15.53,
+    55.72,
+    null
+   ],
+   "npc_05_bram": [
+    6.91,
+    5.23,
+    null
+   ],
+   "npc_06_ines": [
+    37.01,
+    66.31,
+    null
+   ],
+   "npc_07_moss": [
+    72.76,
+    21.4,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    3.46,
+    42.95,
+    null
+   ],
+   "npc_01_cleo": [
+    77.03,
+    12.13,
+    null
+   ],
+   "npc_02_greta": [
+    54.72,
+    43.39,
+    null
+   ],
+   "npc_03_pia": [
+    24.37,
+    11.77,
+    null
+   ],
+   "npc_04_ada": [
+    14.16,
+    50.98,
+    null
+   ],
+   "npc_05_bram": [
+    12.41,
+    14.08,
+    null
+   ],
+   "npc_06_ines": [
+    41.94,
+    65.97,
+    null
+   ],
+   "npc_07_moss": [
+    68.78,
+    19.82,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    0.08,
+    38.18,
+    null
+   ],
+   "npc_01_cleo": [
+    73.5,
+    12.56,
+    null
+   ],
+   "npc_02_greta": [
+    58.36,
+    45.35,
+    null
+   ],
+   "npc_03_pia": [
+    40.22,
+    24.22,
+    null
+   ],
+   "npc_04_ada": [
+    11.39,
+    54.09,
+    null
+   ],
+   "npc_05_bram": [
+    15.59,
+    16.48,
+    null
+   ],
+   "npc_06_ines": [
+    37.23,
+    61.25,
+    null
+   ],
+   "npc_07_moss": [
+    70.71,
+    24.39,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    4.96,
+    42.73,
+    null
+   ],
+   "npc_01_cleo": [
+    70.77,
+    9.53,
+    null
+   ],
+   "npc_02_greta": [
+    61.76,
+    45.15,
+    null
+   ],
+   "npc_03_pia": [
+    47.97,
+    44.25,
+    null
+   ],
+   "npc_04_ada": [
+    11.17,
+    50.88,
+    null
+   ],
+   "npc_05_bram": [
+    20.31,
+    15.44,
+    null
+   ],
+   "npc_06_ines": [
+    33.93,
+    57.52,
+    null
+   ],
+   "npc_07_moss": [
+    73.77,
+    20.85,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    6.53,
+    41.24,
+    null
+   ],
+   "npc_01_cleo": [
+    65.91,
+    14.23,
+    null
+   ],
+   "npc_02_greta": [
+    61.1,
+    48.87,
+    null
+   ],
+   "npc_03_pia": [
+    45.9,
+    41.65,
+    null
+   ],
+   "npc_04_ada": [
+    10.36,
+    47.19,
+    null
+   ],
+   "npc_05_bram": [
+    21.14,
+    19.48,
+    null
+   ],
+   "npc_06_ines": [
+    34.25,
+    57.75,
+    null
+   ],
+   "npc_07_moss": [
+    70.61,
+    15.89,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    6.27,
+    43.49,
+    null
+   ],
+   "npc_01_cleo": [
+    66.09,
+    14.79,
+    null
+   ],
+   "npc_02_greta": [
+    58.59,
+    46.63,
+    null
+   ],
+   "npc_03_pia": [
+    48.5,
+    45.78,
+    null
+   ],
+   "npc_04_ada": [
+    10.42,
+    47.31,
+    null
+   ],
+   "npc_05_bram": [
+    20.92,
+    23.9,
+    null
+   ],
+   "npc_06_ines": [
+    31.84,
+    58.35,
+    null
+   ],
+   "npc_07_moss": [
+    66.98,
+    12.11,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    3.67,
+    39.22,
+    null
+   ],
+   "npc_01_cleo": [
+    70.06,
+    11.33,
+    null
+   ],
+   "npc_02_greta": [
+    58.59,
+    46.63,
+    null
+   ],
+   "npc_03_pia": [
+    53.02,
+    44.76,
+    null
+   ],
+   "npc_04_ada": [
+    13.74,
+    43.92,
+    null
+   ],
+   "npc_05_bram": [
+    17.88,
+    22.08,
+    null
+   ],
+   "npc_06_ines": [
+    30.69,
+    58.52,
+    null
+   ],
+   "npc_07_moss": [
+    63.1,
+    16.29,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    0,
+    36.94,
+    null
+   ],
+   "npc_01_cleo": [
+    72.62,
+    14.53,
+    null
+   ],
+   "npc_02_greta": [
+    57.64,
+    47.0,
+    null
+   ],
+   "npc_03_pia": [
+    50.81,
+    47.75,
+    null
+   ],
+   "npc_04_ada": [
+    11.43,
+    39.09,
+    null
+   ],
+   "npc_05_bram": [
+    15.1,
+    19.73,
+    null
+   ],
+   "npc_06_ines": [
+    26.12,
+    60.62,
+    null
+   ],
+   "npc_07_moss": [
+    60.72,
+    13.1,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    0.31,
+    34.0,
+    null
+   ],
+   "npc_01_cleo": [
+    70.32,
+    17.57,
+    null
+   ],
+   "npc_02_greta": [
+    57.64,
+    47.0,
+    null
+   ],
+   "npc_03_pia": [
+    48.27,
+    47.22,
+    null
+   ],
+   "npc_04_ada": [
+    13.0,
+    39.55,
+    null
+   ],
+   "npc_05_bram": [
+    12.25,
+    17.02,
+    null
+   ],
+   "npc_06_ines": [
+    22.52,
+    65.51,
+    null
+   ],
+   "npc_07_moss": [
+    55.87,
+    14.36,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    0,
+    35.65,
+    null
+   ],
+   "npc_01_cleo": [
+    75.03,
+    18.56,
+    null
+   ],
+   "npc_02_greta": [
+    57.64,
+    47.0,
+    null
+   ],
+   "npc_03_pia": [
+    48.74,
+    44.67,
+    null
+   ],
+   "npc_04_ada": [
+    11.56,
+    34.56,
+    null
+   ],
+   "npc_05_bram": [
+    9.26,
+    17.07,
+    null
+   ],
+   "npc_06_ines": [
+    22.52,
+    65.51,
+    null
+   ],
+   "npc_07_moss": [
+    51.09,
+    12.4,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    0.29,
+    38.15,
+    null
+   ],
+   "npc_01_cleo": [
+    78.82,
+    17.45,
+    null
+   ],
+   "npc_02_greta": [
+    57.64,
+    47.0,
+    null
+   ],
+   "npc_03_pia": [
+    59.18,
+    58.03,
+    null
+   ],
+   "npc_04_ada": [
+    14.68,
+    30.95,
+    null
+   ],
+   "npc_05_bram": [
+    12.31,
+    20.33,
+    null
+   ],
+   "npc_06_ines": [
+    24.45,
+    62.81,
+    null
+   ],
+   "npc_07_moss": [
+    49.7,
+    8.45,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    1.57,
+    39.42,
+    null
+   ],
+   "npc_01_cleo": [
+    73.86,
+    20.43,
+    null
+   ],
+   "npc_02_greta": [
+    59.24,
+    42.66,
+    null
+   ],
+   "npc_03_pia": [
+    49.39,
+    62.5,
+    null
+   ],
+   "npc_04_ada": [
+    19.44,
+    30.89,
+    null
+   ],
+   "npc_05_bram": [
+    14.98,
+    21.5,
+    null
+   ],
+   "npc_06_ines": [
+    24.45,
+    62.81,
+    null
+   ],
+   "npc_07_moss": [
+    47.74,
+    9.13,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    0,
+    41.14,
+    null
+   ],
+   "npc_01_cleo": [
+    71.77,
+    20.59,
+    null
+   ],
+   "npc_02_greta": [
+    59.24,
+    42.66,
+    null
+   ],
+   "npc_03_pia": [
+    53.75,
+    57.67,
+    null
+   ],
+   "npc_04_ada": [
+    24.12,
+    30.39,
+    null
+   ],
+   "npc_05_bram": [
+    12.09,
+    22.32,
+    null
+   ],
+   "npc_06_ines": [
+    20.78,
+    66.01,
+    null
+   ],
+   "npc_07_moss": [
+    49.78,
+    6.44,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    0,
+    36.17,
+    null
+   ],
+   "npc_01_cleo": [
+    69.79,
+    17.0,
+    null
+   ],
+   "npc_02_greta": [
+    54.26,
+    45.17,
+    null
+   ],
+   "npc_03_pia": [
+    55.88,
+    61.69,
+    null
+   ],
+   "npc_04_ada": [
+    23.05,
+    35.38,
+    null
+   ],
+   "npc_05_bram": [
+    9.84,
+    17.8,
+    null
+   ],
+   "npc_06_ines": [
+    20.78,
+    66.01,
+    null
+   ],
+   "npc_07_moss": [
+    47.43,
+    6.55,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    4.56,
+    40.02,
+    null
+   ],
+   "npc_01_cleo": [
+    73.92,
+    21.41,
+    null
+   ],
+   "npc_02_greta": [
+    54.26,
+    45.17,
+    null
+   ],
+   "npc_03_pia": [
+    57.33,
+    59.55,
+    null
+   ],
+   "npc_04_ada": [
+    19.33,
+    35.1,
+    null
+   ],
+   "npc_05_bram": [
+    14.6,
+    15.4,
+    null
+   ],
+   "npc_06_ines": [
+    19.72,
+    62.69,
+    null
+   ],
+   "npc_07_moss": [
+    51.49,
+    6.52,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    9.53,
+    39.52,
+    null
+   ],
+   "npc_01_cleo": [
+    69.83,
+    19.83,
+    null
+   ],
+   "npc_02_greta": [
+    54.26,
+    45.17,
+    null
+   ],
+   "npc_03_pia": [
+    56.46,
+    58.69,
+    null
+   ],
+   "npc_04_ada": [
+    17.71,
+    30.72,
+    null
+   ],
+   "npc_05_bram": [
+    25.32,
+    29.67,
+    null
+   ],
+   "npc_06_ines": [
+    19.72,
+    62.69,
+    null
+   ],
+   "npc_07_moss": [
+    50.95,
+    11.06,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    4.74,
+    34.84,
+    null
+   ],
+   "npc_01_cleo": [
+    69.56,
+    20.7,
+    null
+   ],
+   "npc_02_greta": [
+    57.51,
+    48.72,
+    null
+   ],
+   "npc_03_pia": [
+    44.15,
+    56.75,
+    null
+   ],
+   "npc_04_ada": [
+    19.92,
+    32.19,
+    null
+   ],
+   "npc_05_bram": [
+    20.72,
+    32.49,
+    null
+   ],
+   "npc_06_ines": [
+    17.76,
+    58.96,
+    null
+   ],
+   "npc_07_moss": [
+    52.94,
+    7.18,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    5.57,
+    33.72,
+    null
+   ],
+   "npc_01_cleo": [
+    64.66,
+    18.71,
+    null
+   ],
+   "npc_02_greta": [
+    61.35,
+    48.48,
+    null
+   ],
+   "npc_03_pia": [
+    46.2,
+    54.83,
+    null
+   ],
+   "npc_04_ada": [
+    21.67,
+    31.39,
+    null
+   ],
+   "npc_05_bram": [
+    17.99,
+    27.83,
+    null
+   ],
+   "npc_06_ines": [
+    14.74,
+    61.94,
+    null
+   ],
+   "npc_07_moss": [
+    49.99,
+    11.88,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    2.88,
+    30.93,
+    null
+   ],
+   "npc_01_cleo": [
+    69.18,
+    18.67,
+    null
+   ],
+   "npc_02_greta": [
+    63.0,
+    52.96,
+    null
+   ],
+   "npc_03_pia": [
+    50.94,
+    51.25,
+    null
+   ],
+   "npc_04_ada": [
+    20.6,
+    35.37,
+    null
+   ],
+   "npc_05_bram": [
+    22.3,
+    26.13,
+    null
+   ],
+   "npc_06_ines": [
+    10.06,
+    63.58,
+    null
+   ],
+   "npc_07_moss": [
+    48.31,
+    8.57,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    1.4,
+    35.49,
+    null
+   ],
+   "npc_01_cleo": [
+    66.26,
+    17.24,
+    null
+   ],
+   "npc_02_greta": [
+    58.49,
+    52.7,
+    null
+   ],
+   "npc_03_pia": [
+    46.58,
+    62.78,
+    null
+   ],
+   "npc_04_ada": [
+    23.72,
+    38.04,
+    null
+   ],
+   "npc_05_bram": [
+    43.21,
+    26.0,
+    null
+   ],
+   "npc_06_ines": [
+    7.78,
+    68.16,
+    null
+   ],
+   "npc_07_moss": [
+    50.47,
+    6.74,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    4.66,
+    31.56,
+    null
+   ],
+   "npc_01_cleo": [
+    69.02,
+    20.14,
+    null
+   ],
+   "npc_02_greta": [
+    58.49,
+    52.7,
+    null
+   ],
+   "npc_03_pia": [
+    44.86,
+    60.98,
+    null
+   ],
+   "npc_04_ada": [
+    19.51,
+    35.01,
+    null
+   ],
+   "npc_05_bram": [
+    31.27,
+    34.78,
+    null
+   ],
+   "npc_06_ines": [
+    12.66,
+    65.81,
+    null
+   ],
+   "npc_07_moss": [
+    50.46,
+    8.84,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    3.82,
+    32.76,
+    null
+   ],
+   "npc_01_cleo": [
+    72.49,
+    21.78,
+    null
+   ],
+   "npc_02_greta": [
+    58.49,
+    52.7,
+    null
+   ],
+   "npc_03_pia": [
+    41.85,
+    58.45,
+    null
+   ],
+   "npc_04_ada": [
+    23.35,
+    35.8,
+    null
+   ],
+   "npc_05_bram": [
+    31.34,
+    32.09,
+    null
+   ],
+   "npc_06_ines": [
+    8.68,
+    65.55,
+    null
+   ],
+   "npc_07_moss": [
+    54.6,
+    4.24,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    0.72,
+    37.49,
+    null
+   ],
+   "npc_01_cleo": [
+    71.21,
+    25.44,
+    null
+   ],
+   "npc_02_greta": [
+    62.95,
+    48.76,
+    null
+   ],
+   "npc_03_pia": [
+    40.54,
+    54.87,
+    null
+   ],
+   "npc_04_ada": [
+    24.35,
+    37.31,
+    null
+   ],
+   "npc_05_bram": [
+    28.19,
+    30.21,
+    null
+   ],
+   "npc_06_ines": [
+    4.31,
+    61.57,
+    null
+   ],
+   "npc_07_moss": [
+    55.99,
+    0.15,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    0,
+    35.33,
+    null
+   ],
+   "npc_01_cleo": [
+    69.34,
+    26.11,
+    null
+   ],
+   "npc_02_greta": [
+    67.92,
+    47.39,
+    null
+   ],
+   "npc_03_pia": [
+    35.6,
+    58.88,
+    null
+   ],
+   "npc_04_ada": [
+    23.41,
+    41.14,
+    null
+   ],
+   "npc_05_bram": [
+    36.28,
+    40.37,
+    null
+   ],
+   "npc_06_ines": [
+    3.02,
+    61.61,
+    null
+   ],
+   "npc_07_moss": [
+    56.2,
+    4.41,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    3.05,
+    40.0,
+    null
+   ],
+   "npc_01_cleo": [
+    73.77,
+    30.86,
+    null
+   ],
+   "npc_02_greta": [
+    66.8,
+    51.44,
+    null
+   ],
+   "npc_03_pia": [
+    48.5,
+    47.88,
+    null
+   ],
+   "npc_04_ada": [
+    26.7,
+    37.97,
+    null
+   ],
+   "npc_05_bram": [
+    35.12,
+    36.6,
+    null
+   ],
+   "npc_06_ines": [
+    0,
+    62.24,
+    null
+   ],
+   "npc_07_moss": [
+    59.59,
+    0.58,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    4.32,
+    38.06,
+    null
+   ],
+   "npc_01_cleo": [
+    73.03,
+    32.45,
+    null
+   ],
+   "npc_02_greta": [
+    66.8,
+    51.44,
+    null
+   ],
+   "npc_03_pia": [
+    51.13,
+    50.68,
+    null
+   ],
+   "npc_04_ada": [
+    26.43,
+    34.04,
+    null
+   ],
+   "npc_05_bram": [
+    37.84,
+    40.92,
+    null
+   ],
+   "npc_06_ines": [
+    0,
+    62.24,
+    null
+   ],
+   "npc_07_moss": [
+    59.7,
+    0,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    8.83,
+    34.42,
+    null
+   ],
+   "npc_01_cleo": [
+    75.35,
+    35.6,
+    null
+   ],
+   "npc_02_greta": [
+    71.36,
+    55.6,
+    null
+   ],
+   "npc_03_pia": [
+    46.79,
+    49.19,
+    null
+   ],
+   "npc_04_ada": [
+    30.4,
+    31.79,
+    null
+   ],
+   "npc_05_bram": [
+    42.04,
+    38.01,
+    null
+   ],
+   "npc_06_ines": [
+    0,
+    59.06,
+    null
+   ],
+   "npc_07_moss": [
+    61.5,
+    3.95,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    4.98,
+    34.73,
+    null
+   ],
+   "npc_01_cleo": [
+    79.08,
+    36.15,
+    null
+   ],
+   "npc_02_greta": [
+    71.36,
+    55.6,
+    null
+   ],
+   "npc_03_pia": [
+    49.76,
+    46.84,
+    null
+   ],
+   "npc_04_ada": [
+    29.0,
+    34.44,
+    null
+   ],
+   "npc_05_bram": [
+    37.52,
+    41.21,
+    null
+   ],
+   "npc_06_ines": [
+    0.86,
+    60.69,
+    null
+   ],
+   "npc_07_moss": [
+    57.99,
+    5.11,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    8.93,
+    31.05,
+    null
+   ],
+   "npc_01_cleo": [
+    74.3,
+    31.18,
+    null
+   ],
+   "npc_02_greta": [
+    68.61,
+    56.43,
+    null
+   ],
+   "npc_03_pia": [
+    49.51,
+    43.18,
+    null
+   ],
+   "npc_04_ada": [
+    25.49,
+    30.4,
+    null
+   ],
+   "npc_05_bram": [
+    36.54,
+    38.85,
+    null
+   ],
+   "npc_06_ines": [
+    0,
+    62.15,
+    null
+   ],
+   "npc_07_moss": [
+    60.33,
+    2.6,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    9.25,
+    30.11,
+    null
+   ],
+   "npc_01_cleo": [
+    77.09,
+    26.3,
+    null
+   ],
+   "npc_02_greta": [
+    68.61,
+    56.43,
+    null
+   ],
+   "npc_03_pia": [
+    50.93,
+    46.32,
+    null
+   ],
+   "npc_04_ada": [
+    23.5,
+    25.88,
+    null
+   ],
+   "npc_05_bram": [
+    31.6,
+    42.29,
+    null
+   ],
+   "npc_06_ines": [
+    0,
+    59.41,
+    null
+   ],
+   "npc_07_moss": [
+    55.72,
+    0.95,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    12.7,
+    32.22,
+    null
+   ],
+   "npc_01_cleo": [
+    76.45,
+    29.19,
+    null
+   ],
+   "npc_02_greta": [
+    73.26,
+    53.6,
+    null
+   ],
+   "npc_03_pia": [
+    47.96,
+    42.91,
+    null
+   ],
+   "npc_04_ada": [
+    22.38,
+    26.89,
+    null
+   ],
+   "npc_05_bram": [
+    36.42,
+    45.71,
+    null
+   ],
+   "npc_06_ines": [
+    0,
+    54.67,
+    null
+   ],
+   "npc_07_moss": [
+    59.56,
+    3.85,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    13.35,
+    28.94,
+    null
+   ],
+   "npc_01_cleo": [
+    77.67,
+    25.8,
+    null
+   ],
+   "npc_02_greta": [
+    73.26,
+    53.6,
+    null
+   ],
+   "npc_03_pia": [
+    35.6,
+    31.44,
+    null
+   ],
+   "npc_04_ada": [
+    19.38,
+    31.44,
+    null
+   ],
+   "npc_05_bram": [
+    38.98,
+    47.82,
+    null
+   ],
+   "npc_06_ines": [
+    0,
+    54.67,
+    null
+   ],
+   "npc_07_moss": [
+    63.67,
+    6.38,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    14.68,
+    28.71,
+    null
+   ],
+   "npc_01_cleo": [
+    79.13,
+    23.75,
+    null
+   ],
+   "npc_02_greta": [
+    77.56,
+    49.09,
+    null
+   ],
+   "npc_03_pia": [
+    36.62,
+    31.2,
+    null
+   ],
+   "npc_04_ada": [
+    22.27,
+    26.75,
+    null
+   ],
+   "npc_05_bram": [
+    34.46,
+    48.48,
+    null
+   ],
+   "npc_06_ines": [
+    0,
+    54.03,
+    null
+   ],
+   "npc_07_moss": [
+    66.18,
+    1.92,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    16.63,
+    31.96,
+    null
+   ],
+   "npc_01_cleo": [
+    83.7,
+    23.9,
+    null
+   ],
+   "npc_02_greta": [
+    81.94,
+    46.4,
+    null
+   ],
+   "npc_03_pia": [
+    36.53,
+    36.11,
+    null
+   ],
+   "npc_04_ada": [
+    20.53,
+    22.7,
+    null
+   ],
+   "npc_05_bram": [
+    33.68,
+    49.94,
+    null
+   ],
+   "npc_06_ines": [
+    0.45,
+    50.75,
+    null
+   ],
+   "npc_07_moss": [
+    70.62,
+    0,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    17.68,
+    27.3,
+    null
+   ],
+   "npc_01_cleo": [
+    87.38,
+    23.4,
+    null
+   ],
+   "npc_02_greta": [
+    83.83,
+    43.97,
+    null
+   ],
+   "npc_03_pia": [
+    38.49,
+    36.19,
+    null
+   ],
+   "npc_04_ada": [
+    23.8,
+    23.88,
+    null
+   ],
+   "npc_05_bram": [
+    34.71,
+    48.43,
+    null
+   ],
+   "npc_06_ines": [
+    0.45,
+    50.75,
+    null
+   ],
+   "npc_07_moss": [
+    67.26,
+    1.58,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    14.17,
+    25.32,
+    null
+   ],
+   "npc_01_cleo": [
+    83.48,
+    27.52,
+    null
+   ],
+   "npc_02_greta": [
+    78.96,
+    47.52,
+    null
+   ],
+   "npc_03_pia": [
+    36.45,
+    31.41,
+    null
+   ],
+   "npc_04_ada": [
+    18.85,
+    21.3,
+    null
+   ],
+   "npc_05_bram": [
+    36.18,
+    51.89,
+    null
+   ],
+   "npc_06_ines": [
+    1.87,
+    51.58,
+    null
+   ],
+   "npc_07_moss": [
+    63.51,
+    0.9,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    18.11,
+    22.75,
+    null
+   ],
+   "npc_01_cleo": [
+    80.04,
+    31.01,
+    null
+   ],
+   "npc_02_greta": [
+    83.26,
+    44.35,
+    null
+   ],
+   "npc_03_pia": [
+    36.35,
+    36.15,
+    null
+   ],
+   "npc_04_ada": [
+    15.46,
+    24.12,
+    null
+   ],
+   "npc_05_bram": [
+    42.56,
+    52.55,
+    null
+   ],
+   "npc_06_ines": [
+    5.16,
+    51.8,
+    null
+   ],
+   "npc_07_moss": [
+    60.61,
+    2.75,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    14.34,
+    27.59,
+    null
+   ],
+   "npc_01_cleo": [
+    77.78,
+    30.01,
+    null
+   ],
+   "npc_02_greta": [
+    85.24,
+    42.87,
+    null
+   ],
+   "npc_03_pia": [
+    40.75,
+    36.42,
+    null
+   ],
+   "npc_04_ada": [
+    14.38,
+    21.24,
+    null
+   ],
+   "npc_05_bram": [
+    43.91,
+    52.24,
+    null
+   ],
+   "npc_06_ines": [
+    3.69,
+    53.19,
+    null
+   ],
+   "npc_07_moss": [
+    60.29,
+    0.69,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    17.67,
+    26.14,
+    null
+   ],
+   "npc_01_cleo": [
+    76.55,
+    27.54,
+    null
+   ],
+   "npc_02_greta": [
+    85.24,
+    42.87,
+    null
+   ],
+   "npc_03_pia": [
+    38.77,
+    36.22,
+    null
+   ],
+   "npc_04_ada": [
+    15.98,
+    19.86,
+    null
+   ],
+   "npc_05_bram": [
+    55.57,
+    63.74,
+    null
+   ],
+   "npc_06_ines": [
+    5.02,
+    48.34,
+    null
+   ],
+   "npc_07_moss": [
+    61.85,
+    0,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    15.01,
+    28.9,
+    null
+   ],
+   "npc_01_cleo": [
+    80.59,
+    30.46,
+    null
+   ],
+   "npc_02_greta": [
+    88.05,
+    44.55,
+    null
+   ],
+   "npc_03_pia": [
+    35.74,
+    38.15,
+    null
+   ],
+   "npc_04_ada": [
+    15.36,
+    23.69,
+    null
+   ],
+   "npc_05_bram": [
+    51.97,
+    63.68,
+    null
+   ],
+   "npc_06_ines": [
+    5.02,
+    48.34,
+    null
+   ],
+   "npc_07_moss": [
+    62.24,
+    3.63,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    14.69,
+    29.53,
+    null
+   ],
+   "npc_01_cleo": [
+    79.34,
+    29.65,
+    null
+   ],
+   "npc_02_greta": [
+    89.42,
+    39.84,
+    null
+   ],
+   "npc_03_pia": [
+    34.05,
+    42.97,
+    null
+   ],
+   "npc_04_ada": [
+    19.34,
+    19.03,
+    null
+   ],
+   "npc_05_bram": [
+    55.58,
+    62.34,
+    null
+   ],
+   "npc_06_ines": [
+    2.13,
+    47.69,
+    null
+   ],
+   "npc_07_moss": [
+    65.51,
+    1.56,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    14.73,
+    27.25,
+    null
+   ],
+   "npc_01_cleo": [
+    80.88,
+    32.57,
+    null
+   ],
+   "npc_02_greta": [
+    89.42,
+    39.84,
+    null
+   ],
+   "npc_03_pia": [
+    29.45,
+    45.19,
+    null
+   ],
+   "npc_04_ada": [
+    14.83,
+    17.03,
+    null
+   ],
+   "npc_05_bram": [
+    56.67,
+    63.92,
+    null
+   ],
+   "npc_06_ines": [
+    3.29,
+    48.96,
+    null
+   ],
+   "npc_07_moss": [
+    67.32,
+    0,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    17.35,
+    23.26,
+    null
+   ],
+   "npc_01_cleo": [
+    83.63,
+    36.71,
+    null
+   ],
+   "npc_02_greta": [
+    92.28,
+    40.46,
+    null
+   ],
+   "npc_03_pia": [
+    27.63,
+    44.5,
+    null
+   ],
+   "npc_04_ada": [
+    10.38,
+    17.71,
+    null
+   ],
+   "npc_05_bram": [
+    57.42,
+    68.1,
+    null
+   ],
+   "npc_06_ines": [
+    7.67,
+    53.77,
+    null
+   ],
+   "npc_07_moss": [
+    63.34,
+    1.45,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    12.51,
+    18.31,
+    null
+   ],
+   "npc_01_cleo": [
+    88.29,
+    32.59,
+    null
+   ],
+   "npc_02_greta": [
+    92.28,
+    40.46,
+    null
+   ],
+   "npc_03_pia": [
+    24.51,
+    40.0,
+    null
+   ],
+   "npc_04_ada": [
+    13.93,
+    20.0,
+    null
+   ],
+   "npc_05_bram": [
+    57.03,
+    72.43,
+    null
+   ],
+   "npc_06_ines": [
+    2.78,
+    48.91,
+    null
+   ],
+   "npc_07_moss": [
+    59.14,
+    0,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    16.12,
+    18.17,
+    null
+   ],
+   "npc_01_cleo": [
+    89.04,
+    31.98,
+    null
+   ],
+   "npc_02_greta": [
+    90.91,
+    41.91,
+    null
+   ],
+   "npc_03_pia": [
+    27.37,
+    44.45,
+    null
+   ],
+   "npc_04_ada": [
+    11.86,
+    15.61,
+    null
+   ],
+   "npc_05_bram": [
+    55.35,
+    73.48,
+    null
+   ],
+   "npc_06_ines": [
+    0.87,
+    48.2,
+    null
+   ],
+   "npc_07_moss": [
+    60.99,
+    1.02,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    13.95,
+    13.19,
+    null
+   ],
+   "npc_01_cleo": [
+    89.91,
+    35.14,
+    null
+   ],
+   "npc_02_greta": [
+    94.03,
+    45.58,
+    null
+   ],
+   "npc_03_pia": [
+    30.44,
+    46.3,
+    null
+   ],
+   "npc_04_ada": [
+    7.71,
+    16.15,
+    null
+   ],
+   "npc_05_bram": [
+    59.67,
+    70.83,
+    null
+   ],
+   "npc_06_ines": [
+    0,
+    45.75,
+    null
+   ],
+   "npc_07_moss": [
+    60.58,
+    0,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    11.28,
+    13.98,
+    null
+   ],
+   "npc_01_cleo": [
+    90.12,
+    34.9,
+    null
+   ],
+   "npc_02_greta": [
+    94.03,
+    45.58,
+    null
+   ],
+   "npc_03_pia": [
+    31.08,
+    45.32,
+    null
+   ],
+   "npc_04_ada": [
+    3.16,
+    21.12,
+    null
+   ],
+   "npc_05_bram": [
+    62.54,
+    67.39,
+    null
+   ],
+   "npc_06_ines": [
+    0,
+    41.08,
+    null
+   ],
+   "npc_07_moss": [
+    60.45,
+    0.67,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    10.54,
+    18.45,
+    null
+   ],
+   "npc_01_cleo": [
+    94.76,
+    32.44,
+    null
+   ],
+   "npc_02_greta": [
+    94.03,
+    45.58,
+    null
+   ],
+   "npc_03_pia": [
+    34.79,
+    44.9,
+    null
+   ],
+   "npc_04_ada": [
+    0,
+    22.1,
+    null
+   ],
+   "npc_05_bram": [
+    60.11,
+    68.03,
+    null
+   ],
+   "npc_06_ines": [
+    0,
+    40.57,
+    null
+   ],
+   "npc_07_moss": [
+    65.36,
+    0,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    9.06,
+    22.48,
+    null
+   ],
+   "npc_01_cleo": [
+    90.23,
+    35.31,
+    null
+   ],
+   "npc_02_greta": [
+    89.59,
+    42.03,
+    null
+   ],
+   "npc_03_pia": [
+    32.78,
+    45.82,
+    null
+   ],
+   "npc_04_ada": [
+    0,
+    19.67,
+    null
+   ],
+   "npc_05_bram": [
+    49.23,
+    51.92,
+    null
+   ],
+   "npc_06_ines": [
+    0,
+    40.57,
+    null
+   ],
+   "npc_07_moss": [
+    66.55,
+    0,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    13.64,
+    26.73,
+    null
+   ],
+   "npc_01_cleo": [
+    94.95,
+    33.53,
+    null
+   ],
+   "npc_02_greta": [
+    87.91,
+    44.39,
+    null
+   ],
+   "npc_03_pia": [
+    32.17,
+    42.31,
+    null
+   ],
+   "npc_04_ada": [
+    0,
+    20.38,
+    null
+   ],
+   "npc_05_bram": [
+    45.32,
+    51.48,
+    null
+   ],
+   "npc_06_ines": [
+    1.31,
+    43.44,
+    null
+   ],
+   "npc_07_moss": [
+    69.9,
+    0,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    12.96,
+    24.35,
+    null
+   ],
+   "npc_01_cleo": [
+    93.85,
+    32.69,
+    null
+   ],
+   "npc_02_greta": [
+    84.35,
+    45.79,
+    null
+   ],
+   "npc_03_pia": [
+    31.6,
+    45.21,
+    null
+   ],
+   "npc_04_ada": [
+    0,
+    15.78,
+    null
+   ],
+   "npc_05_bram": [
+    57.03,
+    51.68,
+    null
+   ],
+   "npc_06_ines": [
+    4.6,
+    47.33,
+    null
+   ],
+   "npc_07_moss": [
+    66.66,
+    0,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    9.88,
+    22.43,
+    null
+   ],
+   "npc_01_cleo": [
+    94.05,
+    36.1,
+    null
+   ],
+   "npc_02_greta": [
+    82.17,
+    47.18,
+    null
+   ],
+   "npc_03_pia": [
+    34.23,
+    41.54,
+    null
+   ],
+   "npc_04_ada": [
+    0.63,
+    20.64,
+    null
+   ],
+   "npc_05_bram": [
+    60.61,
+    50.25,
+    null
+   ],
+   "npc_06_ines": [
+    4.6,
+    47.33,
+    null
+   ],
+   "npc_07_moss": [
+    69.96,
+    4.13,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    10.65,
+    26.41,
+    null
+   ],
+   "npc_01_cleo": [
+    96.36,
+    35.56,
+    null
+   ],
+   "npc_02_greta": [
+    82.17,
+    47.18,
+    null
+   ],
+   "npc_03_pia": [
+    30.91,
+    39.66,
+    null
+   ],
+   "npc_04_ada": [
+    0,
+    24.91,
+    null
+   ],
+   "npc_05_bram": [
+    61.98,
+    49.89,
+    null
+   ],
+   "npc_06_ines": [
+    0.54,
+    44.12,
+    null
+   ],
+   "npc_07_moss": [
+    70.82,
+    6.74,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    14.49,
+    26.83,
+    null
+   ],
+   "npc_01_cleo": [
+    98.05,
+    35.19,
+    null
+   ],
+   "npc_02_greta": [
+    82.17,
+    47.18,
+    null
+   ],
+   "npc_03_pia": [
+    31.94,
+    35.02,
+    null
+   ],
+   "npc_04_ada": [
+    0,
+    23.91,
+    null
+   ],
+   "npc_05_bram": [
+    62.62,
+    54.74,
+    null
+   ],
+   "npc_06_ines": [
+    0,
+    40.59,
+    null
+   ],
+   "npc_07_moss": [
+    74.52,
+    8.37,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    11.37,
+    25.07,
+    null
+   ],
+   "npc_01_cleo": [
+    95.3,
+    34.39,
+    null
+   ],
+   "npc_02_greta": [
+    77.64,
+    51.98,
+    null
+   ],
+   "npc_03_pia": [
+    33.14,
+    39.2,
+    null
+   ],
+   "npc_04_ada": [
+    3.06,
+    19.27,
+    null
+   ],
+   "npc_05_bram": [
+    50.93,
+    39.5,
+    null
+   ],
+   "npc_06_ines": [
+    0,
+    40.59,
+    null
+   ],
+   "npc_07_moss": [
+    78.73,
+    12.39,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    15.68,
+    24.47,
+    null
+   ],
+   "npc_01_cleo": [
+    99.46,
+    35.17,
+    null
+   ],
+   "npc_02_greta": [
+    75.51,
+    51.52,
+    null
+   ],
+   "npc_03_pia": [
+    33.63,
+    37.87,
+    null
+   ],
+   "npc_04_ada": [
+    2.84,
+    22.46,
+    null
+   ],
+   "npc_05_bram": [
+    52.03,
+    56.74,
+    null
+   ],
+   "npc_06_ines": [
+    0,
+    40.59,
+    null
+   ],
+   "npc_07_moss": [
+    76.99,
+    10.09,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    11.25,
+    19.69,
+    null
+   ],
+   "npc_01_cleo": [
+    97.94,
+    36.74,
+    null
+   ],
+   "npc_02_greta": [
+    78.14,
+    51.73,
+    null
+   ],
+   "npc_03_pia": [
+    32.8,
+    39.55,
+    null
+   ],
+   "npc_04_ada": [
+    3.95,
+    20.23,
+    null
+   ],
+   "npc_05_bram": [
+    56.25,
+    61.7,
+    null
+   ],
+   "npc_06_ines": [
+    2.04,
+    39.72,
+    null
+   ],
+   "npc_07_moss": [
+    77.49,
+    6.26,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    7.75,
+    23.19,
+    null
+   ],
+   "npc_01_cleo": [
+    94.05,
+    40.26,
+    null
+   ],
+   "npc_02_greta": [
+    76.67,
+    51.99,
+    null
+   ],
+   "npc_03_pia": [
+    45.33,
+    57.38,
+    null
+   ],
+   "npc_04_ada": [
+    4.32,
+    23.26,
+    null
+   ],
+   "npc_05_bram": [
+    59.47,
+    60.0,
+    null
+   ],
+   "npc_06_ines": [
+    2.04,
+    39.72,
+    null
+   ],
+   "npc_07_moss": [
+    81.4,
+    10.82,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    11.71,
+    21.19,
+    null
+   ],
+   "npc_01_cleo": [
+    95.25,
+    39.63,
+    null
+   ],
+   "npc_02_greta": [
+    76.31,
+    47.4,
+    null
+   ],
+   "npc_03_pia": [
+    33.78,
+    47.04,
+    null
+   ],
+   "npc_04_ada": [
+    5.8,
+    27.54,
+    null
+   ],
+   "npc_05_bram": [
+    58.48,
+    62.67,
+    null
+   ],
+   "npc_06_ines": [
+    4.5,
+    35.64,
+    null
+   ],
+   "npc_07_moss": [
+    77.15,
+    8.93,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    9.66,
+    19.62,
+    null
+   ],
+   "npc_01_cleo": [
+    99.96,
+    40.94,
+    null
+   ],
+   "npc_02_greta": [
+    76.31,
+    47.4,
+    null
+   ],
+   "npc_03_pia": [
+    40.59,
+    36.13,
+    null
+   ],
+   "npc_04_ada": [
+    8.03,
+    29.46,
+    null
+   ],
+   "npc_05_bram": [
+    54.47,
+    57.82,
+    null
+   ],
+   "npc_06_ines": [
+    5.17,
+    39.35,
+    null
+   ],
+   "npc_07_moss": [
+    73.59,
+    5.91,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    9.84,
+    19.71,
+    null
+   ],
+   "npc_01_cleo": [
+    100,
+    40.85,
+    null
+   ],
+   "npc_02_greta": [
+    77.81,
+    49.25,
+    null
+   ],
+   "npc_03_pia": [
+    38.35,
+    31.46,
+    null
+   ],
+   "npc_04_ada": [
+    12.51,
+    25.09,
+    null
+   ],
+   "npc_05_bram": [
+    44.73,
+    52.36,
+    null
+   ],
+   "npc_06_ines": [
+    5.17,
+    39.35,
+    null
+   ],
+   "npc_07_moss": [
+    70.18,
+    6.78,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    9.03,
+    17.23,
+    null
+   ],
+   "npc_01_cleo": [
+    95.68,
+    42.62,
+    null
+   ],
+   "npc_02_greta": [
+    76.8,
+    51.36,
+    null
+   ],
+   "npc_03_pia": [
+    31.94,
+    33.39,
+    null
+   ],
+   "npc_04_ada": [
+    11.47,
+    23.72,
+    null
+   ],
+   "npc_05_bram": [
+    46.24,
+    56.97,
+    null
+   ],
+   "npc_06_ines": [
+    4.04,
+    39.02,
+    null
+   ],
+   "npc_07_moss": [
+    67.97,
+    2.03,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    5.32,
+    14.2,
+    null
+   ],
+   "npc_01_cleo": [
+    96.23,
+    42.29,
+    null
+   ],
+   "npc_02_greta": [
+    73.96,
+    50.42,
+    null
+   ],
+   "npc_03_pia": [
+    31.7,
+    30.43,
+    null
+   ],
+   "npc_04_ada": [
+    15.89,
+    28.7,
+    null
+   ],
+   "npc_05_bram": [
+    46.59,
+    56.01,
+    null
+   ],
+   "npc_06_ines": [
+    5.82,
+    34.94,
+    null
+   ],
+   "npc_07_moss": [
+    70.62,
+    0,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    0.47,
+    16.3,
+    null
+   ],
+   "npc_01_cleo": [
+    93.54,
+    39.17,
+    null
+   ],
+   "npc_02_greta": [
+    77.01,
+    53.0,
+    null
+   ],
+   "npc_03_pia": [
+    30.85,
+    45.81,
+    null
+   ],
+   "npc_04_ada": [
+    19.33,
+    28.34,
+    null
+   ],
+   "npc_05_bram": [
+    50.96,
+    52.77,
+    null
+   ],
+   "npc_06_ines": [
+    9.79,
+    30.19,
+    null
+   ],
+   "npc_07_moss": [
+    75.62,
+    0,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    0,
+    14.01,
+    null
+   ],
+   "npc_01_cleo": [
+    95.31,
+    38.22,
+    null
+   ],
+   "npc_02_greta": [
+    73.58,
+    55.38,
+    null
+   ],
+   "npc_03_pia": [
+    31.49,
+    43.09,
+    null
+   ],
+   "npc_04_ada": [
+    23.59,
+    30.04,
+    null
+   ],
+   "npc_05_bram": [
+    58.58,
+    56.61,
+    null
+   ],
+   "npc_06_ines": [
+    11.75,
+    34.93,
+    null
+   ],
+   "npc_07_moss": [
+    73.8,
+    2.77,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    0,
+    16.45,
+    null
+   ],
+   "npc_01_cleo": [
+    92.52,
+    38.49,
+    null
+   ],
+   "npc_02_greta": [
+    71.98,
+    55.41,
+    null
+   ],
+   "npc_03_pia": [
+    31.58,
+    44.85,
+    null
+   ],
+   "npc_04_ada": [
+    27.06,
+    32.82,
+    null
+   ],
+   "npc_05_bram": [
+    61.83,
+    57.2,
+    null
+   ],
+   "npc_06_ines": [
+    9.11,
+    32.54,
+    null
+   ],
+   "npc_07_moss": [
+    72.28,
+    0,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    1.86,
+    16.32,
+    null
+   ],
+   "npc_01_cleo": [
+    87.58,
+    40.41,
+    null
+   ],
+   "npc_02_greta": [
+    68.31,
+    57.49,
+    null
+   ],
+   "npc_03_pia": [
+    27.76,
+    44.1,
+    null
+   ],
+   "npc_04_ada": [
+    23.6,
+    37.62,
+    null
+   ],
+   "npc_05_bram": [
+    63.73,
+    52.32,
+    null
+   ],
+   "npc_06_ines": [
+    7.15,
+    28.64,
+    null
+   ],
+   "npc_07_moss": [
+    68.89,
+    0,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    2.44,
+    11.77,
+    null
+   ],
+   "npc_01_cleo": [
+    87.44,
+    42.88,
+    null
+   ],
+   "npc_02_greta": [
+    68.31,
+    57.49,
+    null
+   ],
+   "npc_03_pia": [
+    30.6,
+    42.32,
+    null
+   ],
+   "npc_04_ada": [
+    21.46,
+    38.75,
+    null
+   ],
+   "npc_05_bram": [
+    59.52,
+    54.79,
+    null
+   ],
+   "npc_06_ines": [
+    7.15,
+    28.64,
+    null
+   ],
+   "npc_07_moss": [
+    69.14,
+    3.96,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    4.63,
+    9.88,
+    null
+   ],
+   "npc_01_cleo": [
+    88.91,
+    41.44,
+    null
+   ],
+   "npc_02_greta": [
+    71.69,
+    55.03,
+    null
+   ],
+   "npc_03_pia": [
+    34.81,
+    47.32,
+    null
+   ],
+   "npc_04_ada": [
+    18.63,
+    37.98,
+    null
+   ],
+   "npc_05_bram": [
+    60.78,
+    51.21,
+    null
+   ],
+   "npc_06_ines": [
+    6.16,
+    33.43,
+    null
+   ],
+   "npc_07_moss": [
+    66.33,
+    2.68,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    7.96,
+    9.99,
+    null
+   ],
+   "npc_01_cleo": [
+    84.46,
+    43.55,
+    null
+   ],
+   "npc_02_greta": [
+    71.69,
+    55.03,
+    null
+   ],
+   "npc_03_pia": [
+    33.6,
+    42.36,
+    null
+   ],
+   "npc_04_ada": [
+    19.3,
+    37.67,
+    null
+   ],
+   "npc_05_bram": [
+    61.13,
+    52.47,
+    null
+   ],
+   "npc_06_ines": [
+    1.98,
+    36.53,
+    null
+   ],
+   "npc_07_moss": [
+    67.91,
+    3.33,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    9.53,
+    6.36,
+    null
+   ],
+   "npc_01_cleo": [
+    85.8,
+    47.03,
+    null
+   ],
+   "npc_02_greta": [
+    68.16,
+    55.82,
+    null
+   ],
+   "npc_03_pia": [
+    31.0,
+    41.77,
+    null
+   ],
+   "npc_04_ada": [
+    23.99,
+    34.7,
+    null
+   ],
+   "npc_05_bram": [
+    62.62,
+    49.35,
+    null
+   ],
+   "npc_06_ines": [
+    1.98,
+    36.53,
+    null
+   ],
+   "npc_07_moss": [
+    69.88,
+    5.69,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    13.04,
+    8.15,
+    null
+   ],
+   "npc_01_cleo": [
+    85.83,
+    47.1,
+    null
+   ],
+   "npc_02_greta": [
+    72.76,
+    55.97,
+    null
+   ],
+   "npc_03_pia": [
+    35.68,
+    38.69,
+    null
+   ],
+   "npc_04_ada": [
+    22.72,
+    35.88,
+    null
+   ],
+   "npc_05_bram": [
+    64.89,
+    63.21,
+    null
+   ],
+   "npc_06_ines": [
+    1.98,
+    36.53,
+    null
+   ],
+   "npc_07_moss": [
+    74.76,
+    2.7,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    11.59,
+    6.82,
+    null
+   ],
+   "npc_01_cleo": [
+    88.19,
+    42.22,
+    null
+   ],
+   "npc_02_greta": [
+    73.01,
+    54.54,
+    null
+   ],
+   "npc_03_pia": [
+    34.24,
+    36.96,
+    null
+   ],
+   "npc_04_ada": [
+    26.82,
+    33.31,
+    null
+   ],
+   "npc_05_bram": [
+    75.09,
+    57.44,
+    null
+   ],
+   "npc_06_ines": [
+    1.98,
+    36.53,
+    null
+   ],
+   "npc_07_moss": [
+    79.08,
+    6.44,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    12.47,
+    4.32,
+    null
+   ],
+   "npc_01_cleo": [
+    85.88,
+    41.66,
+    null
+   ],
+   "npc_02_greta": [
+    72.85,
+    49.85,
+    null
+   ],
+   "npc_03_pia": [
+    35.68,
+    37.96,
+    null
+   ],
+   "npc_04_ada": [
+    28.75,
+    32.8,
+    null
+   ],
+   "npc_05_bram": [
+    73.7,
+    57.73,
+    null
+   ],
+   "npc_06_ines": [
+    0,
+    39.72,
+    null
+   ],
+   "npc_07_moss": [
+    78.76,
+    10.81,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    12.31,
+    1.59,
+    null
+   ],
+   "npc_01_cleo": [
+    86.97,
+    42.97,
+    null
+   ],
+   "npc_02_greta": [
+    68.49,
+    54.77,
+    null
+   ],
+   "npc_03_pia": [
+    32.08,
+    39.95,
+    null
+   ],
+   "npc_04_ada": [
+    24.71,
+    29.79,
+    null
+   ],
+   "npc_05_bram": [
+    75.35,
+    64.2,
+    null
+   ],
+   "npc_06_ines": [
+    0,
+    39.72,
+    null
+   ],
+   "npc_07_moss": [
+    77.17,
+    9.44,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    16.03,
+    3.75,
+    null
+   ],
+   "npc_01_cleo": [
+    88.68,
+    46.81,
+    null
+   ],
+   "npc_02_greta": [
+    71.58,
+    59.73,
+    null
+   ],
+   "npc_03_pia": [
+    33.79,
+    39.0,
+    null
+   ],
+   "npc_04_ada": [
+    29.0,
+    30.66,
+    null
+   ],
+   "npc_05_bram": [
+    76.06,
+    65.79,
+    null
+   ],
+   "npc_06_ines": [
+    0,
+    39.72,
+    null
+   ],
+   "npc_07_moss": [
+    75.22,
+    7.98,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    17.94,
+    5.96,
+    null
+   ],
+   "npc_01_cleo": [
+    86.88,
+    43.56,
+    null
+   ],
+   "npc_02_greta": [
+    72.84,
+    57.1,
+    null
+   ],
+   "npc_03_pia": [
+    37.72,
+    36.82,
+    null
+   ],
+   "npc_04_ada": [
+    26.42,
+    26.22,
+    null
+   ],
+   "npc_05_bram": [
+    77.74,
+    63.32,
+    null
+   ],
+   "npc_06_ines": [
+    0,
+    37.95,
+    null
+   ],
+   "npc_07_moss": [
+    78.89,
+    3.25,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    20.94,
+    2.7,
+    null
+   ],
+   "npc_01_cleo": [
+    82.75,
+    44.69,
+    null
+   ],
+   "npc_02_greta": [
+    77.24,
+    60.84,
+    null
+   ],
+   "npc_03_pia": [
+    35.85,
+    35.97,
+    null
+   ],
+   "npc_04_ada": [
+    22.99,
+    21.41,
+    null
+   ],
+   "npc_05_bram": [
+    76.31,
+    61.93,
+    null
+   ],
+   "npc_06_ines": [
+    0,
+    42.76,
+    null
+   ],
+   "npc_07_moss": [
+    80.08,
+    6.38,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    22.41,
+    4.22,
+    null
+   ],
+   "npc_01_cleo": [
+    83.34,
+    43.3,
+    null
+   ],
+   "npc_02_greta": [
+    77.24,
+    60.84,
+    null
+   ],
+   "npc_03_pia": [
+    40.62,
+    32.48,
+    null
+   ],
+   "npc_04_ada": [
+    27.78,
+    25.78,
+    null
+   ],
+   "npc_05_bram": [
+    73.36,
+    64.71,
+    null
+   ],
+   "npc_06_ines": [
+    4.03,
+    46.47,
+    null
+   ],
+   "npc_07_moss": [
+    80.37,
+    4.89,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    26.01,
+    1.35,
+    null
+   ],
+   "npc_01_cleo": [
+    82.23,
+    40.42,
+    null
+   ],
+   "npc_02_greta": [
+    81.38,
+    62.58,
+    null
+   ],
+   "npc_03_pia": [
+    44.69,
+    31.24,
+    null
+   ],
+   "npc_04_ada": [
+    23.08,
+    20.99,
+    null
+   ],
+   "npc_05_bram": [
+    71.62,
+    63.96,
+    null
+   ],
+   "npc_06_ines": [
+    8.84,
+    49.38,
+    null
+   ],
+   "npc_07_moss": [
+    83.06,
+    9.43,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    21.9,
+    0,
+    null
+   ],
+   "npc_01_cleo": [
+    80.43,
+    41.52,
+    null
+   ],
+   "npc_02_greta": [
+    81.38,
+    62.58,
+    null
+   ],
+   "npc_03_pia": [
+    40.15,
+    33.98,
+    null
+   ],
+   "npc_04_ada": [
+    19.48,
+    25.35,
+    null
+   ],
+   "npc_05_bram": [
+    77.52,
+    48.78,
+    null
+   ],
+   "npc_06_ines": [
+    11.36,
+    49.03,
+    null
+   ],
+   "npc_07_moss": [
+    84.48,
+    11.09,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    25.85,
+    0.85,
+    null
+   ],
+   "npc_01_cleo": [
+    75.58,
+    37.87,
+    null
+   ],
+   "npc_02_greta": [
+    83.67,
+    58.06,
+    null
+   ],
+   "npc_03_pia": [
+    56.82,
+    52.9,
+    null
+   ],
+   "npc_04_ada": [
+    15.96,
+    27.73,
+    null
+   ],
+   "npc_05_bram": [
+    77.48,
+    52.96,
+    null
+   ],
+   "npc_06_ines": [
+    15.19,
+    51.34,
+    null
+   ],
+   "npc_07_moss": [
+    82.13,
+    6.78,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    24.93,
+    1.42,
+    null
+   ],
+   "npc_01_cleo": [
+    76.02,
+    38.36,
+    null
+   ],
+   "npc_02_greta": [
+    85.84,
+    57.06,
+    null
+   ],
+   "npc_03_pia": [
+    55.69,
+    51.75,
+    null
+   ],
+   "npc_04_ada": [
+    20.94,
+    22.78,
+    null
+   ],
+   "npc_05_bram": [
+    78.59,
+    51.73,
+    null
+   ],
+   "npc_06_ines": [
+    15.19,
+    51.34,
+    null
+   ],
+   "npc_07_moss": [
+    86.21,
+    2.27,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    26.39,
+    1.91,
+    null
+   ],
+   "npc_01_cleo": [
+    71.03,
+    40.82,
+    null
+   ],
+   "npc_02_greta": [
+    90.79,
+    54.4,
+    null
+   ],
+   "npc_03_pia": [
+    57.81,
+    50.69,
+    null
+   ],
+   "npc_04_ada": [
+    22.72,
+    21.0,
+    null
+   ],
+   "npc_05_bram": [
+    79.71,
+    49.38,
+    null
+   ],
+   "npc_06_ines": [
+    15.41,
+    51.11,
+    null
+   ],
+   "npc_07_moss": [
+    90.48,
+    2.56,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    29.52,
+    0,
+    null
+   ],
+   "npc_01_cleo": [
+    70.63,
+    42.23,
+    null
+   ],
+   "npc_02_greta": [
+    86.22,
+    53.21,
+    null
+   ],
+   "npc_03_pia": [
+    45.09,
+    43.03,
+    null
+   ],
+   "npc_04_ada": [
+    25.75,
+    21.22,
+    null
+   ],
+   "npc_05_bram": [
+    84.68,
+    51.33,
+    null
+   ],
+   "npc_06_ines": [
+    18.0,
+    47.6,
+    null
+   ],
+   "npc_07_moss": [
+    90.69,
+    0,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    28.34,
+    0,
+    null
+   ],
+   "npc_01_cleo": [
+    66.21,
+    39.01,
+    null
+   ],
+   "npc_02_greta": [
+    83.64,
+    56.55,
+    null
+   ],
+   "npc_03_pia": [
+    42.1,
+    42.26,
+    null
+   ],
+   "npc_04_ada": [
+    24.46,
+    16.66,
+    null
+   ],
+   "npc_05_bram": [
+    82.64,
+    50.41,
+    null
+   ],
+   "npc_06_ines": [
+    16.85,
+    48.39,
+    null
+   ],
+   "npc_07_moss": [
+    95.41,
+    2.12,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    26.63,
+    0,
+    null
+   ],
+   "npc_01_cleo": [
+    66.47,
+    38.98,
+    null
+   ],
+   "npc_02_greta": [
+    83.64,
+    56.55,
+    null
+   ],
+   "npc_03_pia": [
+    45.5,
+    41.41,
+    null
+   ],
+   "npc_04_ada": [
+    23.86,
+    16.57,
+    null
+   ],
+   "npc_05_bram": [
+    85.04,
+    49.43,
+    null
+   ],
+   "npc_06_ines": [
+    19.54,
+    51.09,
+    null
+   ],
+   "npc_07_moss": [
+    91.18,
+    5.29,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    29.16,
+    0.64,
+    null
+   ],
+   "npc_01_cleo": [
+    68.58,
+    38.81,
+    null
+   ],
+   "npc_02_greta": [
+    84.48,
+    61.53,
+    null
+   ],
+   "npc_03_pia": [
+    41.88,
+    44.53,
+    null
+   ],
+   "npc_04_ada": [
+    21.61,
+    14.19,
+    null
+   ],
+   "npc_05_bram": [
+    85.6,
+    49.54,
+    null
+   ],
+   "npc_06_ines": [
+    23.21,
+    54.11,
+    null
+   ],
+   "npc_07_moss": [
+    88.2,
+    0.81,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    28.8,
+    0.53,
+    null
+   ],
+   "npc_01_cleo": [
+    71.6,
+    35.81,
+    null
+   ],
+   "npc_02_greta": [
+    84.48,
+    61.53,
+    null
+   ],
+   "npc_03_pia": [
+    42.53,
+    42.77,
+    null
+   ],
+   "npc_04_ada": [
+    19.53,
+    16.3,
+    null
+   ],
+   "npc_05_bram": [
+    89.95,
+    48.99,
+    null
+   ],
+   "npc_06_ines": [
+    24.6,
+    49.6,
+    null
+   ],
+   "npc_07_moss": [
+    89.16,
+    0,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    31.81,
+    0.52,
+    null
+   ],
+   "npc_01_cleo": [
+    69.54,
+    32.92,
+    null
+   ],
+   "npc_02_greta": [
+    81.55,
+    57.54,
+    null
+   ],
+   "npc_03_pia": [
+    41.67,
+    44.36,
+    null
+   ],
+   "npc_04_ada": [
+    21.38,
+    12.85,
+    null
+   ],
+   "npc_05_bram": [
+    88.05,
+    43.1,
+    null
+   ],
+   "npc_06_ines": [
+    25.21,
+    46.14,
+    null
+   ],
+   "npc_07_moss": [
+    92.57,
+    0,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    30.73,
+    0,
+    null
+   ],
+   "npc_01_cleo": [
+    66.78,
+    33.38,
+    null
+   ],
+   "npc_02_greta": [
+    80.85,
+    59.33,
+    null
+   ],
+   "npc_03_pia": [
+    56.87,
+    60.93,
+    null
+   ],
+   "npc_04_ada": [
+    19.29,
+    11.33,
+    null
+   ],
+   "npc_05_bram": [
+    83.98,
+    42.95,
+    null
+   ],
+   "npc_06_ines": [
+    21.09,
+    42.54,
+    null
+   ],
+   "npc_07_moss": [
+    96.03,
+    0,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    31.71,
+    4.67,
+    null
+   ],
+   "npc_01_cleo": [
+    68.34,
+    28.88,
+    null
+   ],
+   "npc_02_greta": [
+    80.85,
+    59.33,
+    null
+   ],
+   "npc_03_pia": [
+    54.85,
+    56.63,
+    null
+   ],
+   "npc_04_ada": [
+    19.81,
+    14.21,
+    null
+   ],
+   "npc_05_bram": [
+    74.18,
+    32.98,
+    null
+   ],
+   "npc_06_ines": [
+    19.62,
+    41.28,
+    null
+   ],
+   "npc_07_moss": [
+    92.72,
+    4.42,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    35.45,
+    4.48,
+    null
+   ],
+   "npc_01_cleo": [
+    72.13,
+    25.05,
+    null
+   ],
+   "npc_02_greta": [
+    80.85,
+    59.33,
+    null
+   ],
+   "npc_03_pia": [
+    54.92,
+    55.3,
+    null
+   ],
+   "npc_04_ada": [
+    16.84,
+    10.48,
+    null
+   ],
+   "npc_05_bram": [
+    78.09,
+    28.13,
+    null
+   ],
+   "npc_06_ines": [
+    20.32,
+    43.17,
+    null
+   ],
+   "npc_07_moss": [
+    89.26,
+    2.06,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    35.63,
+    2.4,
+    null
+   ],
+   "npc_01_cleo": [
+    72.92,
+    22.39,
+    null
+   ],
+   "npc_02_greta": [
+    76.47,
+    56.79,
+    null
+   ],
+   "npc_03_pia": [
+    56.99,
+    59.46,
+    null
+   ],
+   "npc_04_ada": [
+    19.95,
+    10.1,
+    null
+   ],
+   "npc_05_bram": [
+    78.32,
+    24.13,
+    null
+   ],
+   "npc_06_ines": [
+    23.03,
+    40.21,
+    null
+   ],
+   "npc_07_moss": [
+    91.35,
+    0,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    31.01,
+    2.65,
+    null
+   ],
+   "npc_01_cleo": [
+    73.95,
+    18.01,
+    null
+   ],
+   "npc_02_greta": [
+    75.58,
+    58.3,
+    null
+   ],
+   "npc_03_pia": [
+    56.92,
+    62.18,
+    null
+   ],
+   "npc_04_ada": [
+    21.88,
+    8.13,
+    null
+   ],
+   "npc_05_bram": [
+    80.12,
+    20.78,
+    null
+   ],
+   "npc_06_ines": [
+    23.16,
+    42.69,
+    null
+   ],
+   "npc_07_moss": [
+    92.67,
+    0,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    33.51,
+    6.13,
+    null
+   ],
+   "npc_01_cleo": [
+    74.57,
+    21.79,
+    null
+   ],
+   "npc_02_greta": [
+    71.09,
+    59.94,
+    null
+   ],
+   "npc_03_pia": [
+    55.34,
+    60.97,
+    null
+   ],
+   "npc_04_ada": [
+    23.6,
+    11.04,
+    null
+   ],
+   "npc_05_bram": [
+    78.17,
+    18.79,
+    null
+   ],
+   "npc_06_ines": [
+    22.91,
+    41.8,
+    null
+   ],
+   "npc_07_moss": [
+    93.13,
+    0,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    28.84,
+    4.48,
+    null
+   ],
+   "npc_01_cleo": [
+    78.47,
+    20.86,
+    null
+   ],
+   "npc_02_greta": [
+    71.09,
+    59.94,
+    null
+   ],
+   "npc_03_pia": [
+    54.24,
+    59.3,
+    null
+   ],
+   "npc_04_ada": [
+    22.12,
+    14.2,
+    null
+   ],
+   "npc_05_bram": [
+    76.36,
+    22.55,
+    null
+   ],
+   "npc_06_ines": [
+    27.59,
+    40.71,
+    null
+   ],
+   "npc_07_moss": [
+    89.16,
+    0,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    31.21,
+    6.25,
+    null
+   ],
+   "npc_01_cleo": [
+    81.0,
+    22.53,
+    null
+   ],
+   "npc_02_greta": [
+    71.09,
+    59.94,
+    null
+   ],
+   "npc_03_pia": [
+    51.91,
+    57.26,
+    null
+   ],
+   "npc_04_ada": [
+    23.98,
+    18.58,
+    null
+   ],
+   "npc_05_bram": [
+    76.29,
+    24.46,
+    null
+   ],
+   "npc_06_ines": [
+    23.78,
+    39.48,
+    null
+   ],
+   "npc_07_moss": [
+    85.69,
+    1.07,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    31.03,
+    1.32,
+    null
+   ],
+   "npc_01_cleo": [
+    77.87,
+    26.71,
+    null
+   ],
+   "npc_02_greta": [
+    71.09,
+    59.94,
+    null
+   ],
+   "npc_03_pia": [
+    49.32,
+    59.99,
+    null
+   ],
+   "npc_04_ada": [
+    23.06,
+    14.42,
+    null
+   ],
+   "npc_05_bram": [
+    81.03,
+    23.07,
+    null
+   ],
+   "npc_06_ines": [
+    23.74,
+    34.96,
+    null
+   ],
+   "npc_07_moss": [
+    82.69,
+    4.15,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    31.24,
+    3.13,
+    null
+   ],
+   "npc_01_cleo": [
+    82.59,
+    29.48,
+    null
+   ],
+   "npc_02_greta": [
+    71.09,
+    59.94,
+    null
+   ],
+   "npc_03_pia": [
+    53.6,
+    59.02,
+    null
+   ],
+   "npc_04_ada": [
+    21.25,
+    17.36,
+    null
+   ],
+   "npc_05_bram": [
+    82.26,
+    23.08,
+    null
+   ],
+   "npc_06_ines": [
+    19.18,
+    32.75,
+    null
+   ],
+   "npc_07_moss": [
+    86.17,
+    3.26,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    33.41,
+    2.09,
+    null
+   ],
+   "npc_01_cleo": [
+    78.8,
+    28.97,
+    null
+   ],
+   "npc_02_greta": [
+    69.14,
+    60.96,
+    null
+   ],
+   "npc_03_pia": [
+    57.36,
+    54.98,
+    null
+   ],
+   "npc_04_ada": [
+    24.6,
+    19.47,
+    null
+   ],
+   "npc_05_bram": [
+    79.27,
+    38.43,
+    null
+   ],
+   "npc_06_ines": [
+    22.08,
+    36.14,
+    null
+   ],
+   "npc_07_moss": [
+    84.54,
+    6.91,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    35.77,
+    1.22,
+    null
+   ],
+   "npc_01_cleo": [
+    75.93,
+    30.79,
+    null
+   ],
+   "npc_02_greta": [
+    69.14,
+    60.96,
+    null
+   ],
+   "npc_03_pia": [
+    54.5,
+    57.27,
+    null
+   ],
+   "npc_04_ada": [
+    28.13,
+    15.8,
+    null
+   ],
+   "npc_05_bram": [
+    75.52,
+    36.25,
+    null
+   ],
+   "npc_06_ines": [
+    20.89,
+    34.02,
+    null
+   ],
+   "npc_07_moss": [
+    83.39,
+    10.88,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    36.81,
+    1.31,
+    null
+   ],
+   "npc_01_cleo": [
+    74.02,
+    29.39,
+    null
+   ],
+   "npc_02_greta": [
+    69.14,
+    60.96,
+    null
+   ],
+   "npc_03_pia": [
+    66.77,
+    46.64,
+    null
+   ],
+   "npc_04_ada": [
+    27.6,
+    15.83,
+    null
+   ],
+   "npc_05_bram": [
+    70.84,
+    36.63,
+    null
+   ],
+   "npc_06_ines": [
+    20.89,
+    34.02,
+    null
+   ],
+   "npc_07_moss": [
+    83.69,
+    8.18,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    34.63,
+    6.05,
+    null
+   ],
+   "npc_01_cleo": [
+    71.25,
+    26.12,
+    null
+   ],
+   "npc_02_greta": [
+    73.69,
+    58.69,
+    null
+   ],
+   "npc_03_pia": [
+    71.31,
+    45.73,
+    null
+   ],
+   "npc_04_ada": [
+    23.14,
+    14.55,
+    null
+   ],
+   "npc_05_bram": [
+    72.26,
+    37.39,
+    null
+   ],
+   "npc_06_ines": [
+    22.06,
+    30.93,
+    null
+   ],
+   "npc_07_moss": [
+    80.35,
+    10.77,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    29.8,
+    8.83,
+    null
+   ],
+   "npc_01_cleo": [
+    73.99,
+    23.13,
+    null
+   ],
+   "npc_02_greta": [
+    73.69,
+    58.69,
+    null
+   ],
+   "npc_03_pia": [
+    70.49,
+    49.09,
+    null
+   ],
+   "npc_04_ada": [
+    23.52,
+    15.12,
+    null
+   ],
+   "npc_05_bram": [
+    70.81,
+    33.44,
+    null
+   ],
+   "npc_06_ines": [
+    17.36,
+    33.06,
+    null
+   ],
+   "npc_07_moss": [
+    83.93,
+    9.41,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    25.62,
+    7.2,
+    null
+   ],
+   "npc_01_cleo": [
+    78.75,
+    26.63,
+    null
+   ],
+   "npc_02_greta": [
+    72.23,
+    60.26,
+    null
+   ],
+   "npc_03_pia": [
+    73.64,
+    49.28,
+    null
+   ],
+   "npc_04_ada": [
+    20.13,
+    19.09,
+    null
+   ],
+   "npc_05_bram": [
+    71.4,
+    39.35,
+    null
+   ],
+   "npc_06_ines": [
+    13.22,
+    35.86,
+    null
+   ],
+   "npc_07_moss": [
+    88.07,
+    13.0,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    25.24,
+    9.89,
+    null
+   ],
+   "npc_01_cleo": [
+    77.57,
+    22.67,
+    null
+   ],
+   "npc_02_greta": [
+    72.23,
+    60.26,
+    null
+   ],
+   "npc_03_pia": [
+    75.71,
+    48.67,
+    null
+   ],
+   "npc_04_ada": [
+    15.67,
+    18.79,
+    null
+   ],
+   "npc_05_bram": [
+    68.8,
+    40.84,
+    null
+   ],
+   "npc_06_ines": [
+    13.22,
+    35.86,
+    null
+   ],
+   "npc_07_moss": [
+    83.7,
+    10.38,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    24.16,
+    12.77,
+    null
+   ],
+   "npc_01_cleo": [
+    79.99,
+    18.05,
+    null
+   ],
+   "npc_02_greta": [
+    67.61,
+    55.74,
+    null
+   ],
+   "npc_03_pia": [
+    77.43,
+    52.98,
+    null
+   ],
+   "npc_04_ada": [
+    13.3,
+    15.33,
+    null
+   ],
+   "npc_05_bram": [
+    77.35,
+    49.89,
+    null
+   ],
+   "npc_06_ines": [
+    13.22,
+    35.86,
+    null
+   ],
+   "npc_07_moss": [
+    86.57,
+    14.28,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    25.65,
+    8.63,
+    null
+   ],
+   "npc_01_cleo": [
+    82.91,
+    18.43,
+    null
+   ],
+   "npc_02_greta": [
+    67.18,
+    57.45,
+    null
+   ],
+   "npc_03_pia": [
+    69.41,
+    62.2,
+    null
+   ],
+   "npc_04_ada": [
+    15.65,
+    17.04,
+    null
+   ],
+   "npc_05_bram": [
+    69.74,
+    55.25,
+    null
+   ],
+   "npc_06_ines": [
+    18.05,
+    31.76,
+    null
+   ],
+   "npc_07_moss": [
+    84.52,
+    14.22,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    22.57,
+    4.42,
+    null
+   ],
+   "npc_01_cleo": [
+    85.58,
+    15.57,
+    null
+   ],
+   "npc_02_greta": [
+    67.92,
+    54.56,
+    null
+   ],
+   "npc_03_pia": [
+    49.23,
+    45.31,
+    null
+   ],
+   "npc_04_ada": [
+    12.0,
+    21.16,
+    null
+   ],
+   "npc_05_bram": [
+    67.67,
+    52.81,
+    null
+   ],
+   "npc_06_ines": [
+    13.34,
+    30.58,
+    null
+   ],
+   "npc_07_moss": [
+    88.99,
+    15.78,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    25.1,
+    6.92,
+    null
+   ],
+   "npc_01_cleo": [
+    80.71,
+    15.95,
+    null
+   ],
+   "npc_02_greta": [
+    71.08,
+    49.58,
+    null
+   ],
+   "npc_03_pia": [
+    45.03,
+    41.92,
+    null
+   ],
+   "npc_04_ada": [
+    11.25,
+    19.53,
+    null
+   ],
+   "npc_05_bram": [
+    64.79,
+    48.34,
+    null
+   ],
+   "npc_06_ines": [
+    17.65,
+    30.77,
+    null
+   ],
+   "npc_07_moss": [
+    90.47,
+    12.96,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    27.24,
+    6.24,
+    null
+   ],
+   "npc_01_cleo": [
+    81.82,
+    17.09,
+    null
+   ],
+   "npc_02_greta": [
+    71.08,
+    49.58,
+    null
+   ],
+   "npc_03_pia": [
+    40.94,
+    45.58,
+    null
+   ],
+   "npc_04_ada": [
+    12.81,
+    21.93,
+    null
+   ],
+   "npc_05_bram": [
+    57.08,
+    36.18,
+    null
+   ],
+   "npc_06_ines": [
+    17.65,
+    30.77,
+    null
+   ],
+   "npc_07_moss": [
+    92.69,
+    14.45,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    31.45,
+    5.74,
+    null
+   ],
+   "npc_01_cleo": [
+    80.77,
+    19.06,
+    null
+   ],
+   "npc_02_greta": [
+    74.7,
+    49.18,
+    null
+   ],
+   "npc_03_pia": [
+    43.79,
+    41.65,
+    null
+   ],
+   "npc_04_ada": [
+    11.17,
+    23.18,
+    null
+   ],
+   "npc_05_bram": [
+    63.43,
+    45.17,
+    null
+   ],
+   "npc_06_ines": [
+    17.65,
+    30.77,
+    null
+   ],
+   "npc_07_moss": [
+    88.26,
+    11.98,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    27.07,
+    3.7,
+    null
+   ],
+   "npc_01_cleo": [
+    85.13,
+    17.61,
+    null
+   ],
+   "npc_02_greta": [
+    77.07,
+    47.89,
+    null
+   ],
+   "npc_03_pia": [
+    47.88,
+    38.31,
+    null
+   ],
+   "npc_04_ada": [
+    6.47,
+    24.67,
+    null
+   ],
+   "npc_05_bram": [
+    60.84,
+    49.1,
+    null
+   ],
+   "npc_06_ines": [
+    15.0,
+    26.07,
+    null
+   ],
+   "npc_07_moss": [
+    87.86,
+    14.1,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    26.87,
+    0.43,
+    null
+   ],
+   "npc_01_cleo": [
+    81.31,
+    13.29,
+    null
+   ],
+   "npc_02_greta": [
+    77.62,
+    43.6,
+    null
+   ],
+   "npc_03_pia": [
+    51.58,
+    42.93,
+    null
+   ],
+   "npc_04_ada": [
+    10.91,
+    24.91,
+    null
+   ],
+   "npc_05_bram": [
+    57.96,
+    44.93,
+    null
+   ],
+   "npc_06_ines": [
+    17.31,
+    21.81,
+    null
+   ],
+   "npc_07_moss": [
+    84.92,
+    15.73,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    31.71,
+    0.25,
+    null
+   ],
+   "npc_01_cleo": [
+    83.18,
+    8.61,
+    null
+   ],
+   "npc_02_greta": [
+    74.01,
+    42.25,
+    null
+   ],
+   "npc_03_pia": [
+    47.0,
+    46.51,
+    null
+   ],
+   "npc_04_ada": [
+    12.9,
+    20.07,
+    null
+   ],
+   "npc_05_bram": [
+    61.47,
+    42.78,
+    null
+   ],
+   "npc_06_ines": [
+    15.45,
+    18.8,
+    null
+   ],
+   "npc_07_moss": [
+    83.52,
+    15.57,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    35.24,
+    2.67,
+    null
+   ],
+   "npc_01_cleo": [
+    87.24,
+    5.54,
+    null
+   ],
+   "npc_02_greta": [
+    71.72,
+    47.0,
+    null
+   ],
+   "npc_03_pia": [
+    45.29,
+    53.82,
+    null
+   ],
+   "npc_04_ada": [
+    10.29,
+    23.44,
+    null
+   ],
+   "npc_05_bram": [
+    61.22,
+    43.26,
+    null
+   ],
+   "npc_06_ines": [
+    13.19,
+    17.96,
+    null
+   ],
+   "npc_07_moss": [
+    79.87,
+    13.78,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    34.47,
+    0,
+    null
+   ],
+   "npc_01_cleo": [
+    84.77,
+    6.24,
+    null
+   ],
+   "npc_02_greta": [
+    76.4,
+    49.12,
+    null
+   ],
+   "npc_03_pia": [
+    49.97,
+    57.86,
+    null
+   ],
+   "npc_04_ada": [
+    7.04,
+    19.82,
+    null
+   ],
+   "npc_05_bram": [
+    62.85,
+    45.32,
+    null
+   ],
+   "npc_06_ines": [
+    13.5,
+    19.76,
+    null
+   ],
+   "npc_07_moss": [
+    80.45,
+    13.14,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    33.29,
+    3.59,
+    null
+   ],
+   "npc_01_cleo": [
+    83.89,
+    10.8,
+    null
+   ],
+   "npc_02_greta": [
+    71.97,
+    50.94,
+    null
+   ],
+   "npc_03_pia": [
+    49.42,
+    56.26,
+    null
+   ],
+   "npc_04_ada": [
+    10.94,
+    19.48,
+    null
+   ],
+   "npc_05_bram": [
+    58.74,
+    50.03,
+    null
+   ],
+   "npc_06_ines": [
+    13.5,
+    19.76,
+    null
+   ],
+   "npc_07_moss": [
+    82.53,
+    11.94,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    38.27,
+    4.99,
+    null
+   ],
+   "npc_01_cleo": [
+    83.99,
+    14.65,
+    null
+   ],
+   "npc_02_greta": [
+    71.51,
+    49.26,
+    null
+   ],
+   "npc_03_pia": [
+    47.56,
+    59.38,
+    null
+   ],
+   "npc_04_ada": [
+    13.75,
+    18.42,
+    null
+   ],
+   "npc_05_bram": [
+    59.24,
+    47.07,
+    null
+   ],
+   "npc_06_ines": [
+    12.19,
+    23.26,
+    null
+   ],
+   "npc_07_moss": [
+    78.18,
+    11.49,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    33.72,
+    8.96,
+    null
+   ],
+   "npc_01_cleo": [
+    84.6,
+    9.94,
+    null
+   ],
+   "npc_02_greta": [
+    71.51,
+    49.26,
+    null
+   ],
+   "npc_03_pia": [
+    60.31,
+    65.12,
+    null
+   ],
+   "npc_04_ada": [
+    18.45,
+    14.91,
+    null
+   ],
+   "npc_05_bram": [
+    58.41,
+    46.86,
+    null
+   ],
+   "npc_06_ines": [
+    12.19,
+    23.26,
+    null
+   ],
+   "npc_07_moss": [
+    79.42,
+    13.46,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    36.01,
+    7.38,
+    null
+   ],
+   "npc_01_cleo": [
+    88.89,
+    10.54,
+    null
+   ],
+   "npc_02_greta": [
+    70.36,
+    51.43,
+    null
+   ],
+   "npc_03_pia": [
+    56.25,
+    65.98,
+    null
+   ],
+   "npc_04_ada": [
+    21.49,
+    17.82,
+    null
+   ],
+   "npc_05_bram": [
+    59.06,
+    43.24,
+    null
+   ],
+   "npc_06_ines": [
+    12.19,
+    23.26,
+    null
+   ],
+   "npc_07_moss": [
+    77.01,
+    12.69,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    31.32,
+    9.62,
+    null
+   ],
+   "npc_01_cleo": [
+    90.29,
+    12.45,
+    null
+   ],
+   "npc_02_greta": [
+    70.36,
+    51.43,
+    null
+   ],
+   "npc_03_pia": [
+    52.83,
+    63.25,
+    null
+   ],
+   "npc_04_ada": [
+    23.65,
+    22.41,
+    null
+   ],
+   "npc_05_bram": [
+    61.28,
+    38.8,
+    null
+   ],
+   "npc_06_ines": [
+    12.19,
+    23.26,
+    null
+   ],
+   "npc_07_moss": [
+    81.32,
+    16.47,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    27.52,
+    9.69,
+    null
+   ],
+   "npc_01_cleo": [
+    92.45,
+    12.74,
+    null
+   ],
+   "npc_02_greta": [
+    70.36,
+    51.43,
+    null
+   ],
+   "npc_03_pia": [
+    54.51,
+    60.47,
+    null
+   ],
+   "npc_04_ada": [
+    25.77,
+    25.11,
+    null
+   ],
+   "npc_05_bram": [
+    65.61,
+    39.98,
+    null
+   ],
+   "npc_06_ines": [
+    9.97,
+    18.64,
+    null
+   ],
+   "npc_07_moss": [
+    77.61,
+    16.13,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    23.2,
+    12.2,
+    null
+   ],
+   "npc_01_cleo": [
+    88.31,
+    11.68,
+    null
+   ],
+   "npc_02_greta": [
+    70.36,
+    51.43,
+    null
+   ],
+   "npc_03_pia": [
+    41.36,
+    44.45,
+    null
+   ],
+   "npc_04_ada": [
+    29.11,
+    21.8,
+    null
+   ],
+   "npc_05_bram": [
+    64.0,
+    36.22,
+    null
+   ],
+   "npc_06_ines": [
+    9.97,
+    18.64,
+    null
+   ],
+   "npc_07_moss": [
+    81.53,
+    20.17,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    24.24,
+    10.09,
+    null
+   ],
+   "npc_01_cleo": [
+    90.65,
+    7.98,
+    null
+   ],
+   "npc_02_greta": [
+    70.36,
+    51.43,
+    null
+   ],
+   "npc_03_pia": [
+    38.91,
+    44.14,
+    null
+   ],
+   "npc_04_ada": [
+    32.65,
+    20.01,
+    null
+   ],
+   "npc_05_bram": [
+    60.87,
+    35.4,
+    null
+   ],
+   "npc_06_ines": [
+    5.08,
+    21.27,
+    null
+   ],
+   "npc_07_moss": [
+    86.05,
+    18.44,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    21.9,
+    8.74,
+    null
+   ],
+   "npc_01_cleo": [
+    89.43,
+    4.08,
+    null
+   ],
+   "npc_02_greta": [
+    71.72,
+    55.31,
+    null
+   ],
+   "npc_03_pia": [
+    41.95,
+    49.04,
+    null
+   ],
+   "npc_04_ada": [
+    35.78,
+    17.54,
+    null
+   ],
+   "npc_05_bram": [
+    57.21,
+    35.79,
+    null
+   ],
+   "npc_06_ines": [
+    8.52,
+    24.75,
+    null
+   ],
+   "npc_07_moss": [
+    90.43,
+    20.88,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    17.38,
+    12.45,
+    null
+   ],
+   "npc_01_cleo": [
+    87.82,
+    6.91,
+    null
+   ],
+   "npc_02_greta": [
+    71.72,
+    55.31,
+    null
+   ],
+   "npc_03_pia": [
+    39.18,
+    35.11,
+    null
+   ],
+   "npc_04_ada": [
+    31.49,
+    13.22,
+    null
+   ],
+   "npc_05_bram": [
+    56.22,
+    38.82,
+    null
+   ],
+   "npc_06_ines": [
+    12.46,
+    24.46,
+    null
+   ],
+   "npc_07_moss": [
+    88.55,
+    24.62,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    18.26,
+    15.74,
+    null
+   ],
+   "npc_01_cleo": [
+    86.99,
+    10.72,
+    null
+   ],
+   "npc_02_greta": [
+    70.35,
+    59.89,
+    null
+   ],
+   "npc_03_pia": [
+    34.53,
+    36.02,
+    null
+   ],
+   "npc_04_ada": [
+    30.78,
+    9.14,
+    null
+   ],
+   "npc_05_bram": [
+    54.79,
+    36.04,
+    null
+   ],
+   "npc_06_ines": [
+    12.46,
+    24.46,
+    null
+   ],
+   "npc_07_moss": [
+    87.88,
+    23.43,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    15.27,
+    13.76,
+    null
+   ],
+   "npc_01_cleo": [
+    83.85,
+    11.18,
+    null
+   ],
+   "npc_02_greta": [
+    70.35,
+    59.89,
+    null
+   ],
+   "npc_03_pia": [
+    37.48,
+    32.85,
+    null
+   ],
+   "npc_04_ada": [
+    33.38,
+    12.83,
+    null
+   ],
+   "npc_05_bram": [
+    50.03,
+    36.06,
+    null
+   ],
+   "npc_06_ines": [
+    12.57,
+    28.78,
+    null
+   ],
+   "npc_07_moss": [
+    89.2,
+    26.46,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    12.86,
+    11.52,
+    null
+   ],
+   "npc_01_cleo": [
+    83.54,
+    7.11,
+    null
+   ],
+   "npc_02_greta": [
+    72.83,
+    57.26,
+    null
+   ],
+   "npc_03_pia": [
+    44.32,
+    50.12,
+    null
+   ],
+   "npc_04_ada": [
+    35.58,
+    15.32,
+    null
+   ],
+   "npc_05_bram": [
+    53.41,
+    40.31,
+    null
+   ],
+   "npc_06_ines": [
+    8.44,
+    24.48,
+    null
+   ],
+   "npc_07_moss": [
+    85.62,
+    26.06,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    11.22,
+    14.18,
+    null
+   ],
+   "npc_01_cleo": [
+    80.15,
+    6.21,
+    null
+   ],
+   "npc_02_greta": [
+    72.83,
+    57.26,
+    null
+   ],
+   "npc_03_pia": [
+    40.5,
+    50.22,
+    null
+   ],
+   "npc_04_ada": [
+    34.98,
+    20.05,
+    null
+   ],
+   "npc_05_bram": [
+    50.39,
+    41.23,
+    null
+   ],
+   "npc_06_ines": [
+    8.44,
+    24.48,
+    null
+   ],
+   "npc_07_moss": [
+    84.65,
+    24.6,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    13.13,
+    13.1,
+    null
+   ],
+   "npc_01_cleo": [
+    80.87,
+    1.27,
+    null
+   ],
+   "npc_02_greta": [
+    74.13,
+    61.46,
+    null
+   ],
+   "npc_03_pia": [
+    41.04,
+    51.85,
+    null
+   ],
+   "npc_04_ada": [
+    31.44,
+    18.71,
+    null
+   ],
+   "npc_05_bram": [
+    52.16,
+    39.63,
+    null
+   ],
+   "npc_06_ines": [
+    5.26,
+    20.63,
+    null
+   ],
+   "npc_07_moss": [
+    79.92,
+    22.83,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    11.77,
+    17.05,
+    null
+   ],
+   "npc_01_cleo": [
+    85.17,
+    2.67,
+    null
+   ],
+   "npc_02_greta": [
+    75.23,
+    64.32,
+    null
+   ],
+   "npc_03_pia": [
+    39.67,
+    55.98,
+    null
+   ],
+   "npc_04_ada": [
+    29.76,
+    21.92,
+    null
+   ],
+   "npc_05_bram": [
+    42.31,
+    29.53,
+    null
+   ],
+   "npc_06_ines": [
+    5.26,
+    20.63,
+    null
+   ],
+   "npc_07_moss": [
+    82.25,
+    25.04,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    12.28,
+    21.27,
+    null
+   ],
+   "npc_01_cleo": [
+    84.51,
+    0,
+    null
+   ],
+   "npc_02_greta": [
+    71.16,
+    68.05,
+    null
+   ],
+   "npc_03_pia": [
+    35.05,
+    51.54,
+    null
+   ],
+   "npc_04_ada": [
+    29.39,
+    18.0,
+    null
+   ],
+   "npc_05_bram": [
+    39.29,
+    25.74,
+    null
+   ],
+   "npc_06_ines": [
+    4.72,
+    20.46,
+    null
+   ],
+   "npc_07_moss": [
+    86.25,
+    21.69,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    13.54,
+    22.82,
+    null
+   ],
+   "npc_01_cleo": [
+    88.56,
+    2.83,
+    null
+   ],
+   "npc_02_greta": [
+    71.16,
+    68.05,
+    null
+   ],
+   "npc_03_pia": [
+    31.53,
+    47.02,
+    null
+   ],
+   "npc_04_ada": [
+    29.36,
+    19.88,
+    null
+   ],
+   "npc_05_bram": [
+    43.52,
+    27.75,
+    null
+   ],
+   "npc_06_ines": [
+    6.78,
+    17.35,
+    null
+   ],
+   "npc_07_moss": [
+    84.59,
+    21.49,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    10.15,
+    26.77,
+    null
+   ],
+   "npc_01_cleo": [
+    85.67,
+    4.47,
+    null
+   ],
+   "npc_02_greta": [
+    71.76,
+    71.06,
+    null
+   ],
+   "npc_03_pia": [
+    36.05,
+    50.6,
+    null
+   ],
+   "npc_04_ada": [
+    32.65,
+    15.34,
+    null
+   ],
+   "npc_05_bram": [
+    41.46,
+    27.83,
+    null
+   ],
+   "npc_06_ines": [
+    10.54,
+    18.42,
+    null
+   ],
+   "npc_07_moss": [
+    87.69,
+    17.3,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    5.51,
+    30.12,
+    null
+   ],
+   "npc_01_cleo": [
+    83.25,
+    7.29,
+    null
+   ],
+   "npc_02_greta": [
+    72.03,
+    73.75,
+    null
+   ],
+   "npc_03_pia": [
+    37.48,
+    48.78,
+    null
+   ],
+   "npc_04_ada": [
+    37.23,
+    10.81,
+    null
+   ],
+   "npc_05_bram": [
+    42.48,
+    31.48,
+    null
+   ],
+   "npc_06_ines": [
+    14.06,
+    21.99,
+    null
+   ],
+   "npc_07_moss": [
+    87.13,
+    12.56,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    9.34,
+    27.27,
+    null
+   ],
+   "npc_01_cleo": [
+    79.06,
+    5.2,
+    null
+   ],
+   "npc_02_greta": [
+    73.48,
+    76.33,
+    null
+   ],
+   "npc_03_pia": [
+    34.12,
+    52.84,
+    null
+   ],
+   "npc_04_ada": [
+    34.47,
+    8.4,
+    null
+   ],
+   "npc_05_bram": [
+    40.49,
+    36.42,
+    null
+   ],
+   "npc_06_ines": [
+    18.73,
+    19.12,
+    null
+   ],
+   "npc_07_moss": [
+    85.26,
+    8.16,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    9.15,
+    27.57,
+    null
+   ],
+   "npc_01_cleo": [
+    79.27,
+    1.4,
+    null
+   ],
+   "npc_02_greta": [
+    77.47,
+    76.03,
+    null
+   ],
+   "npc_03_pia": [
+    38.81,
+    66.21,
+    null
+   ],
+   "npc_04_ada": [
+    30.42,
+    7.2,
+    null
+   ],
+   "npc_05_bram": [
+    38.32,
+    34.72,
+    null
+   ],
+   "npc_06_ines": [
+    16.91,
+    18.7,
+    null
+   ],
+   "npc_07_moss": [
+    83.96,
+    10.94,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    8.96,
+    31.87,
+    null
+   ],
+   "npc_01_cleo": [
+    80.92,
+    0,
+    null
+   ],
+   "npc_02_greta": [
+    77.47,
+    76.03,
+    null
+   ],
+   "npc_03_pia": [
+    38.01,
+    63.31,
+    null
+   ],
+   "npc_04_ada": [
+    32.05,
+    9.73,
+    null
+   ],
+   "npc_05_bram": [
+    34.33,
+    31.65,
+    null
+   ],
+   "npc_06_ines": [
+    16.91,
+    18.7,
+    null
+   ],
+   "npc_07_moss": [
+    81.76,
+    14.89,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    7.46,
+    33.97,
+    null
+   ],
+   "npc_01_cleo": [
+    81.65,
+    4.88,
+    null
+   ],
+   "npc_02_greta": [
+    77.47,
+    76.03,
+    null
+   ],
+   "npc_03_pia": [
+    42.58,
+    65.06,
+    null
+   ],
+   "npc_04_ada": [
+    27.32,
+    10.7,
+    null
+   ],
+   "npc_05_bram": [
+    38.25,
+    31.79,
+    null
+   ],
+   "npc_06_ines": [
+    16.91,
+    18.7,
+    null
+   ],
+   "npc_07_moss": [
+    81.04,
+    15.21,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    6.11,
+    30.3,
+    null
+   ],
+   "npc_01_cleo": [
+    82.08,
+    1.51,
+    null
+   ],
+   "npc_02_greta": [
+    73.71,
+    74.12,
+    null
+   ],
+   "npc_03_pia": [
+    42.21,
+    67.56,
+    null
+   ],
+   "npc_04_ada": [
+    23.72,
+    14.95,
+    null
+   ],
+   "npc_05_bram": [
+    40.99,
+    35.14,
+    null
+   ],
+   "npc_06_ines": [
+    12.33,
+    23.46,
+    null
+   ],
+   "npc_07_moss": [
+    85.92,
+    12.59,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    3.09,
+    27.9,
+    null
+   ],
+   "npc_01_cleo": [
+    80.47,
+    0,
+    null
+   ],
+   "npc_02_greta": [
+    73.18,
+    75.98,
+    null
+   ],
+   "npc_03_pia": [
+    38.27,
+    67.7,
+    null
+   ],
+   "npc_04_ada": [
+    23.7,
+    19.85,
+    null
+   ],
+   "npc_05_bram": [
+    43.89,
+    32.99,
+    null
+   ],
+   "npc_06_ines": [
+    14.81,
+    20.37,
+    null
+   ],
+   "npc_07_moss": [
+    83.01,
+    10.18,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    2.76,
+    29.92,
+    null
+   ],
+   "npc_01_cleo": [
+    79.55,
+    0.36,
+    null
+   ],
+   "npc_02_greta": [
+    73.18,
+    75.98,
+    null
+   ],
+   "npc_03_pia": [
+    39.29,
+    72.72,
+    null
+   ],
+   "npc_04_ada": [
+    19.27,
+    16.77,
+    null
+   ],
+   "npc_05_bram": [
+    45.69,
+    30.52,
+    null
+   ],
+   "npc_06_ines": [
+    14.29,
+    16.0,
+    null
+   ],
+   "npc_07_moss": [
+    79.28,
+    5.85,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    0,
+    26.77,
+    null
+   ],
+   "npc_01_cleo": [
+    82.44,
+    3.27,
+    null
+   ],
+   "npc_02_greta": [
+    73.18,
+    75.98,
+    null
+   ],
+   "npc_03_pia": [
+    35.99,
+    76.02,
+    null
+   ],
+   "npc_04_ada": [
+    15.89,
+    16.15,
+    null
+   ],
+   "npc_05_bram": [
+    45.0,
+    27.87,
+    null
+   ],
+   "npc_06_ines": [
+    14.29,
+    16.0,
+    null
+   ],
+   "npc_07_moss": [
+    75.2,
+    3.06,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    0,
+    24.83,
+    null
+   ],
+   "npc_01_cleo": [
+    84.93,
+    3.86,
+    null
+   ],
+   "npc_02_greta": [
+    76.03,
+    79.37,
+    null
+   ],
+   "npc_03_pia": [
+    38.27,
+    72.29,
+    null
+   ],
+   "npc_04_ada": [
+    20.78,
+    17.34,
+    null
+   ],
+   "npc_05_bram": [
+    44.39,
+    37.44,
+    null
+   ],
+   "npc_06_ines": [
+    14.29,
+    16.0,
+    null
+   ],
+   "npc_07_moss": [
+    73.95,
+    2.83,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    0.43,
+    25.27,
+    null
+   ],
+   "npc_01_cleo": [
+    80.25,
+    1.42,
+    null
+   ],
+   "npc_02_greta": [
+    79.66,
+    81.47,
+    null
+   ],
+   "npc_03_pia": [
+    39.81,
+    75.55,
+    null
+   ],
+   "npc_04_ada": [
+    23.13,
+    14.9,
+    null
+   ],
+   "npc_05_bram": [
+    39.72,
+    42.06,
+    null
+   ],
+   "npc_06_ines": [
+    17.33,
+    13.3,
+    null
+   ],
+   "npc_07_moss": [
+    76.91,
+    5.2,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    0,
+    25.14,
+    null
+   ],
+   "npc_01_cleo": [
+    83.74,
+    5.1,
+    null
+   ],
+   "npc_02_greta": [
+    84.4,
+    78.3,
+    null
+   ],
+   "npc_03_pia": [
+    43.34,
+    73.86,
+    null
+   ],
+   "npc_04_ada": [
+    22.41,
+    11.83,
+    null
+   ],
+   "npc_05_bram": [
+    54.89,
+    42.63,
+    null
+   ],
+   "npc_06_ines": [
+    17.33,
+    13.3,
+    null
+   ],
+   "npc_07_moss": [
+    75.7,
+    0.31,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    0,
+    26.93,
+    null
+   ],
+   "npc_01_cleo": [
+    78.94,
+    6.84,
+    null
+   ],
+   "npc_02_greta": [
+    84.4,
+    78.3,
+    null
+   ],
+   "npc_03_pia": [
+    44.2,
+    74.61,
+    null
+   ],
+   "npc_04_ada": [
+    20.66,
+    13.27,
+    null
+   ],
+   "npc_05_bram": [
+    44.8,
+    39.18,
+    null
+   ],
+   "npc_06_ines": [
+    13.49,
+    18.16,
+    null
+   ],
+   "npc_07_moss": [
+    73.13,
+    1.18,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    2.96,
+    30.04,
+    null
+   ],
+   "npc_01_cleo": [
+    78.73,
+    11.71,
+    null
+   ],
+   "npc_02_greta": [
+    84.4,
+    78.3,
+    null
+   ],
+   "npc_03_pia": [
+    44.68,
+    73.48,
+    null
+   ],
+   "npc_04_ada": [
+    18.26,
+    15.8,
+    null
+   ],
+   "npc_05_bram": [
+    45.22,
+    33.8,
+    null
+   ],
+   "npc_06_ines": [
+    13.49,
+    18.16,
+    null
+   ],
+   "npc_07_moss": [
+    73.21,
+    0,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    7.78,
+    26.73,
+    null
+   ],
+   "npc_01_cleo": [
+    77.45,
+    15.33,
+    null
+   ],
+   "npc_02_greta": [
+    82.75,
+    79.45,
+    null
+   ],
+   "npc_03_pia": [
+    59.93,
+    62.52,
+    null
+   ],
+   "npc_04_ada": [
+    18.58,
+    14.07,
+    null
+   ],
+   "npc_05_bram": [
+    44.39,
+    38.37,
+    null
+   ],
+   "npc_06_ines": [
+    13.49,
+    18.16,
+    null
+   ],
+   "npc_07_moss": [
+    72.68,
+    0,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    7.35,
+    30.05,
+    null
+   ],
+   "npc_01_cleo": [
+    72.74,
+    12.52,
+    null
+   ],
+   "npc_02_greta": [
+    82.72,
+    79.17,
+    null
+   ],
+   "npc_03_pia": [
+    61.87,
+    60.11,
+    null
+   ],
+   "npc_04_ada": [
+    19.71,
+    10.79,
+    null
+   ],
+   "npc_05_bram": [
+    40.73,
+    38.21,
+    null
+   ],
+   "npc_06_ines": [
+    15.28,
+    18.62,
+    null
+   ],
+   "npc_07_moss": [
+    73.39,
+    0,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    8.02,
+    32.58,
+    null
+   ],
+   "npc_01_cleo": [
+    77.44,
+    15.74,
+    null
+   ],
+   "npc_02_greta": [
+    78.05,
+    83.51,
+    null
+   ],
+   "npc_03_pia": [
+    65.33,
+    56.88,
+    null
+   ],
+   "npc_04_ada": [
+    14.87,
+    14.69,
+    null
+   ],
+   "npc_05_bram": [
+    41.06,
+    41.83,
+    null
+   ],
+   "npc_06_ines": [
+    10.54,
+    16.99,
+    null
+   ],
+   "npc_07_moss": [
+    74.63,
+    0,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    5.81,
+    36.78,
+    null
+   ],
+   "npc_01_cleo": [
+    82.34,
+    15.15,
+    null
+   ],
+   "npc_02_greta": [
+    81.16,
+    85.83,
+    null
+   ],
+   "npc_03_pia": [
+    65.85,
+    58.0,
+    null
+   ],
+   "npc_04_ada": [
+    16.86,
+    14.33,
+    null
+   ],
+   "npc_05_bram": [
+    57.43,
+    37.72,
+    null
+   ],
+   "npc_06_ines": [
+    10.54,
+    16.99,
+    null
+   ],
+   "npc_07_moss": [
+    71.87,
+    0,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    5.91,
+    36.79,
+    null
+   ],
+   "npc_01_cleo": [
+    84.79,
+    18.91,
+    null
+   ],
+   "npc_02_greta": [
+    83.48,
+    87.41,
+    null
+   ],
+   "npc_03_pia": [
+    73.65,
+    54.76,
+    null
+   ],
+   "npc_04_ada": [
+    13.84,
+    16.56,
+    null
+   ],
+   "npc_05_bram": [
+    48.48,
+    45.47,
+    null
+   ],
+   "npc_06_ines": [
+    7.72,
+    16.36,
+    null
+   ],
+   "npc_07_moss": [
+    69.41,
+    3.31,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    7.17,
+    33.05,
+    null
+   ],
+   "npc_01_cleo": [
+    88.42,
+    21.77,
+    null
+   ],
+   "npc_02_greta": [
+    85.22,
+    91.94,
+    null
+   ],
+   "npc_03_pia": [
+    73.75,
+    51.25,
+    null
+   ],
+   "npc_04_ada": [
+    12.72,
+    13.05,
+    null
+   ],
+   "npc_05_bram": [
+    48.19,
+    47.96,
+    null
+   ],
+   "npc_06_ines": [
+    2.88,
+    20.66,
+    null
+   ],
+   "npc_07_moss": [
+    72.09,
+    4.01,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    9.98,
+    31.11,
+    null
+   ],
+   "npc_01_cleo": [
+    89.14,
+    23.25,
+    null
+   ],
+   "npc_02_greta": [
+    85.22,
+    91.94,
+    null
+   ],
+   "npc_03_pia": [
+    68.14,
+    57.86,
+    null
+   ],
+   "npc_04_ada": [
+    16.42,
+    8.55,
+    null
+   ],
+   "npc_05_bram": [
+    44.05,
+    47.85,
+    null
+   ],
+   "npc_06_ines": [
+    1.6,
+    23.55,
+    null
+   ],
+   "npc_07_moss": [
+    69.32,
+    0,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    11.95,
+    33.92,
+    null
+   ],
+   "npc_01_cleo": [
+    84.51,
+    25.82,
+    null
+   ],
+   "npc_02_greta": [
+    83.34,
+    87.67,
+    null
+   ],
+   "npc_03_pia": [
+    67.51,
+    60.55,
+    null
+   ],
+   "npc_04_ada": [
+    13.2,
+    7.61,
+    null
+   ],
+   "npc_05_bram": [
+    44.65,
+    47.47,
+    null
+   ],
+   "npc_06_ines": [
+    5.25,
+    19.34,
+    null
+   ],
+   "npc_07_moss": [
+    74.1,
+    0,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    15.38,
+    33.62,
+    null
+   ],
+   "npc_01_cleo": [
+    86.64,
+    28.1,
+    null
+   ],
+   "npc_02_greta": [
+    84.92,
+    82.89,
+    null
+   ],
+   "npc_03_pia": [
+    65.88,
+    56.83,
+    null
+   ],
+   "npc_04_ada": [
+    16.11,
+    5.67,
+    null
+   ],
+   "npc_05_bram": [
+    53.19,
+    35.27,
+    null
+   ],
+   "npc_06_ines": [
+    6.61,
+    21.74,
+    null
+   ],
+   "npc_07_moss": [
+    73.74,
+    0,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    19.64,
+    32.42,
+    null
+   ],
+   "npc_01_cleo": [
+    88.76,
+    26.89,
+    null
+   ],
+   "npc_02_greta": [
+    85.78,
+    84.4,
+    null
+   ],
+   "npc_03_pia": [
+    57.81,
+    58.07,
+    null
+   ],
+   "npc_04_ada": [
+    12.82,
+    2.16,
+    null
+   ],
+   "npc_05_bram": [
+    37.73,
+    27.14,
+    null
+   ],
+   "npc_06_ines": [
+    10.72,
+    21.14,
+    null
+   ],
+   "npc_07_moss": [
+    76.75,
+    0,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    22.74,
+    31.06,
+    null
+   ],
+   "npc_01_cleo": [
+    84.03,
+    26.93,
+    null
+   ],
+   "npc_02_greta": [
+    86.83,
+    80.11,
+    null
+   ],
+   "npc_03_pia": [
+    58.67,
+    56.2,
+    null
+   ],
+   "npc_04_ada": [
+    17.59,
+    2.59,
+    null
+   ],
+   "npc_05_bram": [
+    29.77,
+    31.84,
+    null
+   ],
+   "npc_06_ines": [
+    14.35,
+    22.92,
+    null
+   ],
+   "npc_07_moss": [
+    71.96,
+    0,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    24.13,
+    31.15,
+    null
+   ],
+   "npc_01_cleo": [
+    82.43,
+    25.62,
+    null
+   ],
+   "npc_02_greta": [
+    86.83,
+    80.11,
+    null
+   ],
+   "npc_03_pia": [
+    58.8,
+    57.15,
+    null
+   ],
+   "npc_04_ada": [
+    16.93,
+    2.24,
+    null
+   ],
+   "npc_05_bram": [
+    26.12,
+    32.31,
+    null
+   ],
+   "npc_06_ines": [
+    14.35,
+    22.92,
+    null
+   ],
+   "npc_07_moss": [
+    70.56,
+    1.9,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    20.87,
+    32.66,
+    null
+   ],
+   "npc_01_cleo": [
+    79.28,
+    27.04,
+    null
+   ],
+   "npc_02_greta": [
+    91.41,
+    79.03,
+    null
+   ],
+   "npc_03_pia": [
+    59.42,
+    61.91,
+    null
+   ],
+   "npc_04_ada": [
+    15.93,
+    1.2,
+    null
+   ],
+   "npc_05_bram": [
+    24.49,
+    32.87,
+    null
+   ],
+   "npc_06_ines": [
+    10.11,
+    23.5,
+    null
+   ],
+   "npc_07_moss": [
+    73.38,
+    5.82,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    21.88,
+    37.5,
+    null
+   ],
+   "npc_01_cleo": [
+    79.74,
+    23.8,
+    null
+   ],
+   "npc_02_greta": [
+    91.19,
+    82.68,
+    null
+   ],
+   "npc_03_pia": [
+    64.21,
+    65.03,
+    null
+   ],
+   "npc_04_ada": [
+    11.75,
+    0,
+    null
+   ],
+   "npc_05_bram": [
+    24.16,
+    32.28,
+    null
+   ],
+   "npc_06_ines": [
+    10.11,
+    23.5,
+    null
+   ],
+   "npc_07_moss": [
+    70.78,
+    6.76,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    23.55,
+    33.4,
+    null
+   ],
+   "npc_01_cleo": [
+    75.32,
+    24.54,
+    null
+   ],
+   "npc_02_greta": [
+    92.1,
+    83.96,
+    null
+   ],
+   "npc_03_pia": [
+    60.68,
+    64.02,
+    null
+   ],
+   "npc_04_ada": [
+    10.21,
+    0,
+    null
+   ],
+   "npc_05_bram": [
+    25.79,
+    30.64,
+    null
+   ],
+   "npc_06_ines": [
+    10.11,
+    23.5,
+    null
+   ],
+   "npc_07_moss": [
+    70.79,
+    6.82,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    25.99,
+    37.83,
+    null
+   ],
+   "npc_01_cleo": [
+    74.62,
+    24.78,
+    null
+   ],
+   "npc_02_greta": [
+    96.3,
+    85.85,
+    null
+   ],
+   "npc_03_pia": [
+    62.45,
+    66.08,
+    null
+   ],
+   "npc_04_ada": [
+    11.88,
+    0,
+    null
+   ],
+   "npc_05_bram": [
+    21.26,
+    34.01,
+    null
+   ],
+   "npc_06_ines": [
+    5.78,
+    18.81,
+    null
+   ],
+   "npc_07_moss": [
+    70.83,
+    2.69,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    21.49,
+    36.94,
+    null
+   ],
+   "npc_01_cleo": [
+    73.78,
+    20.35,
+    null
+   ],
+   "npc_02_greta": [
+    95.61,
+    83.07,
+    null
+   ],
+   "npc_03_pia": [
+    62.35,
+    66.01,
+    null
+   ],
+   "npc_04_ada": [
+    10.67,
+    0,
+    null
+   ],
+   "npc_05_bram": [
+    25.85,
+    34.01,
+    null
+   ],
+   "npc_06_ines": [
+    5.78,
+    18.81,
+    null
+   ],
+   "npc_07_moss": [
+    70.16,
+    2.73,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    21.18,
+    39.61,
+    null
+   ],
+   "npc_01_cleo": [
+    74.84,
+    19.57,
+    null
+   ],
+   "npc_02_greta": [
+    95.61,
+    83.07,
+    null
+   ],
+   "npc_03_pia": [
+    62.03,
+    62.05,
+    null
+   ],
+   "npc_04_ada": [
+    6.19,
+    0,
+    null
+   ],
+   "npc_05_bram": [
+    29.72,
+    37.0,
+    null
+   ],
+   "npc_06_ines": [
+    7.13,
+    19.61,
+    null
+   ],
+   "npc_07_moss": [
+    68.2,
+    6.76,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    22.84,
+    36.08,
+    null
+   ],
+   "npc_01_cleo": [
+    77.49,
+    17.01,
+    null
+   ],
+   "npc_02_greta": [
+    95.61,
+    83.07,
+    null
+   ],
+   "npc_03_pia": [
+    64.21,
+    66.84,
+    null
+   ],
+   "npc_04_ada": [
+    2.61,
+    3.05,
+    null
+   ],
+   "npc_05_bram": [
+    33.58,
+    41.52,
+    null
+   ],
+   "npc_06_ines": [
+    11.75,
+    17.5,
+    null
+   ],
+   "npc_07_moss": [
+    71.16,
+    2.28,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    17.85,
+    39.44,
+    null
+   ],
+   "npc_01_cleo": [
+    75.75,
+    12.72,
+    null
+   ],
+   "npc_02_greta": [
+    91.02,
+    86.85,
+    null
+   ],
+   "npc_03_pia": [
+    64.09,
+    70.21,
+    null
+   ],
+   "npc_04_ada": [
+    0,
+    1.13,
+    null
+   ],
+   "npc_05_bram": [
+    31.16,
+    45.5,
+    null
+   ],
+   "npc_06_ines": [
+    14.82,
+    22.3,
+    null
+   ],
+   "npc_07_moss": [
+    68.01,
+    4.34,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    19.62,
+    38.92,
+    null
+   ],
+   "npc_01_cleo": [
+    72.59,
+    13.87,
+    null
+   ],
+   "npc_02_greta": [
+    86.22,
+    90.58,
+    null
+   ],
+   "npc_03_pia": [
+    54.55,
+    71.37,
+    null
+   ],
+   "npc_04_ada": [
+    3.06,
+    1.53,
+    null
+   ],
+   "npc_05_bram": [
+    27.96,
+    42.57,
+    null
+   ],
+   "npc_06_ines": [
+    14.82,
+    22.3,
+    null
+   ],
+   "npc_07_moss": [
+    72.44,
+    5.6,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    16.63,
+    39.8,
+    null
+   ],
+   "npc_01_cleo": [
+    72.12,
+    12.49,
+    null
+   ],
+   "npc_02_greta": [
+    86.22,
+    90.58,
+    null
+   ],
+   "npc_03_pia": [
+    51.29,
+    63.29,
+    null
+   ],
+   "npc_04_ada": [
+    6.02,
+    0,
+    null
+   ],
+   "npc_05_bram": [
+    21.45,
+    43.12,
+    null
+   ],
+   "npc_06_ines": [
+    12.13,
+    24.31,
+    null
+   ],
+   "npc_07_moss": [
+    69.35,
+    0.66,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    21.27,
+    38.23,
+    null
+   ],
+   "npc_01_cleo": [
+    74.36,
+    8.33,
+    null
+   ],
+   "npc_02_greta": [
+    82.5,
+    88.82,
+    null
+   ],
+   "npc_03_pia": [
+    54.04,
+    64.18,
+    null
+   ],
+   "npc_04_ada": [
+    2.75,
+    0,
+    null
+   ],
+   "npc_05_bram": [
+    24.65,
+    41.86,
+    null
+   ],
+   "npc_06_ines": [
+    11.82,
+    23.42,
+    null
+   ],
+   "npc_07_moss": [
+    71.66,
+    0,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    20.03,
+    37.37,
+    null
+   ],
+   "npc_01_cleo": [
+    78.81,
+    9.66,
+    null
+   ],
+   "npc_02_greta": [
+    82.5,
+    88.82,
+    null
+   ],
+   "npc_03_pia": [
+    58.86,
+    63.32,
+    null
+   ],
+   "npc_04_ada": [
+    0,
+    4.39,
+    null
+   ],
+   "npc_05_bram": [
+    22.15,
+    40.02,
+    null
+   ],
+   "npc_06_ines": [
+    12.45,
+    20.49,
+    null
+   ],
+   "npc_07_moss": [
+    70.12,
+    2.82,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    22.83,
+    36.79,
+    null
+   ],
+   "npc_01_cleo": [
+    74.24,
+    5.33,
+    null
+   ],
+   "npc_02_greta": [
+    86.69,
+    92.02,
+    null
+   ],
+   "npc_03_pia": [
+    60.4,
+    60.56,
+    null
+   ],
+   "npc_04_ada": [
+    0,
+    6.76,
+    null
+   ],
+   "npc_05_bram": [
+    19.48,
+    36.88,
+    null
+   ],
+   "npc_06_ines": [
+    14.6,
+    18.96,
+    null
+   ],
+   "npc_07_moss": [
+    71.66,
+    1.75,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    27.57,
+    38.51,
+    null
+   ],
+   "npc_01_cleo": [
+    70.24,
+    3.67,
+    null
+   ],
+   "npc_02_greta": [
+    86.69,
+    92.02,
+    null
+   ],
+   "npc_03_pia": [
+    62.59,
+    58.58,
+    null
+   ],
+   "npc_04_ada": [
+    0,
+    8.99,
+    null
+   ],
+   "npc_05_bram": [
+    22.63,
+    41.73,
+    null
+   ],
+   "npc_06_ines": [
+    14.6,
+    18.96,
+    null
+   ],
+   "npc_07_moss": [
+    71.64,
+    1.1,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    24.66,
+    43.34,
+    null
+   ],
+   "npc_01_cleo": [
+    68.5,
+    6.45,
+    null
+   ],
+   "npc_02_greta": [
+    83.06,
+    94.6,
+    null
+   ],
+   "npc_03_pia": [
+    60.44,
+    58.5,
+    null
+   ],
+   "npc_04_ada": [
+    4.88,
+    7.97,
+    null
+   ],
+   "npc_05_bram": [
+    19.56,
+    38.2,
+    null
+   ],
+   "npc_06_ines": [
+    15.49,
+    23.6,
+    null
+   ],
+   "npc_07_moss": [
+    70.77,
+    2.53,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    27.31,
+    45.12,
+    null
+   ],
+   "npc_01_cleo": [
+    70.08,
+    11.16,
+    null
+   ],
+   "npc_02_greta": [
+    83.06,
+    94.6,
+    null
+   ],
+   "npc_03_pia": [
+    58.87,
+    60.79,
+    null
+   ],
+   "npc_04_ada": [
+    5.01,
+    12.51,
+    null
+   ],
+   "npc_05_bram": [
+    17.99,
+    38.28,
+    null
+   ],
+   "npc_06_ines": [
+    15.48,
+    22.26,
+    null
+   ],
+   "npc_07_moss": [
+    66.2,
+    1.74,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    24.12,
+    45.11,
+    null
+   ],
+   "npc_01_cleo": [
+    67.66,
+    13.06,
+    null
+   ],
+   "npc_02_greta": [
+    83.06,
+    94.6,
+    null
+   ],
+   "npc_03_pia": [
+    61.63,
+    57.38,
+    null
+   ],
+   "npc_04_ada": [
+    0.59,
+    14.16,
+    null
+   ],
+   "npc_05_bram": [
+    13.44,
+    36.72,
+    null
+   ],
+   "npc_06_ines": [
+    15.61,
+    26.14,
+    null
+   ],
+   "npc_07_moss": [
+    66.37,
+    0,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    24.95,
+    43.46,
+    null
+   ],
+   "npc_01_cleo": [
+    70.51,
+    10.13,
+    null
+   ],
+   "npc_02_greta": [
+    83.06,
+    94.6,
+    null
+   ],
+   "npc_03_pia": [
+    68.6,
+    63.39,
+    null
+   ],
+   "npc_04_ada": [
+    0,
+    18.75,
+    null
+   ],
+   "npc_05_bram": [
+    11.61,
+    38.57,
+    null
+   ],
+   "npc_06_ines": [
+    15.61,
+    26.14,
+    null
+   ],
+   "npc_07_moss": [
+    69.4,
+    0,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    25.4,
+    38.71,
+    null
+   ],
+   "npc_01_cleo": [
+    74.11,
+    11.9,
+    null
+   ],
+   "npc_02_greta": [
+    87.63,
+    90.43,
+    null
+   ],
+   "npc_03_pia": [
+    63.76,
+    67.63,
+    null
+   ],
+   "npc_04_ada": [
+    3.15,
+    16.5,
+    null
+   ],
+   "npc_05_bram": [
+    7.02,
+    34.93,
+    null
+   ],
+   "npc_06_ines": [
+    15.61,
+    26.14,
+    null
+   ],
+   "npc_07_moss": [
+    71.05,
+    0.83,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    29.87,
+    33.74,
+    null
+   ],
+   "npc_01_cleo": [
+    79.08,
+    7.94,
+    null
+   ],
+   "npc_02_greta": [
+    83.05,
+    92.38,
+    null
+   ],
+   "npc_03_pia": [
+    60.0,
+    71.4,
+    null
+   ],
+   "npc_04_ada": [
+    2.35,
+    14.16,
+    null
+   ],
+   "npc_05_bram": [
+    7.72,
+    38.83,
+    null
+   ],
+   "npc_06_ines": [
+    12.76,
+    21.3,
+    null
+   ],
+   "npc_07_moss": [
+    67.29,
+    0.01,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    29.71,
+    37.53,
+    null
+   ],
+   "npc_01_cleo": [
+    81.67,
+    5.96,
+    null
+   ],
+   "npc_02_greta": [
+    84.0,
+    95.14,
+    null
+   ],
+   "npc_03_pia": [
+    63.04,
+    76.18,
+    null
+   ],
+   "npc_04_ada": [
+    0,
+    16.4,
+    null
+   ],
+   "npc_05_bram": [
+    7.88,
+    39.46,
+    null
+   ],
+   "npc_06_ines": [
+    13.65,
+    21.24,
+    null
+   ],
+   "npc_07_moss": [
+    63.58,
+    0,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    30.32,
+    36.15,
+    null
+   ],
+   "npc_01_cleo": [
+    80.38,
+    10.68,
+    null
+   ],
+   "npc_02_greta": [
+    80.75,
+    91.34,
+    null
+   ],
+   "npc_03_pia": [
+    45.67,
+    74.62,
+    null
+   ],
+   "npc_04_ada": [
+    4.1,
+    20.48,
+    null
+   ],
+   "npc_05_bram": [
+    11.14,
+    43.21,
+    null
+   ],
+   "npc_06_ines": [
+    13.65,
+    21.24,
+    null
+   ],
+   "npc_07_moss": [
+    66.47,
+    0,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    32.37,
+    39.0,
+    null
+   ],
+   "npc_01_cleo": [
+    79.63,
+    7.84,
+    null
+   ],
+   "npc_02_greta": [
+    83.64,
+    95.7,
+    null
+   ],
+   "npc_03_pia": [
+    40.75,
+    73.71,
+    null
+   ],
+   "npc_04_ada": [
+    9.09,
+    21.36,
+    null
+   ],
+   "npc_05_bram": [
+    7.04,
+    44.33,
+    null
+   ],
+   "npc_06_ines": [
+    18.32,
+    23.51,
+    null
+   ],
+   "npc_07_moss": [
+    61.66,
+    0,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    32.38,
+    42.43,
+    null
+   ],
+   "npc_01_cleo": [
+    76.68,
+    11.47,
+    null
+   ],
+   "npc_02_greta": [
+    81.31,
+    99.83,
+    null
+   ],
+   "npc_03_pia": [
+    38.68,
+    75.72,
+    null
+   ],
+   "npc_04_ada": [
+    9.97,
+    20.8,
+    null
+   ],
+   "npc_05_bram": [
+    29.49,
+    40.18,
+    null
+   ],
+   "npc_06_ines": [
+    18.32,
+    23.51,
+    null
+   ],
+   "npc_07_moss": [
+    64.93,
+    1.45,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    30.71,
+    39.5,
+    null
+   ],
+   "npc_01_cleo": [
+    72.97,
+    15.61,
+    null
+   ],
+   "npc_02_greta": [
+    82.28,
+    96.2,
+    null
+   ],
+   "npc_03_pia": [
+    36.33,
+    77.46,
+    null
+   ],
+   "npc_04_ada": [
+    14.59,
+    16.71,
+    null
+   ],
+   "npc_05_bram": [
+    30.47,
+    45.03,
+    null
+   ],
+   "npc_06_ines": [
+    20.29,
+    19.05,
+    null
+   ],
+   "npc_07_moss": [
+    66.51,
+    2.17,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    34.37,
+    35.28,
+    null
+   ],
+   "npc_01_cleo": [
+    69.9,
+    15.5,
+    null
+   ],
+   "npc_02_greta": [
+    85.77,
+    94.25,
+    null
+   ],
+   "npc_03_pia": [
+    39.13,
+    80.28,
+    null
+   ],
+   "npc_04_ada": [
+    17.05,
+    21.23,
+    null
+   ],
+   "npc_05_bram": [
+    28.71,
+    42.77,
+    null
+   ],
+   "npc_06_ines": [
+    16.14,
+    17.87,
+    null
+   ],
+   "npc_07_moss": [
+    64.9,
+    0,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    38.98,
+    35.44,
+    null
+   ],
+   "npc_01_cleo": [
+    73.85,
+    16.02,
+    null
+   ],
+   "npc_02_greta": [
+    82.13,
+    98.76,
+    null
+   ],
+   "npc_03_pia": [
+    38.56,
+    58.78,
+    null
+   ],
+   "npc_04_ada": [
+    12.31,
+    16.83,
+    null
+   ],
+   "npc_05_bram": [
+    32.38,
+    47.43,
+    null
+   ],
+   "npc_06_ines": [
+    17.63,
+    18.3,
+    null
+   ],
+   "npc_07_moss": [
+    64.4,
+    0,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    35.33,
+    33.68,
+    null
+   ],
+   "npc_01_cleo": [
+    76.74,
+    16.32,
+    null
+   ],
+   "npc_02_greta": [
+    78.07,
+    100,
+    null
+   ],
+   "npc_03_pia": [
+    39.24,
+    59.88,
+    null
+   ],
+   "npc_04_ada": [
+    15.95,
+    12.02,
+    null
+   ],
+   "npc_05_bram": [
+    31.59,
+    51.9,
+    null
+   ],
+   "npc_06_ines": [
+    15.36,
+    14.55,
+    null
+   ],
+   "npc_07_moss": [
+    68.64,
+    0,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    33.37,
+    35.77,
+    null
+   ],
+   "npc_01_cleo": [
+    72.29,
+    18.43,
+    null
+   ],
+   "npc_02_greta": [
+    78.61,
+    100,
+    null
+   ],
+   "npc_03_pia": [
+    53.51,
+    60.77,
+    null
+   ],
+   "npc_04_ada": [
+    15.25,
+    7.42,
+    null
+   ],
+   "npc_05_bram": [
+    28.4,
+    56.04,
+    null
+   ],
+   "npc_06_ines": [
+    15.36,
+    14.55,
+    null
+   ],
+   "npc_07_moss": [
+    68.06,
+    1.23,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    30.63,
+    38.01,
+    null
+   ],
+   "npc_01_cleo": [
+    71.07,
+    22.23,
+    null
+   ],
+   "npc_02_greta": [
+    81.2,
+    100,
+    null
+   ],
+   "npc_03_pia": [
+    62.55,
+    49.5,
+    null
+   ],
+   "npc_04_ada": [
+    18.09,
+    11.67,
+    null
+   ],
+   "npc_05_bram": [
+    38.58,
+    43.1,
+    null
+   ],
+   "npc_06_ines": [
+    16.87,
+    16.67,
+    null
+   ],
+   "npc_07_moss": [
+    68.57,
+    1.73,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    33.91,
+    36.98,
+    null
+   ],
+   "npc_01_cleo": [
+    75.23,
+    21.92,
+    null
+   ],
+   "npc_02_greta": [
+    81.2,
+    100,
+    null
+   ],
+   "npc_03_pia": [
+    62.94,
+    52.95,
+    null
+   ],
+   "npc_04_ada": [
+    18.39,
+    12.06,
+    null
+   ],
+   "npc_05_bram": [
+    35.76,
+    42.41,
+    null
+   ],
+   "npc_06_ines": [
+    17.3,
+    20.86,
+    null
+   ],
+   "npc_07_moss": [
+    65.96,
+    0,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    31.77,
+    32.14,
+    null
+   ],
+   "npc_01_cleo": [
+    78.1,
+    20.82,
+    null
+   ],
+   "npc_02_greta": [
+    82.52,
+    96.7,
+    null
+   ],
+   "npc_03_pia": [
+    58.92,
+    57.42,
+    null
+   ],
+   "npc_04_ada": [
+    18.46,
+    7.34,
+    null
+   ],
+   "npc_05_bram": [
+    33.07,
+    41.1,
+    null
+   ],
+   "npc_06_ines": [
+    18.11,
+    25.01,
+    null
+   ],
+   "npc_07_moss": [
+    70.42,
+    3.84,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    34.93,
+    28.56,
+    null
+   ],
+   "npc_01_cleo": [
+    78.53,
+    23.15,
+    null
+   ],
+   "npc_02_greta": [
+    82.52,
+    96.7,
+    null
+   ],
+   "npc_03_pia": [
+    63.49,
+    54.95,
+    null
+   ],
+   "npc_04_ada": [
+    16.1,
+    7.94,
+    null
+   ],
+   "npc_05_bram": [
+    37.54,
+    44.88,
+    null
+   ],
+   "npc_06_ines": [
+    18.11,
+    25.01,
+    null
+   ],
+   "npc_07_moss": [
+    67.96,
+    2.51,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    37.01,
+    30.08,
+    null
+   ],
+   "npc_01_cleo": [
+    74.25,
+    25.11,
+    null
+   ],
+   "npc_02_greta": [
+    82.52,
+    96.7,
+    null
+   ],
+   "npc_03_pia": [
+    66.44,
+    59.65,
+    null
+   ],
+   "npc_04_ada": [
+    13.85,
+    8.13,
+    null
+   ],
+   "npc_05_bram": [
+    40.97,
+    43.96,
+    null
+   ],
+   "npc_06_ines": [
+    18.11,
+    25.01,
+    null
+   ],
+   "npc_07_moss": [
+    70.94,
+    5.78,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    40.48,
+    28.04,
+    null
+   ],
+   "npc_01_cleo": [
+    77.49,
+    25.56,
+    null
+   ],
+   "npc_02_greta": [
+    84.31,
+    98.86,
+    null
+   ],
+   "npc_03_pia": [
+    71.89,
+    51.36,
+    null
+   ],
+   "npc_04_ada": [
+    11.27,
+    4.19,
+    null
+   ],
+   "npc_05_bram": [
+    38.26,
+    41.27,
+    null
+   ],
+   "npc_06_ines": [
+    18.11,
+    25.01,
+    null
+   ],
+   "npc_07_moss": [
+    75.29,
+    8.73,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    39.29,
+    27.52,
+    null
+   ],
+   "npc_01_cleo": [
+    73.46,
+    26.17,
+    null
+   ],
+   "npc_02_greta": [
+    84.31,
+    98.86,
+    null
+   ],
+   "npc_03_pia": [
+    70.61,
+    48.32,
+    null
+   ],
+   "npc_04_ada": [
+    7.63,
+    7.83,
+    null
+   ],
+   "npc_05_bram": [
+    34.21,
+    42.27,
+    null
+   ],
+   "npc_06_ines": [
+    19.08,
+    28.16,
+    null
+   ],
+   "npc_07_moss": [
+    78.46,
+    12.32,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    39.67,
+    30.4,
+    null
+   ],
+   "npc_01_cleo": [
+    76.8,
+    24.48,
+    null
+   ],
+   "npc_02_greta": [
+    84.31,
+    98.86,
+    null
+   ],
+   "npc_03_pia": [
+    70.29,
+    47.35,
+    null
+   ],
+   "npc_04_ada": [
+    4.51,
+    12.68,
+    null
+   ],
+   "npc_05_bram": [
+    32.66,
+    40.52,
+    null
+   ],
+   "npc_06_ines": [
+    19.08,
+    28.16,
+    null
+   ],
+   "npc_07_moss": [
+    82.49,
+    16.73,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    43.13,
+    25.98,
+    null
+   ],
+   "npc_01_cleo": [
+    79.59,
+    23.39,
+    null
+   ],
+   "npc_02_greta": [
+    89.21,
+    100,
+    null
+   ],
+   "npc_03_pia": [
+    66.71,
+    42.7,
+    null
+   ],
+   "npc_04_ada": [
+    5.82,
+    10.8,
+    null
+   ],
+   "npc_05_bram": [
+    27.85,
+    38.92,
+    null
+   ],
+   "npc_06_ines": [
+    23.11,
+    31.31,
+    null
+   ],
+   "npc_07_moss": [
+    78.61,
+    18.99,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    46.05,
+    22.19,
+    null
+   ],
+   "npc_01_cleo": [
+    83.02,
+    26.68,
+    null
+   ],
+   "npc_02_greta": [
+    85.42,
+    98.25,
+    null
+   ],
+   "npc_03_pia": [
+    69.42,
+    45.72,
+    null
+   ],
+   "npc_04_ada": [
+    8.57,
+    15.07,
+    null
+   ],
+   "npc_05_bram": [
+    25.12,
+    37.17,
+    null
+   ],
+   "npc_06_ines": [
+    23.11,
+    31.31,
+    null
+   ],
+   "npc_07_moss": [
+    83.58,
+    18.95,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    48.72,
+    20.55,
+    null
+   ],
+   "npc_01_cleo": [
+    85.04,
+    30.56,
+    null
+   ],
+   "npc_02_greta": [
+    86.15,
+    97.33,
+    null
+   ],
+   "npc_03_pia": [
+    57.93,
+    35.7,
+    null
+   ],
+   "npc_04_ada": [
+    10.88,
+    16.23,
+    null
+   ],
+   "npc_05_bram": [
+    26.31,
+    34.44,
+    null
+   ],
+   "npc_06_ines": [
+    23.11,
+    31.31,
+    null
+   ],
+   "npc_07_moss": [
+    84.9,
+    23.28,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    48.81,
+    16.15,
+    null
+   ],
+   "npc_01_cleo": [
+    84.86,
+    34.65,
+    null
+   ],
+   "npc_02_greta": [
+    89.0,
+    95.99,
+    null
+   ],
+   "npc_03_pia": [
+    54.2,
+    31.82,
+    null
+   ],
+   "npc_04_ada": [
+    7.19,
+    11.43,
+    null
+   ],
+   "npc_05_bram": [
+    23.36,
+    29.47,
+    null
+   ],
+   "npc_06_ines": [
+    22.25,
+    29.91,
+    null
+   ],
+   "npc_07_moss": [
+    84.83,
+    18.31,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    48.38,
+    13.2,
+    null
+   ],
+   "npc_01_cleo": [
+    81.08,
+    34.66,
+    null
+   ],
+   "npc_02_greta": [
+    90.19,
+    97.73,
+    null
+   ],
+   "npc_03_pia": [
+    49.89,
+    26.98,
+    null
+   ],
+   "npc_04_ada": [
+    11.24,
+    7.19,
+    null
+   ],
+   "npc_05_bram": [
+    20.36,
+    33.07,
+    null
+   ],
+   "npc_06_ines": [
+    26.61,
+    27.51,
+    null
+   ],
+   "npc_07_moss": [
+    82.17,
+    17.12,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    45.23,
+    9.56,
+    null
+   ],
+   "npc_01_cleo": [
+    82.45,
+    34.91,
+    null
+   ],
+   "npc_02_greta": [
+    90.19,
+    97.73,
+    null
+   ],
+   "npc_03_pia": [
+    46.36,
+    22.75,
+    null
+   ],
+   "npc_04_ada": [
+    12.8,
+    3.07,
+    null
+   ],
+   "npc_05_bram": [
+    15.63,
+    29.01,
+    null
+   ],
+   "npc_06_ines": [
+    26.61,
+    27.51,
+    null
+   ],
+   "npc_07_moss": [
+    83.06,
+    17.42,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    44.18,
+    8.79,
+    null
+   ],
+   "npc_01_cleo": [
+    87.33,
+    37.61,
+    null
+   ],
+   "npc_02_greta": [
+    94.78,
+    100,
+    null
+   ],
+   "npc_03_pia": [
+    45.75,
+    20.06,
+    null
+   ],
+   "npc_04_ada": [
+    14.9,
+    2.96,
+    null
+   ],
+   "npc_05_bram": [
+    20.53,
+    34.0,
+    null
+   ],
+   "npc_06_ines": [
+    26.57,
+    31.91,
+    null
+   ],
+   "npc_07_moss": [
+    78.32,
+    17.12,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    40.24,
+    8.63,
+    null
+   ],
+   "npc_01_cleo": [
+    86.77,
+    36.09,
+    null
+   ],
+   "npc_02_greta": [
+    91.11,
+    95.18,
+    null
+   ],
+   "npc_03_pia": [
+    44.27,
+    18.26,
+    null
+   ],
+   "npc_04_ada": [
+    17.86,
+    0,
+    null
+   ],
+   "npc_05_bram": [
+    19.52,
+    32.85,
+    null
+   ],
+   "npc_06_ines": [
+    31.2,
+    33.33,
+    null
+   ],
+   "npc_07_moss": [
+    76.67,
+    12.48,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    41.06,
+    4.3,
+    null
+   ],
+   "npc_01_cleo": [
+    88.2,
+    33.92,
+    null
+   ],
+   "npc_02_greta": [
+    91.11,
+    95.18,
+    null
+   ],
+   "npc_03_pia": [
+    44.14,
+    23.07,
+    null
+   ],
+   "npc_04_ada": [
+    20.82,
+    0,
+    null
+   ],
+   "npc_05_bram": [
+    22.45,
+    29.02,
+    null
+   ],
+   "npc_06_ines": [
+    30.92,
+    37.24,
+    null
+   ],
+   "npc_07_moss": [
+    73.17,
+    12.45,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    44.8,
+    5.04,
+    null
+   ],
+   "npc_01_cleo": [
+    88.0,
+    33.61,
+    null
+   ],
+   "npc_02_greta": [
+    93.35,
+    95.27,
+    null
+   ],
+   "npc_03_pia": [
+    45.09,
+    18.57,
+    null
+   ],
+   "npc_04_ada": [
+    18.22,
+    0,
+    null
+   ],
+   "npc_05_bram": [
+    22.15,
+    25.43,
+    null
+   ],
+   "npc_06_ines": [
+    34.25,
+    41.63,
+    null
+   ],
+   "npc_07_moss": [
+    68.86,
+    11.33,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    47.24,
+    9.08,
+    null
+   ],
+   "npc_01_cleo": [
+    92.68,
+    37.5,
+    null
+   ],
+   "npc_02_greta": [
+    93.53,
+    98.13,
+    null
+   ],
+   "npc_03_pia": [
+    40.2,
+    19.68,
+    null
+   ],
+   "npc_04_ada": [
+    17.45,
+    4.25,
+    null
+   ],
+   "npc_05_bram": [
+    17.63,
+    21.3,
+    null
+   ],
+   "npc_06_ines": [
+    32.8,
+    43.8,
+    null
+   ],
+   "npc_07_moss": [
+    69.26,
+    7.31,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    45.52,
+    12.39,
+    null
+   ],
+   "npc_01_cleo": [
+    88.74,
+    33.02,
+    null
+   ],
+   "npc_02_greta": [
+    98.21,
+    100,
+    null
+   ],
+   "npc_03_pia": [
+    39.93,
+    24.64,
+    null
+   ],
+   "npc_04_ada": [
+    14.61,
+    0.55,
+    null
+   ],
+   "npc_05_bram": [
+    12.73,
+    16.39,
+    null
+   ],
+   "npc_06_ines": [
+    32.8,
+    43.8,
+    null
+   ],
+   "npc_07_moss": [
+    72.18,
+    11.28,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    40.57,
+    13.46,
+    null
+   ],
+   "npc_01_cleo": [
+    88.91,
+    29.16,
+    null
+   ],
+   "npc_02_greta": [
+    98.21,
+    100,
+    null
+   ],
+   "npc_03_pia": [
+    40.4,
+    23.21,
+    null
+   ],
+   "npc_04_ada": [
+    12.0,
+    1.21,
+    null
+   ],
+   "npc_05_bram": [
+    13.5,
+    21.27,
+    null
+   ],
+   "npc_06_ines": [
+    31.01,
+    43.53,
+    null
+   ],
+   "npc_07_moss": [
+    72.52,
+    11.26,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    36.5,
+    9.6,
+    null
+   ],
+   "npc_01_cleo": [
+    91.56,
+    29.16,
+    null
+   ],
+   "npc_02_greta": [
+    100,
+    100,
+    null
+   ],
+   "npc_03_pia": [
+    35.64,
+    26.77,
+    null
+   ],
+   "npc_04_ada": [
+    11.41,
+    3.03,
+    null
+   ],
+   "npc_05_bram": [
+    15.31,
+    22.12,
+    null
+   ],
+   "npc_06_ines": [
+    31.01,
+    43.53,
+    null
+   ],
+   "npc_07_moss": [
+    73.25,
+    15.51,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    36.19,
+    9.78,
+    null
+   ],
+   "npc_01_cleo": [
+    95.93,
+    29.03,
+    null
+   ],
+   "npc_02_greta": [
+    100,
+    100,
+    null
+   ],
+   "npc_03_pia": [
+    39.92,
+    29.39,
+    null
+   ],
+   "npc_04_ada": [
+    13.42,
+    4.0,
+    null
+   ],
+   "npc_05_bram": [
+    24.27,
+    40.55,
+    null
+   ],
+   "npc_06_ines": [
+    31.01,
+    43.53,
+    null
+   ],
+   "npc_07_moss": [
+    69.89,
+    17.57,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    37.64,
+    12.85,
+    null
+   ],
+   "npc_01_cleo": [
+    99.03,
+    27.45,
+    null
+   ],
+   "npc_02_greta": [
+    95.07,
+    95.64,
+    null
+   ],
+   "npc_03_pia": [
+    43.68,
+    25.45,
+    null
+   ],
+   "npc_04_ada": [
+    11.74,
+    0.49,
+    null
+   ],
+   "npc_05_bram": [
+    25.73,
+    44.59,
+    null
+   ],
+   "npc_06_ines": [
+    31.44,
+    47.9,
+    null
+   ],
+   "npc_07_moss": [
+    71.94,
+    14.3,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    41.67,
+    12.77,
+    null
+   ],
+   "npc_01_cleo": [
+    100,
+    27.05,
+    null
+   ],
+   "npc_02_greta": [
+    92.36,
+    92.21,
+    null
+   ],
+   "npc_03_pia": [
+    38.72,
+    46.96,
+    null
+   ],
+   "npc_04_ada": [
+    9.8,
+    0,
+    null
+   ],
+   "npc_05_bram": [
+    21.21,
+    46.63,
+    null
+   ],
+   "npc_06_ines": [
+    31.66,
+    44.73,
+    null
+   ],
+   "npc_07_moss": [
+    70.03,
+    17.82,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    43.77,
+    12.7,
+    null
+   ],
+   "npc_01_cleo": [
+    95.22,
+    25.56,
+    null
+   ],
+   "npc_02_greta": [
+    93.9,
+    88.8,
+    null
+   ],
+   "npc_03_pia": [
+    40.23,
+    48.01,
+    null
+   ],
+   "npc_04_ada": [
+    13.14,
+    0.43,
+    null
+   ],
+   "npc_05_bram": [
+    20.32,
+    45.24,
+    null
+   ],
+   "npc_06_ines": [
+    31.56,
+    45.18,
+    null
+   ],
+   "npc_07_moss": [
+    68.61,
+    19.68,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    41.35,
+    9.93,
+    null
+   ],
+   "npc_01_cleo": [
+    99.6,
+    29.58,
+    null
+   ],
+   "npc_02_greta": [
+    89.94,
+    87.39,
+    null
+   ],
+   "npc_03_pia": [
+    42.85,
+    46.65,
+    null
+   ],
+   "npc_04_ada": [
+    8.66,
+    3.88,
+    null
+   ],
+   "npc_05_bram": [
+    21.78,
+    44.13,
+    null
+   ],
+   "npc_06_ines": [
+    35.24,
+    49.13,
+    null
+   ],
+   "npc_07_moss": [
+    64.37,
+    23.67,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    46.09,
+    6.88,
+    null
+   ],
+   "npc_01_cleo": [
+    100,
+    31.97,
+    null
+   ],
+   "npc_02_greta": [
+    93.2,
+    90.3,
+    null
+   ],
+   "npc_03_pia": [
+    46.1,
+    49.71,
+    null
+   ],
+   "npc_04_ada": [
+    5.45,
+    2.26,
+    null
+   ],
+   "npc_05_bram": [
+    19.69,
+    49.07,
+    null
+   ],
+   "npc_06_ines": [
+    31.01,
+    53.63,
+    null
+   ],
+   "npc_07_moss": [
+    67.92,
+    24.0,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    45.69,
+    11.45,
+    null
+   ],
+   "npc_01_cleo": [
+    99.79,
+    28.38,
+    null
+   ],
+   "npc_02_greta": [
+    92.52,
+    85.89,
+    null
+   ],
+   "npc_03_pia": [
+    41.55,
+    51.21,
+    null
+   ],
+   "npc_04_ada": [
+    4.66,
+    4.81,
+    null
+   ],
+   "npc_05_bram": [
+    19.9,
+    46.88,
+    null
+   ],
+   "npc_06_ines": [
+    31.01,
+    53.63,
+    null
+   ],
+   "npc_07_moss": [
+    70.13,
+    19.39,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    49.96,
+    9.45,
+    null
+   ],
+   "npc_01_cleo": [
+    100,
+    26.19,
+    null
+   ],
+   "npc_02_greta": [
+    90.44,
+    85.45,
+    null
+   ],
+   "npc_03_pia": [
+    40.84,
+    47.07,
+    null
+   ],
+   "npc_04_ada": [
+    1.5,
+    1.65,
+    null
+   ],
+   "npc_05_bram": [
+    17.24,
+    44.34,
+    null
+   ],
+   "npc_06_ines": [
+    31.79,
+    51.14,
+    null
+   ],
+   "npc_07_moss": [
+    69.42,
+    20.47,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    45.88,
+    8.1,
+    null
+   ],
+   "npc_01_cleo": [
+    100,
+    22.08,
+    null
+   ],
+   "npc_02_greta": [
+    89.16,
+    85.58,
+    null
+   ],
+   "npc_03_pia": [
+    49.2,
+    48.23,
+    null
+   ],
+   "npc_04_ada": [
+    5.24,
+    6.09,
+    null
+   ],
+   "npc_05_bram": [
+    20.97,
+    45.5,
+    null
+   ],
+   "npc_06_ines": [
+    28.25,
+    51.62,
+    null
+   ],
+   "npc_07_moss": [
+    73.12,
+    21.22,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    46.64,
+    5.86,
+    null
+   ],
+   "npc_01_cleo": [
+    100,
+    22.62,
+    null
+   ],
+   "npc_02_greta": [
+    89.39,
+    88.76,
+    null
+   ],
+   "npc_03_pia": [
+    52.22,
+    45.55,
+    null
+   ],
+   "npc_04_ada": [
+    1.07,
+    8.18,
+    null
+   ],
+   "npc_05_bram": [
+    25.38,
+    44.41,
+    null
+   ],
+   "npc_06_ines": [
+    23.69,
+    55.45,
+    null
+   ],
+   "npc_07_moss": [
+    70.97,
+    18.09,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    45.43,
+    6.9,
+    null
+   ],
+   "npc_01_cleo": [
+    95.33,
+    24.98,
+    null
+   ],
+   "npc_02_greta": [
+    89.39,
+    88.76,
+    null
+   ],
+   "npc_03_pia": [
+    53.35,
+    50.46,
+    null
+   ],
+   "npc_04_ada": [
+    0,
+    12.76,
+    null
+   ],
+   "npc_05_bram": [
+    42.82,
+    45.36,
+    null
+   ],
+   "npc_06_ines": [
+    23.69,
+    55.45,
+    null
+   ],
+   "npc_07_moss": [
+    72.98,
+    14.83,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    47.55,
+    11.4,
+    null
+   ],
+   "npc_01_cleo": [
+    94.3,
+    28.92,
+    null
+   ],
+   "npc_02_greta": [
+    87.0,
+    92.84,
+    null
+   ],
+   "npc_03_pia": [
+    56.57,
+    52.25,
+    null
+   ],
+   "npc_04_ada": [
+    0,
+    11.71,
+    null
+   ],
+   "npc_05_bram": [
+    46.56,
+    40.68,
+    null
+   ],
+   "npc_06_ines": [
+    23.69,
+    55.45,
+    null
+   ],
+   "npc_07_moss": [
+    76.81,
+    12.08,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    49.32,
+    10.5,
+    null
+   ],
+   "npc_01_cleo": [
+    98.79,
+    28.99,
+    null
+   ],
+   "npc_02_greta": [
+    88.9,
+    88.96,
+    null
+   ],
+   "npc_03_pia": [
+    57.0,
+    50.78,
+    null
+   ],
+   "npc_04_ada": [
+    0.39,
+    15.51,
+    null
+   ],
+   "npc_05_bram": [
+    49.63,
+    40.48,
+    null
+   ],
+   "npc_06_ines": [
+    23.83,
+    57.72,
+    null
+   ],
+   "npc_07_moss": [
+    80.48,
+    11.0,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    49.15,
+    12.57,
+    null
+   ],
+   "npc_01_cleo": [
+    98.72,
+    24.11,
+    null
+   ],
+   "npc_02_greta": [
+    93.49,
+    86.02,
+    null
+   ],
+   "npc_03_pia": [
+    65.44,
+    51.07,
+    null
+   ],
+   "npc_04_ada": [
+    0.5,
+    12.25,
+    null
+   ],
+   "npc_05_bram": [
+    46.96,
+    41.46,
+    null
+   ],
+   "npc_06_ines": [
+    19.71,
+    58.21,
+    null
+   ],
+   "npc_07_moss": [
+    81.63,
+    15.09,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    46.01,
+    14.6,
+    null
+   ],
+   "npc_01_cleo": [
+    97.89,
+    21.94,
+    null
+   ],
+   "npc_02_greta": [
+    95.93,
+    88.67,
+    null
+   ],
+   "npc_03_pia": [
+    65.18,
+    51.37,
+    null
+   ],
+   "npc_04_ada": [
+    3.89,
+    8.86,
+    null
+   ],
+   "npc_05_bram": [
+    45.63,
+    45.98,
+    null
+   ],
+   "npc_06_ines": [
+    19.71,
+    58.21,
+    null
+   ],
+   "npc_07_moss": [
+    78.25,
+    17.61,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    44.58,
+    10.45,
+    null
+   ],
+   "npc_01_cleo": [
+    100,
+    21.87,
+    null
+   ],
+   "npc_02_greta": [
+    95.93,
+    88.67,
+    null
+   ],
+   "npc_03_pia": [
+    65.45,
+    48.07,
+    null
+   ],
+   "npc_04_ada": [
+    0.85,
+    10.0,
+    null
+   ],
+   "npc_05_bram": [
+    48.9,
+    41.85,
+    null
+   ],
+   "npc_06_ines": [
+    17.1,
+    60.17,
+    null
+   ],
+   "npc_07_moss": [
+    79.09,
+    14.01,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    39.74,
+    11.77,
+    null
+   ],
+   "npc_01_cleo": [
+    98.29,
+    21.64,
+    null
+   ],
+   "npc_02_greta": [
+    95.93,
+    88.67,
+    null
+   ],
+   "npc_03_pia": [
+    63.04,
+    45.13,
+    null
+   ],
+   "npc_04_ada": [
+    0,
+    13.81,
+    null
+   ],
+   "npc_05_bram": [
+    43.99,
+    46.18,
+    null
+   ],
+   "npc_06_ines": [
+    17.05,
+    61.87,
+    null
+   ],
+   "npc_07_moss": [
+    80.32,
+    9.74,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    37.79,
+    13.88,
+    null
+   ],
+   "npc_01_cleo": [
+    93.99,
+    25.01,
+    null
+   ],
+   "npc_02_greta": [
+    95.59,
+    92.69,
+    null
+   ],
+   "npc_03_pia": [
+    63.78,
+    47.48,
+    null
+   ],
+   "npc_04_ada": [
+    0,
+    13.88,
+    null
+   ],
+   "npc_05_bram": [
+    47.45,
+    48.15,
+    null
+   ],
+   "npc_06_ines": [
+    18.71,
+    56.95,
+    null
+   ],
+   "npc_07_moss": [
+    77.37,
+    9.42,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    41.03,
+    9.21,
+    null
+   ],
+   "npc_01_cleo": [
+    97.67,
+    22.58,
+    null
+   ],
+   "npc_02_greta": [
+    100,
+    93.14,
+    null
+   ],
+   "npc_03_pia": [
+    52.58,
+    36.41,
+    null
+   ],
+   "npc_04_ada": [
+    4.58,
+    15.67,
+    null
+   ],
+   "npc_05_bram": [
+    47.72,
+    43.91,
+    null
+   ],
+   "npc_06_ines": [
+    20.62,
+    55.35,
+    null
+   ],
+   "npc_07_moss": [
+    79.77,
+    10.05,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    40.78,
+    4.35,
+    null
+   ],
+   "npc_01_cleo": [
+    94.01,
+    26.47,
+    null
+   ],
+   "npc_02_greta": [
+    98.15,
+    93.56,
+    null
+   ],
+   "npc_03_pia": [
+    57.34,
+    34.0,
+    null
+   ],
+   "npc_04_ada": [
+    3.79,
+    13.82,
+    null
+   ],
+   "npc_05_bram": [
+    44.54,
+    48.82,
+    null
+   ],
+   "npc_06_ines": [
+    16.69,
+    56.33,
+    null
+   ],
+   "npc_07_moss": [
+    81.5,
+    5.67,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    41.86,
+    3.32,
+    null
+   ],
+   "npc_01_cleo": [
+    94.9,
+    30.37,
+    null
+   ],
+   "npc_02_greta": [
+    98.15,
+    93.56,
+    null
+   ],
+   "npc_03_pia": [
+    53.6,
+    32.61,
+    null
+   ],
+   "npc_04_ada": [
+    8.57,
+    18.75,
+    null
+   ],
+   "npc_05_bram": [
+    44.56,
+    43.97,
+    null
+   ],
+   "npc_06_ines": [
+    13.24,
+    52.56,
+    null
+   ],
+   "npc_07_moss": [
+    77.72,
+    1.7,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    37.28,
+    6.37,
+    null
+   ],
+   "npc_01_cleo": [
+    92.89,
+    33.57,
+    null
+   ],
+   "npc_02_greta": [
+    95.37,
+    97.71,
+    null
+   ],
+   "npc_03_pia": [
+    56.91,
+    27.21,
+    null
+   ],
+   "npc_04_ada": [
+    5.89,
+    18.51,
+    null
+   ],
+   "npc_05_bram": [
+    46.47,
+    45.18,
+    null
+   ],
+   "npc_06_ines": [
+    13.39,
+    53.46,
+    null
+   ],
+   "npc_07_moss": [
+    78.05,
+    0,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    32.33,
+    6.57,
+    null
+   ],
+   "npc_01_cleo": [
+    89.99,
+    33.66,
+    null
+   ],
+   "npc_02_greta": [
+    95.46,
+    99.59,
+    null
+   ],
+   "npc_03_pia": [
+    58.71,
+    23.4,
+    null
+   ],
+   "npc_04_ada": [
+    4.43,
+    18.43,
+    null
+   ],
+   "npc_05_bram": [
+    45.18,
+    47.18,
+    null
+   ],
+   "npc_06_ines": [
+    17.98,
+    52.22,
+    null
+   ],
+   "npc_07_moss": [
+    76.25,
+    0,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    30.84,
+    6.21,
+    null
+   ],
+   "npc_01_cleo": [
+    94.15,
+    36.32,
+    null
+   ],
+   "npc_02_greta": [
+    95.46,
+    99.59,
+    null
+   ],
+   "npc_03_pia": [
+    55.38,
+    20.34,
+    null
+   ],
+   "npc_04_ada": [
+    1.9,
+    20.28,
+    null
+   ],
+   "npc_05_bram": [
+    42.68,
+    46.23,
+    null
+   ],
+   "npc_06_ines": [
+    17.98,
+    52.22,
+    null
+   ],
+   "npc_07_moss": [
+    79.91,
+    1.33,
+    null
+   ]
+  },
+  {
+   "npc_00_kit": [
+    32.28,
+    8.92,
+    null
+   ],
+   "npc_01_cleo": [
+    99.01,
+    32.9,
+    null
+   ],
+   "npc_02_greta": [
+    97.7,
+    96.71,
+    null
+   ],
+   "npc_03_pia": [
+    51.26,
+    16.86,
+    null
+   ],
+   "npc_04_ada": [
+    0,
+    21.5,
+    null
+   ],
+   "npc_05_bram": [
+    38.49,
+    59.02,
+    null
+   ],
+   "npc_06_ines": [
+    14.24,
+    54.58,
+    null
+   ],
+   "npc_07_moss": [
+    81.8,
+    4.36,
+    null
+   ]
+  }
+ ],
+ "conversations": [],
+ "waft_commit": "e9bb643a",
+ "measured": {
+  "asked": 8,
+  "got": 1,
+  "unique_ids": 1,
+  "conversations": 0,
+  "lines": 0,
+  "line_shapes": {},
+  "never_talked": [
+   "Kit",
+   "Cleo",
+   "Greta",
+   "Pia",
+   "Ada",
+   "Bram",
+   "Ines",
+   "Moss"
+  ],
+  "top_pair": null,
+  "mean_length_ticks": null,
+  "longest_ticks": null,
+  "walked": {
+   "Kit": 873.7,
+   "Cleo": 897.2,
+   "Greta": 638.0,
+   "Pia": 1381.9,
+   "Ada": 929.4,
+   "Bram": 1306.9,
+   "Ines": 662.5,
+   "Moss": 873.2
+  },
+  "moved_while_talking": 0.0,
+  "relationships_recorded": 0,
+  "memories_recorded": 0,
+  "tried_to_talk": 146,
+  "pdf_probe": {
+   "ok": false,
+   "error": "ImportError: attempted relative import beyond top-level package"
+  },
+  "headlines": [
+   "I asked WAFT for 8 NPCs. It gave me 1.",
+   "8 NPCs, 1 ID. Each new one replaced the last.",
+   "With their own IDs: 0 conversations in 240 ticks.",
+   "They tried to start a conversation 146 times. The town heard 0.",
+   "WAFT's own PDF builder crashed. This report was made around it."
+  ]
+ },
+ "pdf_made_by": "weasyprint"
+}
