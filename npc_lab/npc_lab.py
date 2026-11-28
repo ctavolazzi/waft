@@ -692,7 +692,9 @@ def hue_name(h: float) -> str:
 
 
 def describe(member: dict) -> str:
-    """The Pixel Lab prompt, read off the same genome bytes the code sprites use."""
+    """The Pixel Lab prompt, read off the same genome bytes the code sprites use (or the member's own prompt)."""
+    if member.get("prompt"):
+        return member["prompt"]
     g = bytes.fromhex(member["genome"])
     return (f"a villager with {SKIN_NAMES[g[0] % 6]} skin, {HAIR_NAMES[g[1] % 8]} hair, "
             f"a {hue_name(g[2] / 255)} shirt and dark {hue_name(g[4] / 255)} trousers")
@@ -1136,6 +1138,244 @@ flat map 45 degrees, then squash it to half height. The video shows those two st
 <p>All 8 directions, south first, clockwise:</p>
 <img style="width:100%; image-rendering: pixelated" src="{data_uri(sheet)}">
 """
+
+
+# ---------------------------------------------------------------- 8. TheOne: one Being, alone
+
+def run_the_one(seed: int, cycles: int) -> dict:
+    """WAFT's first Being, alone, for some cycles. The loop is WAFT's own, step for step, from
+    examples/run_helper_beings_autonomous.py: sleep if asleep, regenerate stamina, apply the cycle's will-to-live
+    change, let BeingDecisionSystem choose (weighted dice), turn the experience into pleasure and pain, raise
+    will to live on a positive experience, improve a skill it already has on learn_skill, store a memory on
+    record_memory, and on "fatigue depleted" go to sleep. Nothing is added; the Being has no position, so
+    where it walks in the video is only a picture of "explore"."""
+    import contextlib
+    from waft.being import BeingSystem
+    from waft.core.being_decisions import BeingDecisionSystem
+
+    random.seed(seed)
+    proj = Path(tempfile.mkdtemp(prefix="npc_lab_the_one_"))
+    with contextlib.redirect_stdout(io.StringIO()):
+        bs = BeingSystem(project_path=proj)
+        one = bs.get_or_create_the_one()
+    ds = BeingDecisionSystem()
+    start = {k: getattr(one, k) for k in ("will_to_live", "luck", "decision_fatigue", "decision_quota_max",
+                                          "stamina", "stamina_max", "personality_type")}
+    start["skills"], start["goals"] = dict(one.skills), list(one.goals)
+    log = []
+
+    async def life():
+        for cycle in range(1, cycles + 1):
+            row = {"cycle": cycle}
+            if one.is_sleeping:
+                if not one.process_sleep():
+                    row["decision"] = "asleep"
+                    log.append({**row, **_state(one)})
+                    continue
+                row["woke"] = True
+            one.regenerate_stamina()
+            change = one.calculate_will_to_live_change({"decisions_made": 0, "pain": one.pain,
+                                                        "pleasure": one.pleasure})
+            one.will_to_live = max(0.0, min(100.0, one.will_to_live + change))
+            try:
+                r = await ds.make_decision(one)
+                d, ex = r["decision_type"], r["experience"]
+                one.pleasure, one.pain = one.calculate_pleasure_pain(
+                    personality=one.personality, goals=one.goals, experience=ex)
+                if ex.get("type") == "positive":
+                    one.will_to_live = min(100.0, one.will_to_live + ex.get("intensity", 0.0) * 2.0)
+                if d == "learn_skill" and not ex.get("stamina_depleted") and one.skills:
+                    one.learn_skill(list(one.skills)[0], "cognitive", level_increase=1.0)
+                if d == "record_memory":
+                    one.record_memory(f"Cycle {cycle}: {ex.get('description', d)}", "experience")
+                row.update(decision=d, said=ex.get("description"), quality=ex.get("quality"),
+                           exhausted=bool(ex.get("stamina_depleted")))
+            except ValueError as exc:
+                if "fatigue" in str(exc).lower():
+                    one.enter_sleep()
+                    row["decision"] = "must_sleep"
+                else:
+                    row["decision"] = "blocked"
+            log.append({**row, **_state(one)})
+
+    with contextlib.redirect_stdout(io.StringIO()):
+        asyncio.run(life())
+    counts = Counter(r["decision"] for r in log)
+    said = Counter(r.get("said") for r in log if r.get("said"))
+    zero = next((r["cycle"] for r in log if r["stamina"] <= 0.01), None)
+    return {"seed": seed, "cycles": cycles, "start": start, "log": log, "counts": dict(counts),
+            "said": dict(said), "final": {**_state(one), "skills_dict": dict(one.skills),
+                                          "memories_text": [m["content"] for m in one.memories],
+                                          "dead": one.check_death()},
+            "stamina_zero_at": zero, "rest_unlocks_below": 80.0,
+            "will_min": min(r["will"] for r in log), "will_max": max(r["will"] for r in log),
+            "waft_commit": subprocess.run(["git", "-C", str(REPO), "rev-parse", "--short", "HEAD"],
+                                          capture_output=True, text=True).stdout.strip()}
+
+
+def _state(one) -> dict:
+    return {"will": round(one.will_to_live, 2), "stamina": round(one.stamina, 2),
+            "stamina_max": round(one.stamina_max, 2), "pleasure": round(one.pleasure, 3),
+            "pain": round(one.pain, 3), "skills": len(one.skills), "memories": len(one.memories),
+            "asleep": bool(one.is_sleeping), "fatigue": one.decision_fatigue}
+
+
+
+def render_plane_clip(run: dict, pack: dict, path: Path, per_cycle: int = 6, seed: int = 4) -> dict:
+    """TheOne on an endless white plane: the egg hatches, then one beat per cycle showing what WAFT logged.
+    1280x720, 24 fps. Everything the readout says comes from the run's log."""
+    rng = random.Random(seed)
+    sprite_rot, sprite_walk = pack["rot"], pack["walk"]
+    W2, H2 = LW, LH
+    cx, cy = W2 // 2, int(H2 * 0.62)
+    fade = Image.new("L", (W2, H2), 0)                      # white mist toward every edge: no walls, no horizon
+    fd = ImageDraw.Draw(fade)
+    for k in range(40):
+        a = int(255 * (k / 39) ** 1.6)
+        rx, ry = int(W2 * 0.75 * (1 - k / 40)) + 40, int(H2 * 0.85 * (1 - k / 40)) + 20
+        fd.ellipse([cx - rx, cy - ry, cx + rx, cy + ry], fill=255 - a)
+    mist = Image.new("RGB", (W2, H2), (246, 246, 243))
+
+    def plane(cam_u, cam_v):
+        img = Image.new("RGB", (W2, H2), (246, 246, 243))
+        d = ImageDraw.Draw(img)
+        base_u, base_v = math.floor(cam_u), math.floor(cam_v)
+        for k in range(-16, 17):
+            for axis in (0, 1):
+                pts = []
+                for t in (-16, 16):
+                    u = base_u + (k if axis == 0 else t) - cam_u
+                    v = base_v + (t if axis == 0 else k) - cam_v
+                    pts.append((cx + (u - v) * TW / 2, cy + (u + v) * TH / 2))
+                d.line(pts, fill=(222, 222, 216), width=1)
+        return Image.composite(mist, img, fade)
+
+    pos = [0.0, 0.0]
+    target = [0.0, 0.0]
+    cam = [0.0, 0.0]
+    facing = "south"
+    floaters = []                                          # (text, colour, born frame)
+    frames_out = []
+    ff = subprocess.Popen(
+        ["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}",
+         "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "18", str(path)],
+        stdin=subprocess.PIPE)
+    f_hud, f_float, f_big = font(24), font(26), font(40)
+    log = run["log"]
+    start = run["start"]
+
+    def hud(d, row):
+        line = f"CYCLE {row['cycle'] if row else 0}    WILL {row['will'] if row else start['will_to_live']:.0f}" \
+               f"    SKILLS {row['skills'] if row else 0}    MEMORIES {row['memories'] if row else 0}"
+        outlined(d, (W / 2, 150), line, f_hud, fill=(255, 255, 255), anchor="mm")
+        st = row["stamina"] if row else start["stamina"]
+        frac = max(0.0, min(1.0, st / start["stamina_max"]))
+        x0, x1, y0 = W / 2 - 150, W / 2 + 150, 178
+        d.rectangle([x0 - 3, y0 - 3, x1 + 3, y0 + 17], fill=(20, 18, 26))
+        col = (90, 220, 120) if frac > 0.4 else (255, 200, 60) if frac > 0.1 else (235, 60, 60)
+        if frac > 0:
+            d.rectangle([x0, y0, x0 + (x1 - x0) * frac, y0 + 14], fill=col)
+        outlined(d, (x0 - 10, y0 + 7), "STAMINA", font(18), fill=(255, 255, 255), anchor="rm")
+
+    def draw_being(canvas, i, moving, sleepy, exhausted, scale=1.0):
+        spr = sprite_walk[facing][(i // 3) % len(sprite_walk[facing])] if moving else sprite_rot[facing]
+        scale *= 2                                         # big enough to read on a phone
+        spr = spr.resize((max(1, int(spr.width * scale)), max(1, int(spr.height * scale))), Image.NEAREST)
+        if sleepy:
+            spr = Image.blend(Image.new("RGBA", spr.size, (40, 40, 70, 0)), spr, 0.65)
+        fx, fy = cx + (pos[0] - cam[0] - (pos[1] - cam[1])) * TW / 2, cy + (pos[0] - cam[0] + pos[1] - cam[1]) * TH / 2
+        bob = int(math.sin(i / 2) * 1) if exhausted and not moving else 0
+        d = ImageDraw.Draw(canvas)
+        d.ellipse([fx - 20, fy - 6, fx + 20, fy + 6], fill=(205, 205, 198))
+        ax, ay = feet(spr)
+        canvas.paste(spr, (int(fx - ax), int(fy - ay + bob)), spr)
+        box = spr.getbbox() or (0, 0, 0, 0)
+        return int(fx), int(fy - ay + box[1])
+
+    # 1. the egg (about 2.5 s)
+    n_egg = int(2.6 * FPS)
+    for i in range(n_egg):
+        t = i / n_egg
+        canvas = plane(0, 0).convert("RGBA")
+        d = ImageDraw.Draw(canvas)
+        shell, ink = (238, 232, 214), (40, 36, 48)
+        ex, ey = cx, cy
+        d.ellipse([ex - 28, ey - 8, ex + 28, ey + 8], fill=(205, 205, 198))
+        if t < 0.6:
+            wob = int(math.sin(i * 1.4) * (1 + 5 * t)) if t > 0.2 else 0
+            d.ellipse([ex - 26 + wob, ey - 68, ex + 26 + wob, ey], fill=shell, outline=ink, width=3)
+            for sx, sy in ((-10, -46), (8, -30), (-4, -18), (12, -54), (-14, -26)):
+                d.rectangle([ex + sx + wob, ey + sy, ex + sx + wob + 2, ey + sy + 2], fill=(170, 150, 110))
+            if t > 0.35:
+                k = int((t - 0.35) / 0.25 * 7)
+                pts = [(ex - 24 + j * 7 + wob, ey - 36 + (5 if j % 2 else -5)) for j in range(k + 1)]
+                if len(pts) > 1:
+                    d.line(pts, fill=ink, width=2)
+        else:
+            p = (t - 0.6) / 0.4
+            lift = p * 200
+            d.chord([ex - 26, ey - 68 - lift, ex + 26, ey - lift], 180, 360, fill=shell, outline=ink, width=3)
+            draw_being(canvas, i, False, False, False, scale=max(0.05, back_out(min(1, p * 2.2))))
+            d.chord([ex - 26, ey - 68, ex + 26, ey], 0, 180, fill=shell, outline=ink, width=3)
+        big = canvas.convert("RGB").resize((W, H), Image.NEAREST)
+        bd = ImageDraw.Draw(big)
+        hud(bd, None)
+        if t > 0.7:
+            outlined(bd, (W / 2, 250), "THE ONE", f_big, fill=(255, 214, 110), anchor="mm")
+        ff.stdin.write(big.tobytes())
+
+    # 2. one beat per cycle
+    stamina_zero_flash = None
+    for row in log:
+        dec = row["decision"]
+        if dec == "explore":
+            ang = rng.uniform(0, 2 * math.pi)
+            target = [pos[0] + math.cos(ang) * 2.5, pos[1] + math.sin(ang) * 2.5]
+        f0 = len(frames_out)
+        label = {"learn_skill": ("+1 SKILL?", (255, 214, 110)), "record_memory": ("Recorded a memory", (150, 200, 255)),
+                 "explore": ("discovered opportunities" if not row.get("exhausted") else "missed opportunities",
+                             (200, 255, 200)),
+                 "must_sleep": ("out of decisions: sleep", (200, 190, 255)), "asleep": ("Z z z", (200, 190, 255))}.get(dec)
+        if label:
+            text = f"{label[0]}  (skills: {row['skills']})" if dec == "learn_skill" else label[0]
+            floaters = [(text, label[1], f0)]               # one label at a time: the newest
+
+        if row["stamina"] <= 0.01 and stamina_zero_flash is None:
+            stamina_zero_flash = f0
+        for k in range(per_cycle):
+            i = f0 + k
+            frames_out.append(i)
+            moving = dec == "explore" and math.hypot(target[0] - pos[0], target[1] - pos[1]) > 0.05
+            if moving:
+                du, dv = target[0] - pos[0], target[1] - pos[1]
+                step = min(1.0, 0.45)
+                pos[0] += du * step
+                pos[1] += dv * step
+                facing = facing8(du, dv)
+            cam[0] += (pos[0] - cam[0]) * 0.25
+            cam[1] += (pos[1] - cam[1]) * 0.25
+            canvas = plane(cam[0], cam[1]).convert("RGBA")
+            hx, hy = draw_being(canvas, i, moving, dec in ("asleep", "must_sleep"), row.get("exhausted", False))
+            big = canvas.convert("RGB").resize((W, H), Image.NEAREST)
+            bd = ImageDraw.Draw(big)
+            if row.get("exhausted") or row["stamina"] <= 0.01:
+                for j in range(2):                         # sweat
+                    sx, sy = hx * 2 + 50 + j * 18, hy * 2 + 20 + ((i * 3 + j * 9) % 30)
+                    bd.ellipse([sx - 4, sy - 6, sx + 4, sy + 4], fill=(120, 190, 255), outline=(30, 60, 120))
+            for text, col, born in floaters:
+                age = i - born
+                if 0 <= age < 12:
+                    outlined(bd, (hx * 2, hy * 2 - 16 - age * 2), text, f_float, fill=col, anchor="mb")
+            if stamina_zero_flash is not None and 0 <= i - stamina_zero_flash < 36:
+                outlined(bd, (W / 2, 250), "STAMINA 0", f_big, fill=(235, 60, 60), anchor="mm")
+            hud(bd, row)
+            ff.stdin.write(big.tobytes())
+        floaters = [f for f in floaters if len(frames_out) - f[2] < 18]
+    ff.stdin.close()
+    if ff.wait() != 0:
+        raise SystemExit("ffmpeg failed")
+    return {"seconds": round((n_egg + len(frames_out)) / FPS, 2), "egg_seconds": round(n_egg / FPS, 2),
+            "per_cycle_seconds": per_cycle / FPS}
 
 
 # ---------------------------------------------------------------- main

@@ -47,12 +47,17 @@ STICKERS = HERE / "stickers"          # Unsplash photos cut out as stickers (cre
 # a hard cut to a full-screen photo after the line, with its sound (CT: "all of a sudden it cuts to a sad cat
 # and the sad violin sound plays")
 CUTAWAY = {"and I was unsuccessful.": ("photos/sad_cat.jpg", "violin_short", 1.0)}   # CT: "3 seconds is a long time"
-if EPISODE >= 3:
+if EPISODE == 3:
     CUTAWAY["knocked it over."] = ("photos/shocked_dog.jpg", "boom", 0.8)
+if EPISODE >= 4:
+    CUTAWAY["Skills: zero."] = ("photos/confused_dog.jpg", "bonk_s", 0.8)
+    CUTAWAY["never left a hundred."] = ("photos/tired_dog.jpg", "sad_trombone_short", 1.2)
 # stickers that fly in over the picture on a line
 STICKER_ON = {"It gave me one.": "shocked_dog", "Zero conversations.": "confused_dog", "kicks.": "soccer_dog"}
-if EPISODE >= 3:
+if EPISODE == 3:
     STICKER_ON = {"kicks.": "soccer_dog", "So did they do it?": "confused_dog", "Anyway.": "sad_cat"}
+if EPISODE >= 4:
+    STICKER_ON = {"recording memories.": "shocked_dog", "Anyway.": "sad_cat"}
 # name: (file, start s, length s, peak)
 REAL = {
     "explosion": ("Explosion_10.ogg", 0.0, 2.2, 0.9),
@@ -68,7 +73,8 @@ REAL = {
 FLAT = HERE / "runs" / "seed7" / "video.mp4"
 BLOCK = HERE / "runs" / "seed7" / "block" / "town.mp4"
 BOXES = HERE / "runs" / "seed7" / "boxes" / "town.mp4"
-GAMEPLAY = BOXES if EPISODE >= 3 else BLOCK            # the little guys underneath: this episode's run
+PLANE = HERE / "runs" / "the_one" / "plane.mp4"
+GAMEPLAY = PLANE if EPISODE >= 4 else BOXES if EPISODE == 3 else BLOCK   # underneath: this episode's run
 
 
 def intro_beats() -> list:
@@ -163,7 +169,86 @@ def build_beats_3() -> list:
     return beats
 
 
+def build_beats_4() -> list:
+    """Episode 4 (CT, 2026-11-28): "start with just one agent, put them in a totally blank white room, but it's not
+    a room, it's just an eternal plane. There's nothing there. Hatched from an egg, just like it says." The agent
+    is WAFT's own first Being, TheOne (BeingSystem.get_or_create_the_one), run with WAFT's own loop
+    (examples/run_helper_beings_autonomous.py). Every number is read from runs/the_one/run.json."""
+    r = json.loads((HERE / "runs" / "the_one" / "run.json").read_text())
+    c, said, st, fin = r["counts"], r["said"], r["start"], r["final"]
+    say = lambda n: NUMBER_WORDS.get(n, str(n))
+    egg = 2.6                                             # the clip opens on 2.6 s of hatching
+    at = lambda cycle: egg + (cycle - 1) * 6 / 24         # where a cycle starts in the clip
+    first = lambda d: next(x["cycle"] for x in r["log"] if x["decision"] == d)
+    learned = said.get("Learned a new skill", 0)
+    opp = said.get("Explored reality and discovered opportunities", 0)
+    mem_all_recording = all("Recorded a memory" in m for m in fin["memories_text"])
+    beats = [("I hatched one agent on an infinite white plane, and you'll never guess what it did.",
+              ("plane", 0.4, 150, "hold"), ["boom"], [], "on", {"one", "infinite", "never", "guess"})]
+    beats += intro_beats()
+    beats += [
+        ("WAFT calls it The One. Its very first Being.", ("plane", 1.3, 150), ["@big"], [], "on", {"One.", "first"}),
+        (f"Will to live, {say(int(st['will_to_live']))}. {say(st['decision_quota_max']).capitalize()} decisions, "
+         f"then it has to sleep. {say(len(st['skills'])).capitalize()} skills.",
+         ("plane", at(1), 150), ["@small"], [], "on", {"live,", "sleep.", "skills."}),
+        ("Every cycle it rolls weighted dice. Learn a skill, explore, or record a memory.",
+         ("plane", at(2), 150), ["@small"], ["@sting"], "on", {"dice.", "Learn", "explore,", "memory."}),
+        (f"It tried to learn a skill {c.get('learn_skill', 0)} times.", ("plane", at(first("learn_skill")), 150),
+         ["@small"], [], "on", {str(c.get("learn_skill", 0))}),
+        (f"WAFT logged, learned a new skill, {learned} times.", ("plane", at(first("learn_skill")) + 1, 150),
+         ["@small"], [], "on", {str(learned)}),
+        (f"Skills: {say(fin['skills'])}.", ("plane", at(first("learn_skill")) + 2, 150), [], [], "off",
+         {f"{say(fin['skills'])}."}),
+        (f"It explored {c.get('explore', 0)} times. There's nothing here.", ("plane", at(first("explore")), 150),
+         ["@small"], [], "on", {str(c.get("explore", 0)), "nothing"}),
+        (f"WAFT logged, discovered opportunities, {opp} times.", ("plane", at(first("explore")) + 1, 150),
+         [], ["@sting"], "on", {"opportunities,", str(opp)}),
+    ]
+    if mem_all_recording and fin["memories"]:
+        beats.append((f"{say(fin['memories']).capitalize()} memories. All of them about recording memories.",
+                      ("plane", at(first("record_memory")), 150), ["@small"], [], "on", {"recording", "memories."}))
+    if r["stamina_zero_at"]:
+        beats.append((f"Cycle {r['stamina_zero_at']}, stamina zero.", ("plane", at(r["stamina_zero_at"]) - 0.2, 150),
+                      ["@big"], [], "on", {"zero."}))
+    if "rest" not in c and r["will_min"] >= r["rest_unlocks_below"]:
+        beats += [
+            (f"It never rested. Rest only unlocks below {say(int(r['rest_unlocks_below']))} will to live.",
+             ("plane", at(r["stamina_zero_at"] or 40) + 2, 150), ["@small"], [], "on", {"never", "rested."}),
+            (f"Its will to live never left a hundred.", ("plane", at(r["stamina_zero_at"] or 40) + 4, 150), [], [],
+             "off", {"never", "hundred."}),
+        ]
+    beats += [
+        ("Give my agents their next task. Comment below.", ("plane", at(60), 150), ["@big"], [], "on",
+         {"task.", "Comment"}),
+        ("My novel, Surviving the Singularity. Link in my bio.", ("book", 0, 0), ["chaching"], [], "on",
+         {"Surviving", "Singularity."}),
+        ("Anyway.", ("black", 0, 0), [], ["foghorn"], "off", {"Anyway."}),
+        # a sign-off never used before (videos/waft-series.md in _workbench keeps the list)
+        ("Thank you for watching, and don't be afraid of snakes.", ("plane", at(80), 150), ["@small"], [], "on",
+         {"snakes."}),
+    ]
+    STAMPS.update({
+        "WAFT calls it The One. Its very first Being.": ["THE ONE"],
+        beats[len(intro_beats()) + 2][0]: [f"WILL {int(st['will_to_live'])}", f"{st['decision_quota_max']} DECISIONS",
+                                           f"{len(st['skills'])} SKILLS"],
+        "Every cycle it rolls weighted dice. Learn a skill, explore, or record a memory.":
+            ["random.choices()", "LEARN", "EXPLORE", "REMEMBER"],
+        f"It tried to learn a skill {c.get('learn_skill', 0)} times.": [str(c.get("learn_skill", 0))],
+        f"WAFT logged, learned a new skill, {learned} times.": ['"Learned a new skill"', str(learned)],
+        f"It explored {c.get('explore', 0)} times. There's nothing here.": [str(c.get("explore", 0)), "NOTHING"],
+        f"WAFT logged, discovered opportunities, {opp} times.": ['"discovered opportunities"', str(opp)],
+        f"Cycle {r['stamina_zero_at']}, stamina zero.": [f"CYCLE {r['stamina_zero_at']}", "STAMINA 0"],
+        f"It never rested. Rest only unlocks below {say(int(r['rest_unlocks_below']))} will to live.":
+            ["REST", f"WILL < {int(r['rest_unlocks_below'])}"],
+        "Its will to live never left a hundred.": [f"WILL {r['will_max']:.0f}" if r["will_min"] == r["will_max"]
+                                                    else f"WILL {r['will_min']:.0f}-{r['will_max']:.0f}"],
+    })
+    return beats
+
+
 def build_beats() -> list:
+    if EPISODE >= 4:
+        return build_beats_4()
     if EPISODE >= 3:
         return build_beats_3()
     """(line, (picture, start s, crop x), effects in, effects out, music, yellow words)."""
@@ -350,6 +435,14 @@ def sfx_bank() -> dict[str, np.ndarray]:
         tone = sum(np.sin(h * ph) / h ** 1.1 for h in range(1, 12))
         short.append(tone * np.minimum(1, tt / 0.03) * np.minimum(1, (sec - tt) / 0.05 + 0.2))
     vs = np.concatenate(short)
+    wah = []                                             # sad trombone, short: wah, waaah
+    for k, (f0, sec, bend) in enumerate([(294, 0.32, 0.0), (262, 0.85, -0.05)]):
+        tt = t_(sec)
+        ph = 2 * np.pi * np.cumsum(f0 * (1 + bend * tt / sec) * (1 + 0.005 * np.sin(2 * np.pi * 5 * tt))) / SR
+        tone = sum(np.sin(h * ph) / h ** 0.9 for h in range(1, 10))
+        shape = 0.5 + 0.5 * np.sin(np.pi * np.minimum(1, tt / (sec * 0.9)))
+        wah.append(tone * shape * np.minimum(1, tt / 0.03) * np.minimum(1, (sec - tt) / 0.06))
+    b["sad_trombone_short"] = norm(np.concatenate(wah), 0.7)
     b["violin_short"] = norm(np.concatenate([vs, np.zeros(int(0.12 * SR))]) * np.r_[np.ones(len(vs)), np.linspace(1, 0, int(0.12 * SR))], 0.8)
     # real recordings, openly licensed, from Wikimedia Commons (credits in sounds/CREDITS.json);
     # each one replaces the code-made sound of the same name when its file is there
@@ -443,10 +536,23 @@ def music_loop(beats: int, bpm: float = 150) -> np.ndarray:
     return total
 
 
+NATURAL = 1.1      # Kokoro's own speed setting: near natural, so every sound keeps its full shape
+
+
 def speak(kokoro, text: str, voice: str = VOICE, speed: float = SPEED) -> np.ndarray:
-    samples, rate = kokoro.create(text, voice=voice, speed=speed, lang="en-us")
-    x = np.asarray(samples, dtype=np.float64)
-    return np.interp(np.arange(int(len(x) * SR / rate)) * rate / SR, np.arange(len(x)), x)
+    """Say it at a natural pace, then speed the whole clip up evenly (CT, 2026-11-28: "the speech is choppy now.
+    It needs to be smooth"). Asking Kokoro itself for 1.5x squeezes some sounds to almost nothing, which is what
+    sounded choppy. Rubber Band (built into ffmpeg) stretches time evenly and keeps the pitch; soxr does the
+    24 to 48 kHz resample cleanly (linear interpolation had added harshness)."""
+    samples, rate = kokoro.create(text, voice=voice, speed=min(speed, NATURAL), lang="en-us")
+    x = np.asarray(samples, dtype=np.float32)
+    tempo = max(1.0, speed / NATURAL)
+    chain = (f"rubberband=tempo={tempo:.3f}:pitchq=quality:transients=mixed:detector=soft:formant=preserved,"
+             if tempo > 1.001 else "") + f"aresample={SR}:resampler=soxr"
+    out = subprocess.run(["ffmpeg", "-loglevel", "error", "-f", "f32le", "-ar", str(rate), "-ac", "1", "-i", "-",
+                          "-af", chain, "-f", "f32le", "-ac", "1", "-"], input=x.tobytes(),
+                         capture_output=True, check=True).stdout
+    return np.frombuffer(out, np.float32).astype(np.float64).copy()
 
 
 def stutter(x: np.ndarray, sec: float = 0.11, times: int = 3) -> np.ndarray:
@@ -694,7 +800,7 @@ def main():
     # the isometric episode's town footage only (it starts after 26.8 s of intro and runs 30 s),
     # cut to its own file so the loop never reaches the episode's cards
     bottom_start = 0.0
-    if EPISODE >= 3:
+    if EPISODE == 3:
         run3 = json.loads((HERE / "runs" / "seed7" / "boxes" / "run.json").read_text())
         knock = [e for e in run3["summary"]["events"] if e["what"] == "knocked"]
         line = next((b for b in plan if b["line"].endswith("knocked it over.")), None)
@@ -713,7 +819,7 @@ def main():
         n = int(round((b["start"] + b["dur"]) * FPS)) - int(round(b["start"] * FPS))
         f_start = int(round(b["start"] * FPS))
         src = b["src"]
-        videos = {"intro": INTRO, "flat": FLAT, "block": BLOCK, "boxes": BOXES}
+        videos = {"intro": INTRO, "flat": FLAT, "block": BLOCK, "boxes": BOXES, "plane": PLANE}
         if src[0] in ("book", "black"):
             top = None
         else:

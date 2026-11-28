@@ -139,6 +139,7 @@ def main():
     box = frame(RUNS / "seed7" / "block" / "town.mp4", 40.8)
     save(cover(box, (600, 505), 3.0, [("WHO KICKED", WHITE), ("THE BOX?!", YELLOW)], 170), RUNS / "waft_short_2")
     episode_3()
+    episode_4()
 
 
 def episode_3():
@@ -150,6 +151,17 @@ def episode_3():
     stacked = frame(RUNS / "seed7" / "boxes" / "town.mp4", st[0]["tick"] * 3 / 24 + 0.5)
     save(cover(stacked, (696, 455), 3.0, [("THEY STACKED IT", WHITE), ("ONCE.", YELLOW)], 150),
          RUNS / "waft_short_3")
+
+
+def episode_4():
+    """Short 4: TheOne, alone on the white plane. The hook is the real count."""
+    run = json.loads((RUNS / "the_one" / "run.json").read_text())
+    tries = run["counts"].get("learn_skill", 0)
+    skills = run["final"]["skills"]
+    first_learn = next(x["cycle"] for x in run["log"] if x["decision"] == "learn_skill")
+    alone = frame(RUNS / "the_one" / "plane.mp4", 2.6 + (first_learn - 1) * 0.25 + 0.1)
+    save(cover(alone, (640, 380), 2.6, [(f"{tries} TRIES.", WHITE), (f"{skills} SKILLS?!", YELLOW)], 170),
+         RUNS / "waft_short_4")
 
 
 if __name__ == "__main__":
