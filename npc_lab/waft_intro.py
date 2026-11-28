@@ -56,7 +56,7 @@ BEATS = [
      "Interact with this video. In some way."),
     ("card", "And if you want to support my research directly, you can go to my website and buy a copy of my book, "
              "because I wrote a novel. That's right.", "I wrote a novel."),
-    ("card", "The WAFT framework, the WAFT harness did not write the novel. I did.", "WAFT didn't write it. I did."),
+    ("card", "The WAFT framework, the WAFT harness did not write the novel. I did.", "WAFT didn't write it.|I did."),
     ("card", "Did I use AI to help check the story for completeness, to help fill in the gaps, to help solve "
              "problems that would have been infeasible for me to solve on my own without going full Tolkien and "
              "spending several decades of my life working on this? Yes, I did.", "Did I use AI to check it? Yes."),
@@ -241,29 +241,31 @@ def main():
                 film.put(bottom(img, shown))
 
         elif kind == "egg":
+            shell = (240, 232, 210)
             for i in range(n):
                 t = i / n
                 c = dark(world, 0.3)
                 d = ImageDraw.Draw(c, "RGBA")
-                d.rectangle([0, 250, LW, LH], fill=(40, 52, 40))
-                cx, cy = LW // 2, 250
+                d.rectangle([0, 270, LW, LH], fill=(40, 52, 40))
+                cx, cy = LW // 2, 270
+                box = [cx - 26, cy - 68, cx + 26, cy]
                 if t < 0.55:
-                    wob = int(math.sin(i * 1.3) * (1 + 3 * t)) if t > 0.15 else 0
-                    d.ellipse([cx - 13 + wob, cy - 34, cx + 13 + wob, cy], fill=(240, 232, 210), outline=INK, width=2)
-                    for sx, sy in ((-5, -22), (4, -14), (-2, -8), (6, -26)):
-                        d.rectangle([cx + sx + wob, cy + sy, cx + sx + wob + 1, cy + sy + 1], fill=(150, 120, 90))
+                    wob = int(math.sin(i * 1.3) * (1 + 4 * t)) if t > 0.15 else 0
+                    d.ellipse([box[0] + wob, box[1], box[2] + wob, box[3]], fill=shell, outline=INK, width=2)
+                    for sx, sy in ((-10, -46), (8, -30), (-4, -18), (12, -54), (-14, -26)):
+                        d.rectangle([cx + sx + wob, cy + sy, cx + sx + wob + 2, cy + sy + 2], fill=(150, 120, 90))
                     if t > 0.3:
-                        cracks = int((t - 0.3) / 0.25 * 6)
-                        pts = [(cx - 12 + k * 4 + wob, cy - 18 + (3 if k % 2 else -3)) for k in range(cracks + 1)]
+                        cracks = int((t - 0.3) / 0.25 * 7)
+                        pts = [(cx - 24 + k * 7 + wob, cy - 36 + (5 if k % 2 else -5)) for k in range(cracks + 1)]
                         if len(pts) > 1:
-                            d.line(pts, fill=INK, width=1)
+                            d.line(pts, fill=INK, width=2)
                 else:
                     p = (t - 0.55) / 0.45
-                    d.chord([cx - 13, cy - 18, cx + 13, cy + 16], 0, 180, fill=(240, 232, 210), outline=INK)
-                    top_y = cy - 34 - p * 120
-                    d.chord([cx - 13, top_y, cx + 13, top_y + 32], 180, 360, fill=(240, 232, 210), outline=INK)
-                    s = kit["rot"]["south"]
-                    paste_feet(c, scaled(s, max(0.05, lab.back_out(min(1, p * 2.5)))), cx, cy - 4)
+                    lift = p * 420
+                    d.chord([box[0], box[1] - lift, box[2], box[3] - lift], 180, 360, fill=shell, outline=INK, width=2)
+                    paste_feet(c, scaled(kit["rot"]["south"], 1.6 * max(0.05, lab.back_out(min(1, p * 2.5)))),
+                               cx, cy - 12)
+                    d.chord(box, 0, 180, fill=shell, outline=INK, width=2)
                 img = up(c)
                 if t > 0.7:
                     lab.outlined(ImageDraw.Draw(img), (W / 2, 120), "LEVEL 1 NPC", lab.font(60), fill=YELLOW,

@@ -322,7 +322,7 @@ def card(world: Image.Image, text: str, small: str = "") -> Image.Image:
     img = world.resize((W, H), Image.NEAREST).point(lambda v: v * 0.28)
     d = ImageDraw.Draw(img)
     f = font(76)
-    lines = wrap(d, text, f, W - 160)
+    lines = [ln for part in text.split("|") for ln in wrap(d, part, f, W - 160)]   # | forces a break
     y = H / 2 - len(lines) * 46
     for line in lines:
         outlined(d, (W / 2, y), line, f, anchor="ma")
