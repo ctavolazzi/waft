@@ -1590,7 +1590,7 @@
  "rest_unlocks_below": 80.0,
  "will_min": 100.0,
  "will_max": 100.0,
- "waft_commit": "548f562b",
+ "waft_commit": "3491f166",
  "render": {
   "seconds": 27.58,
   "egg_seconds": 2.58,

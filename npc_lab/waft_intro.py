@@ -478,27 +478,21 @@ def main():
                 film.put(img)
 
         elif kind == "book":
+            # CT's real cover (ctavolazzi/survivingthesingularity); no web address (CT, 2026-11-28)
+            cover = Image.open(HERE / "stickers" / "book_cover.jpg").convert("RGB")
             for i in range(n):
                 t = i / n
-                c = dark(world, 0.25)
-                d = ImageDraw.Draw(c, "RGBA")
+                img = up(dark(world, 0.25)).convert("RGB")
                 k = lab.back_out(min(1, t * 2.2))
-                bw, bh = int(120 * k), int(170 * k)
-                cx, cy = LW // 2 - 140, LH // 2 - 10
-                if bw > 4:
-                    d.rectangle([cx - bw // 2 + 6, cy - bh // 2 + 6, cx + bw // 2 + 6, cy + bh // 2 + 6], fill=INK)
-                    d.rectangle([cx - bw // 2, cy - bh // 2, cx + bw // 2, cy + bh // 2], fill=(46, 104, 84), outline=INK, width=2)
-                    d.rectangle([cx - bw // 2, cy - bh // 2, cx - bw // 2 + 8, cy + bh // 2], fill=(34, 80, 64))
-                img = up(c)
-                d = ImageDraw.Draw(img)
-                if k > 0.9:
-                    for j, word in enumerate(["SURVIVING", "THE", "SINGULARITY"]):
-                        lab.outlined(d, (2 * cx + 6, 2 * cy - 70 + j * 52), word, lab.font(30), anchor="mm")
+                h = int(600 * max(0.05, k))
+                cv = cover.resize((max(1, int(cover.width * h / cover.height)), max(1, h)), Image.LANCZOS)
+                x0, y0 = W // 2 - 300 - cv.width // 2, H // 2 - cv.height // 2
+                ImageDraw.Draw(img).rectangle([x0 + 14, y0 + 14, x0 + cv.width + 14, y0 + cv.height + 14], fill=INK)
+                img.paste(cv, (x0, y0))
                 if t > 0.3:
-                    lab.outlined(d, (W / 2 + 330, H / 2 - 60), "Surviving the", lab.font(58), anchor="mm")
-                    lab.outlined(d, (W / 2 + 330, H / 2 + 10), "Singularity", lab.font(72), anchor="mm")
-                    lab.outlined(d, (W / 2 + 330, H / 2 + 110), "survivingthesingularity.com", lab.font(34),
-                                 fill=YELLOW, anchor="mm")
+                    d = ImageDraw.Draw(img)
+                    lab.outlined(d, (W / 2 + 250, H / 2 - 40), "Surviving the", lab.font(58), anchor="mm")
+                    lab.outlined(d, (W / 2 + 250, H / 2 + 40), "Singularity", lab.font(72), anchor="mm")
                 film.put(img)
 
     film.close()

@@ -40,8 +40,8 @@ W, H, FPS, SR = 1080, 1920, 30, 48000
 TOP_H, BAND_Y, BOT_Y = 860, 860, 1060
 FONT = "/usr/share/fonts/opentype/inter/Inter-Black.otf"
 YELLOW, WHITE, INK = (255, 221, 0), (255, 255, 255), (0, 0, 0)
-VOICE, SPEED = "af_heart", 1.55
-INTRO_SPEED = 1.65                     # the familiar intro, faster (CT: "snappier ... sped up")
+VOICE, SPEED = "af_heart", 1.43     # CT: "Slow the speech down slightly ... maybe half"
+INTRO_SPEED = 1.48                     # the familiar intro, faster (CT: "snappier ... sped up")
 SOUNDS = HERE / "sounds"
 STICKERS = HERE / "stickers"          # Unsplash photos cut out as stickers (credits in stickers/CREDITS.json)
 # a hard cut to a full-screen photo after the line, with its sound (CT: "all of a sudden it cuts to a sad cat
@@ -74,6 +74,7 @@ FLAT = HERE / "runs" / "seed7" / "video.mp4"
 BLOCK = HERE / "runs" / "seed7" / "block" / "town.mp4"
 BOXES = HERE / "runs" / "seed7" / "boxes" / "town.mp4"
 PLANE = HERE / "runs" / "the_one" / "plane.mp4"
+TOP_Y0 = 40                                     # where the plane's crop starts: its readout sits near the top
 GAMEPLAY = PLANE if EPISODE >= 4 else BOXES if EPISODE == 3 else BLOCK   # underneath: this episode's run
 
 
@@ -618,19 +619,24 @@ def draw_caption(img: Image.Image, text: str, age: int, yellow: set[str]):
         x += wd
 
 
+BOOK_COVER = STICKERS / "book_cover.jpg"    # CT's real cover, from ctavolazzi/survivingthesingularity
+
+
 def book_card(i: int) -> Image.Image:
+    """The real book cover slamming in (CT: "Add the image of surviving the singularity"). No web address on
+    screen or in the voice (CT, 2026-11-28): the link goes on the post or the profile."""
     img = Image.new("RGB", (W, TOP_H), (24, 22, 30))
-    d = ImageDraw.Draw(img)
-    k = min(1.0, i / 8)
-    bw, bh = int(380 * k), int(540 * k)
-    cx, cy = W // 2, TOP_H // 2
-    if bw > 10:
-        d.rectangle([cx - bw // 2 + 14, cy - bh // 2 + 14, cx + bw // 2 + 14, cy + bh // 2 + 14], fill=INK)
-        d.rectangle([cx - bw // 2, cy - bh // 2, cx + bw // 2, cy + bh // 2], fill=(46, 104, 84), outline=INK, width=6)
-    if k >= 1:
-        for j, word in enumerate(["SURVIVING", "THE", "SINGULARITY"]):
-            d.text((cx, cy - 90 + j * 80), word, font=font(58), fill=WHITE, anchor="mm", stroke_width=5, stroke_fill=INK)
-        # no web address on screen or in the voice (CT, 2026-11-28): the book link goes on the post or the profile
+    cover = Image.open(BOOK_COVER).convert("RGB")
+    k = lab_back_out(min(1.0, i / 7))
+    h = int((TOP_H - 70) * max(0.05, k))
+    cv = cover.resize((max(1, int(cover.width * h / cover.height)), max(1, h)), Image.LANCZOS)
+    tilt = (1 - min(1.0, i / 7)) * -8
+    shadow = Image.new("RGBA", (cv.width + 40, cv.height + 40), (0, 0, 0, 0))
+    ImageDraw.Draw(shadow).rectangle([24, 24, cv.width + 24, cv.height + 24], fill=(0, 0, 0, 170))
+    framed = shadow.copy()
+    framed.paste(cv, (10, 10))
+    framed = framed.rotate(tilt, expand=True, resample=Image.BICUBIC)
+    img.paste(framed, (W // 2 - framed.width // 2, TOP_H // 2 - framed.height // 2), framed)
     return img
 
 
@@ -807,7 +813,8 @@ def main():
         if knock and line:
             clip_len = run3["summary"]["render"]["seconds"]
             bottom_start = (knock[0]["tick"] * 3 / 24 - line["start"] - 0.4) % clip_len
-    bottom = frames_from(GAMEPLAY, bottom_start, n_total, "crop=700:560:290:120", (W, H - BOT_Y), loop=True)
+    bottom = frames_from(GAMEPLAY, bottom_start, n_total,
+                         "crop=800:640:240:20" if EPISODE >= 4 else "crop=700:560:290:120", (W, H - BOT_Y), loop=True)
     hit_frames = {}
     for t, s in hits:
         f0 = int(t * FPS)
@@ -823,8 +830,10 @@ def main():
         if src[0] in ("book", "black"):
             top = None
         else:
+            cw = round(624 * W / TOP_H)                   # 784: the panel's own shape, so nothing is stretched
+            cx_ = int(max(0, min(1280 - cw, src[2] + 489 - cw // 2)))
             view = (f"crop=1280:640:0:0,scale={W}:-2:flags=neighbor,pad={W}:{TOP_H}:0:(oh-ih)/2:color=0x0c0a10"
-                    if src[2] < 0 else f"crop=979:624:{src[2]}:0")      # crop x < 0: fit the whole frame
+                    if src[2] < 0 else f"crop={cw}:624:{cx_}:{TOP_Y0 if src[0] == 'plane' else 0}")
             held = len(src) > 3 and src[3] == "hold"              # a still: nothing after this moment leaks in
             top = frames_from(videos[src[0]], src[1], 1 if held else n, view, (W, TOP_H), loop=True)
             if held:
@@ -891,7 +900,8 @@ def main():
                 t0, word = live[-1]
                 age = fi - t0 * FPS
                 sc = 1 + 0.6 * max(0, 1 - age / 4)
-                size = int(150 * sc) if len(word) < 6 else int(96 * sc)
+                size = (int(150 * sc) if len(word) < 6 else int(96 * sc)) if EPISODE < 4 else \
+                    (int(104 * sc) if len(word) < 6 else int(66 * sc))         # episode 4: between readout and head
                 f_ = font(size)
                 dd = ImageDraw.Draw(canvas)
                 while dd.textlength(word, font=f_) > W - 120 and size > 40:
@@ -906,7 +916,7 @@ def main():
                 td.rounded_rectangle([0, 0, tw - 1, th - 1], radius=18, fill=bg + (255,), outline=(0, 0, 0, 255), width=8)
                 td.text((tw / 2, th / 2), word, font=f_, fill=INK if bg != (235, 30, 35) else WHITE, anchor="mm")
                 tile = tile.rotate(((len(live) * 37) % 13) - 6, expand=True, resample=Image.BICUBIC)
-                stamp_y = 690 if EPISODE >= 4 else 330         # episode 4: the white below TheOne is empty
+                stamp_y = 232 if EPISODE >= 4 else 330         # episode 4: the gap above TheOne's head
                 canvas.paste(tile, (int(W / 2 - tile.width / 2), int(stamp_y - tile.height / 2)), tile)
             current = [c for c in chunks if c[0] <= i]
             if current and i < len(b["vo"]) / SR * FPS + 8:

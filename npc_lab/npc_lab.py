@@ -1227,7 +1227,7 @@ def render_plane_clip(run: dict, pack: dict, path: Path, per_cycle: int = 6, see
     rng = random.Random(seed)
     sprite_rot, sprite_walk = pack["rot"], pack["walk"]
     W2, H2 = LW, LH
-    cx, cy = W2 // 2, int(H2 * 0.62)
+    cx, cy = W2 // 2, int(H2 * 0.72)                       # low enough that TheOne's head clears the readout
     fade = Image.new("L", (W2, H2), 0)                      # white mist toward every edge: no walls, no horizon
     fd = ImageDraw.Draw(fade)
     for k in range(40):
@@ -1260,22 +1260,34 @@ def render_plane_clip(run: dict, pack: dict, path: Path, per_cycle: int = 6, see
         ["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}",
          "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "18", str(path)],
         stdin=subprocess.PIPE)
-    f_hud, f_float, f_big = font(24), font(26), font(40)
+    f_hud, f_float, f_big = font(26), font(26), font(40)
     log = run["log"]
     start = run["start"]
 
+    def chip(d, x, y, text, f, fg=(255, 255, 255), bg=(24, 22, 32)):
+        w_ = d.textlength(text, font=f)
+        d.rounded_rectangle([x - w_ / 2 - 14, y - 20, x + w_ / 2 + 14, y + 20], radius=10, fill=bg)
+        d.text((x, y), text, font=f, fill=fg, anchor="mm")
+        return w_ + 28
+
     def hud(d, row):
-        line = f"CYCLE {row['cycle'] if row else 0}    WILL {row['will'] if row else start['will_to_live']:.0f}" \
-               f"    SKILLS {row['skills'] if row else 0}    MEMORIES {row['memories'] if row else 0}"
-        outlined(d, (W / 2, 150), line, f_hud, fill=(255, 255, 255), anchor="mm")
+        """One clean row of dark chips and a stamina bar under it (CT: the text "overlaps ... hard to read")."""
+        vals = [f"CYCLE {row['cycle'] if row else 0}", f"WILL {(row['will'] if row else start['will_to_live']):.0f}",
+                f"SKILLS {row['skills'] if row else 0}", f"MEMORIES {row['memories'] if row else 0}"]
+        widths = [d.textlength(v, font=f_hud) + 28 for v in vals]
+        x = W / 2 - (sum(widths) + 12 * 3) / 2
+        for v, w_ in zip(vals, widths):
+            chip(d, x + w_ / 2, 84, v, f_hud)
+            x += w_ + 12
         st = row["stamina"] if row else start["stamina"]
         frac = max(0.0, min(1.0, st / start["stamina_max"]))
-        x0, x1, y0 = W / 2 - 150, W / 2 + 150, 178
-        d.rectangle([x0 - 3, y0 - 3, x1 + 3, y0 + 17], fill=(20, 18, 26))
+        x0, x1, y0 = W / 2 - 200, W / 2 + 200, 118
+        d.rounded_rectangle([x0, y0, x1, y0 + 30], radius=10, fill=(24, 22, 32))
         col = (90, 220, 120) if frac > 0.4 else (255, 200, 60) if frac > 0.1 else (235, 60, 60)
-        if frac > 0:
-            d.rectangle([x0, y0, x0 + (x1 - x0) * frac, y0 + 14], fill=col)
-        outlined(d, (x0 - 10, y0 + 7), "STAMINA", font(18), fill=(255, 255, 255), anchor="rm")
+        if frac > 0.01:
+            d.rounded_rectangle([x0 + 4, y0 + 4, x0 + 4 + (x1 - x0 - 8) * frac, y0 + 26], radius=7, fill=col)
+        d.text((W / 2, y0 + 15), "STAMINA 0" if frac <= 0.01 else "STAMINA", font=font(18),
+               fill=(255, 255, 255), anchor="mm")
 
     def draw_being(canvas, i, moving, sleepy, exhausted, scale=1.0):
         spr = sprite_walk[facing][(i // 3) % len(sprite_walk[facing])] if moving else sprite_rot[facing]
@@ -1321,7 +1333,7 @@ def render_plane_clip(run: dict, pack: dict, path: Path, per_cycle: int = 6, see
         bd = ImageDraw.Draw(big)
         hud(bd, None)
         if t > 0.7:
-            outlined(bd, (W / 2, 250), "THE ONE", f_big, fill=(255, 214, 110), anchor="mm")
+            chip(bd, W / 2, 190, "THE ONE", f_big, fg=(255, 214, 110))
         ff.stdin.write(big.tobytes())
 
     # 2. one beat per cycle
@@ -1362,12 +1374,13 @@ def render_plane_clip(run: dict, pack: dict, path: Path, per_cycle: int = 6, see
                 for j in range(2):                         # sweat
                     sx, sy = hx * 2 + 50 + j * 18, hy * 2 + 20 + ((i * 3 + j * 9) % 30)
                     bd.ellipse([sx - 4, sy - 6, sx + 4, sy + 4], fill=(120, 190, 255), outline=(30, 60, 120))
+            fy2 = int((cy + (pos[0] - cam[0] + pos[1] - cam[1]) * TH / 2) * 2)
             for text, col, born in floaters:
                 age = i - born
-                if 0 <= age < 12:
-                    outlined(bd, (hx * 2, hy * 2 - 16 - age * 2), text, f_float, fill=col, anchor="mb")
+                if 0 <= age < 14:                          # under the feet, so it never meets the readout
+                    chip(bd, hx * 2, fy2 + 34 + min(age, 3) * 2, text, f_float, fg=col)
             if stamina_zero_flash is not None and 0 <= i - stamina_zero_flash < 36:
-                outlined(bd, (W / 2, 250), "STAMINA 0", f_big, fill=(235, 60, 60), anchor="mm")
+                chip(bd, W / 2, 190, "STAMINA 0", f_big, fg=(255, 90, 90))
             hud(bd, row)
             ff.stdin.write(big.tobytes())
         floaters = [f for f in floaters if len(frames_out) - f[2] < 18]
