@@ -62,13 +62,12 @@ if EPISODE >= 4:
     STICKER_ON = {"Anyway.": "sad_cat"}
 if EPISODE == 5:
     CUTAWAY = {"and I was unsuccessful.": ("photos/sad_cat.jpg", "violin_short", 1.0),
-               "Skills: zero.": ("photos/confused_dog.jpg", "bruh", 0.8),
                "Its pain went down.": ("photos/shocked_dog.jpg", "crowd_gasp", 1.0)}
     STICKER_ON = {"Anyway.": "soccer_dog"}
 # lines spoken in TheOne's own voice: its logged thoughts, read word for word
 VOICE_FOR: dict[str, str] = {}
 # a long, steady sound sits lower than a hit, so the voice stays on top (CT: the voice louder than the effects)
-FX_GAIN = {"typing": -6.0, "drumroll": -3.0, "crickets": -2.0}
+FX_GAIN = {"typing": -6.0, "drumroll": -3.0, "crickets": -2.0, "dun_dun_dun": -4.0}
 # name: (file, start s, length s, peak)
 REAL = {
     "explosion": ("Explosion_10.ogg", 0.0, 2.2, 0.9),
@@ -245,21 +244,18 @@ def build_beats_4() -> list:
     return beats
 
 def build_beats_5() -> list:
-    """Episode 5 (CT, 2026-11-28: "do it here in the chat", then "I'm testing an agent harness inside of Claude
-    Code ... growing its abilities ... top comment gives it a task" and "search the internet for how to do your
-    job"). The story of the live run: Claude as TheOne's brain, 39 cycles, npc_lab/the_one_live.py. Built on
-    one want (level up), each attempt blocked and leading to the next (but / therefore), the AI's own logged
-    words on screen, and the payoff late. Every thought is quoted from runs/the_one_live/log.json; every
-    number is read from it."""
+    """Episode 5, revised (CT, 2026-11-28: "the ad feels out of place ... a few things that are confusing ... no
+    stakes ... no coverage of current events or what the top labs are doing ... not using popular memes").
+    The peg: "Can LLMs Improve Their Own Harness?" (Amazon, TU Dresden, Uni Hannover; covered by TokenPost and
+    CryptoBriefing, Nov 2026): harnesses a model revised alone didn't carry their gains to new games, and
+    human-guided ones did better. So the stakes: CT is the human; can he level a harness up in public? The run
+    is Claude as TheOne's brain (npc_lab/the_one_live.py). Memes are the formats (Always Has Been, Drake, This
+    Is Fine) drawn with WAFT's own sprites. Every number is read from runs/the_one_live/log.json."""
     import scenes_5 as sc
     log = sc.log()
     said = sum(1 for r in log if r.get("waft_said") == "Learned a new skill")
     assert said == 14 and not log[-1]["after"]["skills"], "the script no longer fits the run"
     assert all(r["after"]["will"] == 100 for r in log), "the script says will never moved"
-    say = lambda n: {14: "Fourteen"}.get(n) or NUMBER_WORDS.get(n, str(n)).capitalize()
-    quote = sc.sentence(39, "Nothing here")
-    saved = log[-1]["after"]["memories"][-1]
-    mem3 = sc.row(3)["after"]["memories"][-1]
     cmds = ["$ python npc_lab/the_one_live.py new",
             '$ python npc_lab/the_one_live.py act explore "' + sc.sentence(1, "I just hatched") + '"',
             '$ python npc_lab/the_one_live.py act learn_skill "' + sc.sentence(18, "If I burn") + '"',
@@ -267,77 +263,63 @@ def build_beats_5() -> list:
             "$ python npc_lab/waft_short.py 5"]
     S = lambda name, **ctx: ("scene", name, ctx)
     L = {
-        "hook": "I put a real AI inside my agent harness, and you'll never guess what it did.",
-        "jar": "An AI model is a brain in a jar.",
-        "body": "A harness is its body: what it can do, what it remembers, what hurts.",
-        "dice": "In WAFT, the brain was a dice roll.",
-        "plug": "So I plugged in a real one. Claude.",
-        "goal": "Its goal: level up. So it tried to learn a skill.",
-        "reply": "WAFT said: learned a new skill.",
-        "count": f"{say(said)} times.",
+        "study": "Amazon researchers say AI can't fix its own harness.",
+        "hook": "So I put a real AI inside mine, and you'll never guess what happened.",
+        "jar": "An AI model is a brain in a jar. The harness is its body.",
+        "labs": "Every big lab is racing to build one.",
+        "human": "And the study found harnesses got better when a human helped.",
+        "me": "So I'm the human. Can a broke guy level one up, in public?",
+        "plug": "Round one: I gave WAFT a real brain, Claude. One goal: level up.",
+        "learn": "It tried to learn. WAFT said, learned a new skill. Fourteen times.",
         "zero": "Skills: zero.",
-        "mem": "So it wrote the problem down.",
-        "memsaved": "WAFT saved the label. Not the words.",
-        "rest": "So it tried to rest.",
-        "locked": "Locked. Rest needs its will to live under eighty. It was stuck at a hundred.",
+        "always": "Learning in WAFT? Fake. Always has been.",
+        "rest": "So it tried to rest. WAFT said no. Too happy to rest.",
         "plan": "So it made a plan.",
-        "plan2": "If nothing here could hurt it, it would break itself. On purpose.",
+        "drake": "Break itself on purpose. If it hurts, maybe it can rest.",
         "burn": "Cycle after cycle, it burned its stamina.",
         "zeroed": "Zero.",
-        "filed": "And WAFT filed it as...",
+        "filed": "And WAFT called it...",
         "positive": "a positive experience.",
         "pain": "Its pain went down.",
-        "last": "Its last thought:",
-        "quote": quote,
-        "saved": "WAFT saved it as: recorded a memory.",
-        "rule": "If your agent can't fail, it can't learn. That's the bug I'm fixing.",
-        "made": "Oh, and the same AI made this video.",
-        "level": "That's level one.",
-        "comment": "Top comment decides what it tries next.",
+        "bug": "That's the bug. If nothing can go wrong, nothing gets learned.",
+        "made": "Oh, and the same AI edited this video.",
+        "next": "Round two, I fix it. Top comment picks its first test.",
+        "book": "This is the change that's coming. I wrote a novel about getting through it. "
+                "Surviving the Singularity. Link in my bio.",
     }
-    VOICE_FOR[quote] = "am_michael"
-    beats = [(L["hook"], S("hook"), ["suspense"], ["vine_boom"], "off", {"real", "AI", "never", "guess"})]
+    beats = [(L["study"], S("news"), ["record_scratch"], [], "off", {"Amazon", "can't"}),
+             (L["hook"], S("hook"), ["suspense"], [], "off", {"real", "never", "guess"})]
     beats += intro_beats()
     beats += [
-        (L["jar"], S("jar"), ["pop"], [], "on", {"brain", "jar."}),
-        (L["body"], S("body"), ["whoosh"], [], "on", {"body:", "do,", "remembers,", "hurts."}),
-        (L["dice"], S("dice"), ["boing"], [], "on", {"dice"}),
-        (L["plug"], S("plug"), ["glitch"], ["magic"], "on", {"real", "Claude."}),
-        (L["goal"], S("thought", thought=sc.sentence(2, "Let me test")), ["typing"], [], "on", {"level", "up.", "learn"}),
-        (L["reply"], S("reply", thought=sc.sentence(2, "Let me test"), reply="Learned a new skill"), [], ["correct"],
-         "on", {"learned"}),
-        (L["count"], S("counter"), [], [], "on", {say(said)}),
+        (L["jar"], S("jar"), ["pop"], [], "on", {"brain", "jar.", "body."}),
+        (L["labs"], S("labs"), ["whoosh"], [], "on", {"racing"}),
+        (L["human"], S("human"), ["ding"], [], "on", {"human"}),
+        (L["me"], S("human", me=True), ["bruh"], [], "on", {"human.", "broke", "public?"}),
+        (L["plug"], S("plug"), ["glitch"], ["magic"], "on", {"Claude.", "level", "up."}),
+        (L["learn"], S("counter"), [], [], "on", {"learned", "Fourteen"}),
         (L["zero"], S("counter", final=True), ["wrong"], [], "off", {"zero."}),
-        (L["mem"], S("memory", thought=sc.sentence(3, "I want to remember")), ["typing"], [], "on", {"down."}),
-        (L["memsaved"], S("memory_saved", thought=sc.sentence(3, "I want to remember"), saved=mem3), [], ["error"],
-         "on", {"label.", "Not"}),
-        (L["rest"], S("rest"), ["whoosh"], [], "on", {"rest."}),
-        (L["locked"], S("rest_locked"), ["buzzer"], ["crickets"], "off", {"Locked.", "eighty.", "hundred."}),
-        (L["plan"], S("plan", thought=sc.sentence(18, "If I burn")), ["dun_dun_dun"], [], "on", {"plan."}),
-        (L["plan2"], S("plan", thought=sc.sentence(18, "If I burn")), [], [], "on", {"break", "On", "purpose."}),
+        (L["always"], S("always"), [], ["dun_dun_dun"], "off", {"Fake.", "Always"}),
+        (L["rest"], S("rest_locked", label="TOO HAPPY TO REST"), [], ["buzzer"], "on", {"no.", "happy"}),
+        (L["plan"], S("plan", thought=sc.sentence(18, "If I burn")), ["suspense"], [], "on", {"plan."}),
+        (L["drake"], S("drake"), [], ["vine_boom"], "on", {"purpose.", "hurts,"}),
         (L["burn"], S("burn", notes=[sc.sentence(19, "Keep burning"), sc.sentence(21, "Halfway"),
                                      sc.sentence(22, "Pain is barely"), sc.sentence(36, "Next one"),
                                      sc.sentence(37, "This is the one")]),
          ["drumroll", "heartbeat"], [], "on", {"burned"}),
         (L["zeroed"], S("collapse"), ["thud"], [], "off", {"Zero."}),
-        (L["filed"], S("collapse"), [], [], "off", {"filed"}),
-        (L["positive"], S("positive"), ["tada"], ["laugh_track"], "on", {"positive"}),
+        (L["filed"], S("collapse"), [], [], "off", {"called"}),
+        (L["positive"], S("fine"), ["tada"], ["laugh_track"], "on", {"positive"}),
         (L["pain"], S("pain"), [], [], "on", {"pain", "down."}),
-        (L["last"], S("quote", quote=quote), ["typing"], [], "off", {"last"}),
-        (quote, S("quote", quote=quote), [], [], "off", {"hurt", "teach"}),
-        (L["saved"], S("saved", quote=quote, saved=saved), [], ["fail"], "off", {"recorded", "memory."}),
-        (L["rule"], S("rule"), ["vine_boom"], [], "on", {"can't", "fail,", "learn.", "bug"}),
-        (L["made"], S("made", commands=cmds), ["record_scratch"], [], "on", {"made", "video."}),
-        (L["level"], S("levelone", commands=cmds), [], ["level_up"], "on", {"level", "one."}),
-        (L["comment"], S("comment"), ["notification"], [], "on", {"Top", "comment"}),
-        ("My novel, Surviving the Singularity. Link in my bio.", ("book", 0, 0), ["chaching"], [], "on",
-         {"Surviving", "Singularity."}),
+        (L["bug"], S("rule", lines=[("NOTHING CAN GO WRONG,", WHITE), ("NOTHING GETS LEARNED.", YELLOW)]),
+         ["vine_boom"], [], "on", {"bug.", "wrong,", "learned."}),
+        (L["made"], S("made", commands=cmds), ["glitch"], [], "on", {"edited"}),
+        (L["next"], S("comment"), ["level_up"], ["notification"], "on", {"fix", "Top", "comment"}),
+        (L["book"], ("book", 0, 0), ["chaching"], [], "on", {"change", "Surviving", "Singularity."}),
         ("Anyway.", ("black", 0, 0), [], ["bonk"], "off", {"Anyway."}),
         ("Thank you for watching, and we'll see you on the flip-flop, clip-clop.", S("outro"), [], ["boing"], "on",
          {"flip-flop,", "clip-clop."}),
     ]
-    # sound only, no tile: a hit on each thing as it is named
-    STAMPS.update({L["body"]: ["~pop", "~pop", "~pop", "~pop"], L["count"]: ["~correct"] * 4})
+    STAMPS.update({L["learn"]: ["~correct"] * 4})
     return beats
 
 

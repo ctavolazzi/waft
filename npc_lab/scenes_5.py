@@ -251,11 +251,136 @@ def big_text(img, lines, y, size=120):
         y += int(size * 1.15)
 
 
+@lru_cache(None)
+def npc(folder: str = "425a5f793036"):
+    """Another cached Pixel Lab character (default Bram, from the town episodes)."""
+    root = HERE / "pixellab" / folder
+    meta = json.loads((root / "metadata.json").read_text())["states"][0]["frames"]
+    return {d: Image.open(root / rel).convert("RGBA") for d, rel in meta["rotations"].items()}
+
+
+def other(facing="south", scale=9, folder="425a5f793036") -> Image.Image:
+    img = npc(folder)[facing]
+    img = img.crop(img.getbbox())
+    return img.resize((img.width * scale, img.height * scale), Image.NEAREST)
+
+
+def say_bubble(img, x, y, text, size=52, fill=WHITE):
+    """A speech bubble centred on (x, y), its tail pointing down."""
+    d = ImageDraw.Draw(img)
+    f = F(size, "black")
+    w = d.textlength(text, font=f)
+    d.rounded_rectangle([x - w / 2 - 30, y - size / 2 - 24, x + w / 2 + 30, y + size / 2 + 24], radius=30, fill=fill,
+                        outline=INK, width=7)
+    d.polygon([(x - 20, y + size / 2 + 20), (x + 20, y + size / 2 + 20), (x, y + size / 2 + 60)], fill=fill,
+              outline=INK)
+    d.text((x, y), text, font=f, fill=INK, anchor="mm")
+
+
+def flames(d, i, x0, x1, base, height):
+    for k in range(int((x1 - x0) / 46)):
+        x = x0 + k * 46 + 23
+        h = height * (0.6 + 0.4 * math.sin(i / 2 + k * 1.7)) * (0.8 + 0.4 * ((k * 37) % 5) / 5)
+        for col, sc in (((235, 60, 30), 1.0), ((255, 150, 30), 0.7), ((255, 230, 90), 0.4)):
+            d.polygon([(x - 34 * sc, base), (x + 34 * sc, base), (x + 6 * math.sin(i + k), base - h * sc)], fill=col)
+
+
 # ---------------------------------------------------------------- the scenes
 
 def panel(name: str, i: int, n: int, ctx: dict) -> Image.Image:
     p = i / max(1, n - 1)
     rng = random.Random(i)
+    if name == "news":                               # the study (coverage: TokenPost, CryptoBriefing, Nov 2026)
+        img = plane((40, 40, 60))
+        d = ImageDraw.Draw(img)
+        k = ease(p * 4)
+        x0, y0, x1, y1 = 80, 60 + (1 - k) * 300, 1000, 640 + (1 - k) * 300
+        d.rectangle([x0 + 12, y0 + 14, x1 + 12, y1 + 14], fill=(0, 0, 0))
+        d.rectangle([x0, y0, x1, y1], fill=WHITE, outline=INK, width=6)
+        d.text((x0 + 50, y0 + 50), "NEW STUDY", font=F(34, "bold"), fill=RED)
+        f = F(66)
+        y = y0 + 110
+        for ln in wrap(d, "Can LLMs Improve Their Own Harness?", f, x1 - x0 - 100):
+            d.text((x0 + 50, y), ln, font=f, fill=INK)
+            y += 80
+        d.text((x0 + 50, y + 20), "Amazon  ·  TU Dresden  ·  Uni Hannover", font=F(34, "bold"), fill=(90, 90, 100))
+        if p > 0.45:
+            chip(d, W / 2, 740, "AI ALONE: GAINS DIDN'T CARRY OVER", F(44), bg=RED)
+        return img
+    if name == "labs":                               # every big lab ships a harness around its model
+        img = plane()
+        d = ImageDraw.Draw(img)
+        jar(img, W / 2, 330, 0.75)
+        for k, (label, y, col) in enumerate((("CLAUDE CODE", 600, (217, 119, 87)), ("CODEX", 690, (40, 40, 40)),
+                                              ("ANTIGRAVITY", 780, (66, 133, 244)))):
+            x = -300 + (W + 300) * min(1.0, p * (1.3 + 0.25 * k))
+            for j in range(4):
+                d.line([x - 260 - j * 50, y - 12 + j * 8, x - 200 - j * 50, y - 12 + j * 8], fill=(150, 150, 150), width=5)
+            chip(d, x - 60, y, label, F(44), bg=col)
+        chip(d, W / 2, 80, "THE RACE: HARNESSES", F(54), fg=YELLOW)
+        return img
+    if name == "human":                              # the study's other result: human-guided did better
+        img = plane()
+        d = ImageDraw.Draw(img)
+        for x, title, mark, col in ((280, "AI ALONE", "X", RED), (800, "AI + HUMAN", "OK", GREEN)):
+            d.rounded_rectangle([x - 230, 120, x + 230, 600], radius=30, fill=WHITE, outline=INK, width=8)
+            d.text((x, 190), title, font=F(56), fill=INK, anchor="mm")
+            d.ellipse([x - 120, 260, x + 120, 500], fill=col, outline=INK, width=8)
+            d.text((x, 380), mark, font=F(110), fill=WHITE, anchor="mm", stroke_width=6, stroke_fill=INK)
+        if ctx.get("me") and p > 0.3:
+            k = ease((p - 0.3) * 5)
+            chip(d, W / 2, 700, "THE HUMAN: ME. BROKE.", F(int(56 * max(0.2, k))), fg=YELLOW)
+        return img
+    if name == "always":                             # the "Always Has Been" format, drawn with WAFT's own
+        img = Image.new("RGB", (W, H), (6, 8, 22))
+        d = ImageDraw.Draw(img)
+        r = random.Random(3)
+        for _ in range(140):
+            x, y = r.randint(0, W), r.randint(0, H)
+            d.ellipse([x - 2, y - 2, x + 2, y + 2], fill=(255, 255, 255))
+        d.ellipse([480, 180, 1180, 880], fill=(246, 246, 243), outline=(170, 200, 255), width=10)
+        for k in range(-6, 7):
+            d.line([830 + k * 50 - 300, 530 + 300, 830 + k * 50 + 300, 530 - 300], fill=(220, 220, 214), width=2)
+        d.text((830, 470), "WAFT", font=F(90), fill=(200, 200, 194), anchor="mm")
+        put(img, one("north-east", None, 8), 240, 760)
+        put(img, other("north-east", 8), 90, 860)
+        say_bubble(img, 330, 300, "Wait, learning is fake?", 46)
+        if p > 0.5:
+            say_bubble(img, 330, 470, "Always has been.", 46, fill=(255, 240, 150))
+        return img
+    if name == "drake":                               # the two-panel no / yes format, drawn with TheOne
+        img = Image.new("RGB", (W, H), WHITE)
+        d = ImageDraw.Draw(img)
+        for row_, (face, text, show) in enumerate((("north", "LEARN A SKILL", True),
+                                                    ("south", "BREAK MYSELF ON PURPOSE", p > 0.45))):
+            y0 = row_ * H // 2
+            d.rectangle([0, y0, W // 2, y0 + H // 2], fill=(252, 186, 60))
+            d.rectangle([0, y0, W, y0 + H // 2], outline=INK, width=6)
+            d.line([W // 2, y0, W // 2, y0 + H // 2], fill=INK, width=6)
+            if show:
+                put(img, one(face, None, 7), W // 4, y0 + H // 2 - 20)
+                f = F(58)
+                yy = y0 + H // 4 - 40 * len(wrap(d, text, f, W // 2 - 80)) / 2
+                for ln in wrap(d, text, f, W // 2 - 80):
+                    d.text((W * 3 // 4, yy + 30), ln, font=f, fill=INK, anchor="mm")
+                    yy += 72
+            if row_ == 0:
+                d.line([90, 90, 450, 330], fill=RED, width=14)
+        return img
+    if name == "fine":                                # the "This Is Fine" format: WAFT's positive experience
+        img = Image.new("RGB", (W, H), (214, 150, 80))
+        d = ImageDraw.Draw(img)
+        d.rectangle([0, 600, W, H], fill=(150, 90, 50))
+        d.rectangle([560, 560, 900, 600], fill=(110, 70, 40), outline=INK, width=5)
+        d.rectangle([600, 600, 630, 760], fill=(110, 70, 40))
+        d.rectangle([830, 600, 860, 760], fill=(110, 70, 40))
+        d.rounded_rectangle([600, 500, 660, 560], radius=8, fill=WHITE, outline=INK, width=5)
+        flames(d, i, 0, 520, 860, 380)
+        flames(d, i + 5, 0, W, 130, -110)
+        put(img, one("south-west", None, 8), 760, 620)
+        say_bubble(img, 760, 230, "This is fine.", 60)
+        chip(d, W / 2, 90, "WAFT: POSITIVE EXPERIENCE", F(50), bg=GREEN)
+        return img
     if name == "hook":                              # cycle 36: almost empty, on its way down on purpose
         r = row(36)
         img = plane((120, 0, 0))
@@ -380,7 +505,7 @@ def panel(name: str, i: int, n: int, ctx: dict) -> Image.Image:
                    stroke_width=4, stroke_fill=INK)
             mx = x0 + (x1 - x0) * 0.8
             d.line([mx, y0 - 10, mx, y0 + 90], fill=RED, width=8)
-            chip(d, mx - 60, y0 + 130, "REST UNLOCKS BELOW 80", F(32), bg=RED)
+            chip(d, mx - 60, y0 + 130, ctx.get("label", "REST UNLOCKS BELOW 80"), F(40 if ctx.get("label") else 32), bg=RED)
         return img
     if name == "plan":
         img = plane((120, 0, 0))
@@ -449,7 +574,7 @@ def panel(name: str, i: int, n: int, ctx: dict) -> Image.Image:
         return img
     if name == "rule":
         img = plane()
-        big_text(img, [("IF IT CAN'T FAIL,", WHITE), ("IT CAN'T LEARN.", YELLOW)], 330, 108)
+        big_text(img, ctx.get("lines", [("IF IT CAN'T FAIL,", WHITE), ("IT CAN'T LEARN.", YELLOW)]), 330, 108)
         return img
     if name in ("made", "levelone"):                # the same AI, making this video
         img = plane()

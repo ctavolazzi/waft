@@ -168,11 +168,11 @@ def episode_4():
 def episode_5():
     """Short 5: a real AI (Claude) as TheOne's brain ran itself to zero stamina on purpose, and WAFT called it a
     positive experience. True to the log: runs/the_one_live/log.json, cycles 18 to 38. The picture is the
-    video's own "positive" scene; the words sit up top, the subject low, the play icon's circle stays clear."""
+    video's own "This is fine" scene; the words sit up top, the subject low, the play icon's circle stays clear."""
     import scenes_5
     img = Image.new("RGB", (1080, 1920), (246, 246, 243))
-    panel = scenes_5.panel("positive", 59, 60, {})
-    panel = panel.crop((0, 200, 1080, 860)).resize((1080, 660), Image.LANCZOS)
+    panel = scenes_5.panel("fine", 59, 60, {})
+    panel = panel.crop((0, 140, 1080, 800)).resize((1080, 660), Image.LANCZOS)
     img.paste(panel, (0, 1020))
     img = punch(img)
     shade = Image.new("RGBA", (1080, 820), (10, 8, 14, 240))
