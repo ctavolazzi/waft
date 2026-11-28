@@ -99,6 +99,9 @@ def build_beats() -> list:
         ("Surviving the Singularity. Available now.", ("book", 0, 0), ["chaching"], [], "on",
          {"Surviving", "Singularity."}),
         ("Anyway.", ("black", 0, 0), [], ["foghorn"], "off", {"Anyway."}),
+        ("Give my agents a task.", ("block", 40.0, 301), ["boom"], [], "on", {"task."}),
+        ("Comment below what you'd like to see them attempt next.", ("block", 42.0, 301), ["whoosh"], ["airhorn"],
+         "on", {"Comment", "next."}),
     ]
     return beats
 
@@ -334,8 +337,7 @@ def book_card(i: int) -> Image.Image:
     if k >= 1:
         for j, word in enumerate(["SURVIVING", "THE", "SINGULARITY"]):
             d.text((cx, cy - 90 + j * 80), word, font=font(58), fill=WHITE, anchor="mm", stroke_width=5, stroke_fill=INK)
-        d.text((cx, TOP_H - 50), "survivingthesingularity.com", font=font(44), fill=YELLOW, anchor="mm",
-               stroke_width=5, stroke_fill=INK)
+        # no web address on screen or in the voice (CT, 2026-11-28): the book link goes on the post or the profile
     return img
 
 
@@ -370,7 +372,7 @@ def main():
                                  stutter(speak(kokoro, "WAFT."), 0.12, 3)])
         tail = 0.32 if fx_out else 0.04
         if line == "Anyway.":
-            tail = 1.2
+            tail = 0.7
         dur = len(vo) / SR + tail
         plan.append(dict(line=line, src=src, fx_in=fx_in, fx_out=fx_out, music=music, yellow=yellow,
                          start=at, dur=dur, vo=vo))
