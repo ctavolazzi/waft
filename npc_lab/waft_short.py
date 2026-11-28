@@ -60,6 +60,15 @@ if EPISODE == 3:
     STICKER_ON = {"kicks.": "soccer_dog", "So did they do it?": "confused_dog", "Anyway.": "sad_cat"}
 if EPISODE >= 4:
     STICKER_ON = {"Anyway.": "sad_cat"}
+if EPISODE == 5:
+    CUTAWAY = {"and I was unsuccessful.": ("photos/sad_cat.jpg", "violin_short", 1.0),
+               "Skills: zero.": ("photos/confused_dog.jpg", "bruh", 0.8),
+               "Its pain went down.": ("photos/shocked_dog.jpg", "crowd_gasp", 1.0)}
+    STICKER_ON = {"Anyway.": "soccer_dog"}
+# lines spoken in TheOne's own voice: its logged thoughts, read word for word
+VOICE_FOR: dict[str, str] = {}
+# a long, steady sound sits lower than a hit, so the voice stays on top (CT: the voice louder than the effects)
+FX_GAIN = {"typing": -6.0, "drumroll": -3.0, "crickets": -2.0}
 # name: (file, start s, length s, peak)
 REAL = {
     "explosion": ("Explosion_10.ogg", 0.0, 2.2, 0.9),
@@ -77,7 +86,8 @@ BLOCK = HERE / "runs" / "seed7" / "block" / "town.mp4"
 BOXES = HERE / "runs" / "seed7" / "boxes" / "town.mp4"
 PLANE = HERE / "runs" / "the_one" / "plane.mp4"
 TOP_Y0 = 40                                     # where the plane's crop starts: its readout sits near the top
-GAMEPLAY = PLANE if EPISODE >= 4 else BOXES if EPISODE == 3 else BLOCK   # underneath: this episode's run
+LIVE_PLANE = HERE / "runs" / "the_one_live" / "plane.mp4"     # the run with Claude as TheOne's brain
+GAMEPLAY = LIVE_PLANE if EPISODE == 5 else PLANE if EPISODE >= 4 else BOXES if EPISODE == 3 else BLOCK
 
 
 def intro_beats() -> list:
@@ -234,8 +244,106 @@ def build_beats_4() -> list:
                         L["why"]: "error", L["rest"]: "pop", L["worse"]: "heartbeat"})
     return beats
 
+def build_beats_5() -> list:
+    """Episode 5 (CT, 2026-11-28: "do it here in the chat", then "I'm testing an agent harness inside of Claude
+    Code ... growing its abilities ... top comment gives it a task" and "search the internet for how to do your
+    job"). The story of the live run: Claude as TheOne's brain, 39 cycles, npc_lab/the_one_live.py. Built on
+    one want (level up), each attempt blocked and leading to the next (but / therefore), the AI's own logged
+    words on screen, and the payoff late. Every thought is quoted from runs/the_one_live/log.json; every
+    number is read from it."""
+    import scenes_5 as sc
+    log = sc.log()
+    said = sum(1 for r in log if r.get("waft_said") == "Learned a new skill")
+    assert said == 14 and not log[-1]["after"]["skills"], "the script no longer fits the run"
+    assert all(r["after"]["will"] == 100 for r in log), "the script says will never moved"
+    say = lambda n: {14: "Fourteen"}.get(n) or NUMBER_WORDS.get(n, str(n)).capitalize()
+    quote = sc.sentence(39, "Nothing here")
+    saved = log[-1]["after"]["memories"][-1]
+    mem3 = sc.row(3)["after"]["memories"][-1]
+    cmds = ["$ python npc_lab/the_one_live.py new",
+            '$ python npc_lab/the_one_live.py act explore "' + sc.sentence(1, "I just hatched") + '"',
+            '$ python npc_lab/the_one_live.py act learn_skill "' + sc.sentence(18, "If I burn") + '"',
+            "$ python npc_lab/the_one_live.py render",
+            "$ python npc_lab/waft_short.py 5"]
+    S = lambda name, **ctx: ("scene", name, ctx)
+    L = {
+        "hook": "I put a real AI inside my agent harness, and you'll never guess what it did.",
+        "jar": "An AI model is a brain in a jar.",
+        "body": "A harness is its body: what it can do, what it remembers, what hurts.",
+        "dice": "In WAFT, the brain was a dice roll.",
+        "plug": "So I plugged in a real one. Claude.",
+        "goal": "Its goal: level up. So it tried to learn a skill.",
+        "reply": "WAFT said: learned a new skill.",
+        "count": f"{say(said)} times.",
+        "zero": "Skills: zero.",
+        "mem": "So it wrote the problem down.",
+        "memsaved": "WAFT saved the label. Not the words.",
+        "rest": "So it tried to rest.",
+        "locked": "Locked. Rest needs its will to live under eighty. It was stuck at a hundred.",
+        "plan": "So it made a plan.",
+        "plan2": "If nothing here could hurt it, it would break itself. On purpose.",
+        "burn": "Cycle after cycle, it burned its stamina.",
+        "zeroed": "Zero.",
+        "filed": "And WAFT filed it as...",
+        "positive": "a positive experience.",
+        "pain": "Its pain went down.",
+        "last": "Its last thought:",
+        "quote": quote,
+        "saved": "WAFT saved it as: recorded a memory.",
+        "rule": "If your agent can't fail, it can't learn. That's the bug I'm fixing.",
+        "made": "Oh, and the same AI made this video.",
+        "level": "That's level one.",
+        "comment": "Top comment decides what it tries next.",
+    }
+    VOICE_FOR[quote] = "am_michael"
+    beats = [(L["hook"], S("hook"), ["suspense"], ["vine_boom"], "off", {"real", "AI", "never", "guess"})]
+    beats += intro_beats()
+    beats += [
+        (L["jar"], S("jar"), ["pop"], [], "on", {"brain", "jar."}),
+        (L["body"], S("body"), ["whoosh"], [], "on", {"body:", "do,", "remembers,", "hurts."}),
+        (L["dice"], S("dice"), ["boing"], [], "on", {"dice"}),
+        (L["plug"], S("plug"), ["glitch"], ["magic"], "on", {"real", "Claude."}),
+        (L["goal"], S("thought", thought=sc.sentence(2, "Let me test")), ["typing"], [], "on", {"level", "up.", "learn"}),
+        (L["reply"], S("reply", thought=sc.sentence(2, "Let me test"), reply="Learned a new skill"), [], ["correct"],
+         "on", {"learned"}),
+        (L["count"], S("counter"), [], [], "on", {say(said)}),
+        (L["zero"], S("counter", final=True), ["wrong"], [], "off", {"zero."}),
+        (L["mem"], S("memory", thought=sc.sentence(3, "I want to remember")), ["typing"], [], "on", {"down."}),
+        (L["memsaved"], S("memory_saved", thought=sc.sentence(3, "I want to remember"), saved=mem3), [], ["error"],
+         "on", {"label.", "Not"}),
+        (L["rest"], S("rest"), ["whoosh"], [], "on", {"rest."}),
+        (L["locked"], S("rest_locked"), ["buzzer"], ["crickets"], "off", {"Locked.", "eighty.", "hundred."}),
+        (L["plan"], S("plan", thought=sc.sentence(18, "If I burn")), ["dun_dun_dun"], [], "on", {"plan."}),
+        (L["plan2"], S("plan", thought=sc.sentence(18, "If I burn")), [], [], "on", {"break", "On", "purpose."}),
+        (L["burn"], S("burn", notes=[sc.sentence(19, "Keep burning"), sc.sentence(21, "Halfway"),
+                                     sc.sentence(22, "Pain is barely"), sc.sentence(36, "Next one"),
+                                     sc.sentence(37, "This is the one")]),
+         ["drumroll", "heartbeat"], [], "on", {"burned"}),
+        (L["zeroed"], S("collapse"), ["thud"], [], "off", {"Zero."}),
+        (L["filed"], S("collapse"), [], [], "off", {"filed"}),
+        (L["positive"], S("positive"), ["tada"], ["laugh_track"], "on", {"positive"}),
+        (L["pain"], S("pain"), [], [], "on", {"pain", "down."}),
+        (L["last"], S("quote", quote=quote), ["typing"], [], "off", {"last"}),
+        (quote, S("quote", quote=quote), [], [], "off", {"hurt", "teach"}),
+        (L["saved"], S("saved", quote=quote, saved=saved), [], ["fail"], "off", {"recorded", "memory."}),
+        (L["rule"], S("rule"), ["vine_boom"], [], "on", {"can't", "fail,", "learn.", "bug"}),
+        (L["made"], S("made", commands=cmds), ["record_scratch"], [], "on", {"made", "video."}),
+        (L["level"], S("levelone", commands=cmds), [], ["level_up"], "on", {"level", "one."}),
+        (L["comment"], S("comment"), ["notification"], [], "on", {"Top", "comment"}),
+        ("My novel, Surviving the Singularity. Link in my bio.", ("book", 0, 0), ["chaching"], [], "on",
+         {"Surviving", "Singularity."}),
+        ("Anyway.", ("black", 0, 0), [], ["bonk"], "off", {"Anyway."}),
+        ("Thank you for watching, and we'll see you on the flip-flop, clip-clop.", S("outro"), [], ["boing"], "on",
+         {"flip-flop,", "clip-clop."}),
+    ]
+    # sound only, no tile: a hit on each thing as it is named
+    STAMPS.update({L["body"]: ["~pop", "~pop", "~pop", "~pop"], L["count"]: ["~correct"] * 4})
+    return beats
+
 
 def build_beats() -> list:
+    if EPISODE == 5:
+        return build_beats_5()
     if EPISODE >= 4:
         return build_beats_4()
     if EPISODE >= 3:
@@ -700,7 +808,8 @@ def main():
     plan, at = [], 0.0
     for k, (line, src, fx_in, fx_out, music, yellow) in enumerate(beats):
         intro = line in {b[0] for b in intro_beats()}
-        vo = speak(kokoro, line, speed=INTRO_SPEED if intro else SPEED)
+        vo = speak(kokoro, line, voice=VOICE_FOR.get(line, VOICE), speed=INTRO_SPEED if intro else
+                   SPEED if line not in VOICE_FOR else 1.2)
         if line == "This is WAFT.":
             vo = np.concatenate([speak(kokoro, "This is", speed=INTRO_SPEED)[: int(0.36 * SR)],
                                  stutter(speak(kokoro, "WAFT.", speed=INTRO_SPEED), 0.1, 3)])
@@ -748,7 +857,9 @@ def main():
                                    * np.exp(-np.arange(int(0.25 * SR)) / SR / 0.05), 0.7))
     for b in plan:
         for k_, (when, _) in enumerate(b["stamps"]):
-            x = bank[STAMP_SOUND.get(b["line"], stamp_sounds[k_ % len(stamp_sounds)])][: int(0.5 * SR)].copy()
+            name_ = b["stamps"][k_][1][1:] if b["stamps"][k_][1].startswith("~") else \
+                STAMP_SOUND.get(b["line"], stamp_sounds[k_ % len(stamp_sounds)])
+            x = bank[name_][: int(0.5 * SR)].copy()
             x[-int(0.08 * SR):] *= np.linspace(1, 0, int(0.08 * SR))   # a stamp is a hit, half a second at most
             put(fx, x * VO_RMS * 10 ** (FX_UNDER / 20) / loudest(x), when)
             hits.append((when, 0.45))
@@ -764,7 +875,7 @@ def main():
                 x[-fade:] *= np.linspace(1, 0, fade)
             i0 = int(when * SR)
             over = np.any(np.abs(vo[i0:i0 + len(x)]) > 0.02)
-            target = VO_RMS * 10 ** ((FX_UNDER if over else FX_CLEAR) / 20)
+            target = VO_RMS * 10 ** ((FX_UNDER if over else FX_CLEAR) / 20 + FX_GAIN.get(s_, 0) / 20)
             put(fx, x * target / loudest(x), when)
             hits.append((when, 1.0 if s_ in ("boom", "explosion", "airhorn", "foghorn") else 0.4))
     for b in plan:
@@ -837,7 +948,7 @@ def main():
         f_start = int(round(b["start"] * FPS))
         src = b["src"]
         videos = {"intro": INTRO, "flat": FLAT, "block": BLOCK, "boxes": BOXES, "plane": PLANE}
-        if src[0] in ("book", "black"):
+        if src[0] in ("book", "black", "scene"):
             top = None
         else:
             cw = round(624 * W / TOP_H)                   # 784: the panel's own shape, so nothing is stretched
@@ -883,6 +994,9 @@ def main():
                 panel = book_card(i)
             elif src[0] == "black":
                 panel = Image.new("RGB", (W, TOP_H), (0, 0, 0))
+            elif src[0] == "scene":
+                import scenes_5
+                panel = scenes_5.panel(src[1], i, n, {**src[2], "frame": fi + 1, "frames": n_total})
             else:
                 panel = next(top)
             if b["line"] == "and I was unsuccessful.":           # freeze and drain the colour on the scratch
@@ -905,7 +1019,7 @@ def main():
                 cy = 680 + 12 * math.sin(i / 3)          # low in the top panel: the words above stay readable
                 rot = sticker.rotate(tilt + 4 * math.sin(i / 4), expand=True, resample=Image.BICUBIC)
                 canvas.paste(rot, (int(cx - rot.width / 2), int(cy - rot.height / 2)), rot)
-            live = [(t0, w_) for t0, w_ in b["stamps"] if t0 * FPS <= fi]
+            live = [(t0, w_) for t0, w_ in b["stamps"] if t0 * FPS <= fi and not w_.startswith("~")]
             if live:                                       # the current stamp slams in: big, tilted, a pop of scale
                 t0, word = live[-1]
                 age = fi - t0 * FPS

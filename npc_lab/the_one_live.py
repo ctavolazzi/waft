@@ -69,6 +69,8 @@ def main():
         LOG.write_text("[]")
         print(json.dumps({"cycle": 0, "state": state(one), "options": options(one)}, indent=1))
         return
+    if cmd == "render":                     # the run on the white plane, for a video (runs/the_one_live/plane.mp4)
+        return render()
     one, cycle = load()
     if cmd == "look":
         print(json.dumps({"cycle": cycle, "state": state(one), "options": options(one)}, indent=1))
@@ -119,6 +121,28 @@ def main():
     save(one, cycle)
     print(json.dumps({k: row[k] for k in ("cycle", "choice", "waft_said", "after") if k in row}, indent=1))
     print("now allowed:", options(one))
+
+
+def render(per_cycle: int = 40):
+    """Draw the logged run with npc_lab's white-plane renderer (the one Short 4 used), 24 fps, per_cycle frames
+    a cycle. The log is put in the shape run_the_one() writes, so the renderer reads it unchanged."""
+    sys.path.insert(0, str(HERE))
+    import npc_lab
+    log = json.loads(LOG.read_text())
+    rows = []
+    for r in log:
+        a = r["after"]
+        rows.append({"cycle": r["cycle"], "decision": r["choice"], "said": r.get("waft_said"),
+                     "quality": r.get("quality"), "exhausted": bool(r.get("exhausted")), "will": a["will"],
+                     "stamina": a["stamina"], "stamina_max": a["stamina_max"], "pleasure": a["pleasure"],
+                     "pain": a["pain"], "skills": len(a["skills"]), "memories": a["memory_count"],
+                     "asleep": a["asleep"], "fatigue": a["decisions_left_before_sleep"]})
+    b = log[0]["before"]
+    run = {"log": rows, "start": {"will_to_live": b["will"], "stamina": b["stamina"], "stamina_max": b["stamina_max"]}}
+    pack = npc_lab.pixellab_cast([dict(npc_lab.THE_ONE)])["sprites"]["the_one"]
+    info = npc_lab.render_plane_clip(run, pack, OUT / "plane.mp4", per_cycle=per_cycle)
+    (OUT / "plane.json").write_text(json.dumps({**info, "per_cycle_frames": per_cycle, "cycles": len(rows)}, indent=1))
+    print(json.dumps(info))
 
 
 def _log(row):
