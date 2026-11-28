@@ -31,7 +31,8 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
 HERE = Path(__file__).resolve().parent
-OUT = HERE / "runs" / "waft_short_2"
+EPISODE = int(sys.argv[1]) if len(sys.argv) > 1 else 2     # also seeds the body sounds
+OUT = HERE / "runs" / f"waft_short_{EPISODE}"
 INTRO = HERE / "runs" / "waft_intro" / "video.mp4"
 ISO = HERE / "runs" / "seed7" / "iso" / "video.mp4"
 KOKORO = Path.home() / ".cache" / "rda" / "kokoro"
@@ -68,39 +69,39 @@ def build_beats() -> list:
     curious = [n for n in blk["by_npc"] if blk["curiosity"][n] > 0.6]       # WAFT lets only these explore
     by_curious = sum(blk["by_npc"][n] for n in curious)
     say = lambda n: NUMBER_WORDS.get(n, str(n))
+    # the intro is the same every video (CT: "I do like that it's like a familiar intro"); his words
     beats = [
         ("This is WAFT.", ("intro", 1.0, 150), ["boom"], [], "on", {"WAFT"}),
-        ("It hatches AI agents from an egg,", ("intro", 12.6, 150), ["crack"], ["pop"], "on", {"egg,"}),
+        ("WAFT hatches agents from an egg", ("intro", 12.6, 150), ["crack"], ["pop"], "on", {"egg"}),
         ("and levels them up to AI demigod.", ("intro", 30.0, 300), ["riser"], ["airhorn"], "on", {"demigod."}),
-        ("I built it on an ancient MacBook.", ("intro", 37.0, 150), ["whoosh"], [], "on", {"ancient"}),
-        (f"Tests passed went from {say(passed0)} to {say(passed1)}.", ("intro", 53.0, -1), ["ding"], [], "on",
-         {say(passed1) + "."}),
-    ]
-    if q0 == q1:
-        beats.append(("Quality didn't move. At all.", ("intro", 53.0, -1), ["scratch"], ["bruh"], "off",
-                      {"move.", "all."}))
-    beats += [
+        ("I built it on an ancient MacBook to test local AI,", ("intro", 37.0, 150), ["whoosh"], [], "on",
+         {"ancient"}),
+        ("and I was unsuccessful.", ("intro", 53.0, -1), ["scratch"], ["bruh"], "off", {"unsuccessful."}),
         ("So now I test it in public.", ("block", 6.0, 301), ["boom"], [], "on", {"public."}),
-        (f"I asked it for {say(flat['asked'])} NPCs.", ("flat", 1.0, -1), ["whoosh"], [], "on", {say(flat["asked"])}),
-        (f"It gave me {say(flat['got'])}.", ("flat", 4.0, -1), [], ["boom"], "off", {say(flat["got"]) + "."}),
-        (f"They tried to talk {flat['tried_to_talk']} times.", ("flat", 30.0, -1), ["whoosh"], [], "on",
-         {str(flat["tried_to_talk"])}),
-        (f"{say(flat['conversations']).capitalize()} conversations.", ("flat", 33.0, -1), [], ["crickets"], "off",
-         {say(flat["conversations"]).capitalize()}),
-        ("So I gave them a block.", ("block", 1.0, 301), ["pop"], [], "on", {"block."}),
-        (f"{blk['kicks']} kicks.", ("block", 20.0, 301), ["boom"], ["airhorn"], "on", {str(blk["kicks"])}),
+    ]
+    # the body: its sounds are picked per video (@big, @small, @sting), so no two videos hit the same spots
+    beats += [
+        ("Last video, I told my agents to kick around a box, and this is what happened.", ("block", 1.0, 301),
+         ["@small"], [], "on", {"box,", "happened."}),
+        (f"{blk['kicks']} kicks.", ("block", 20.0, 301), ["@big"], [], "on", {str(blk["kicks"])}),
     ]
     if len(curious) >= 2:
         beats.append((f"{curious[0]} and {curious[1]}, the curious ones, did {by_curious}.", ("block", 30.0, 301),
-                      ["whoosh"], ["ding"], "on", {curious[0], "curious", str(by_curious) + "."}))
+                      ["@small"], ["@sting"], "on", {curious[0], "curious", str(by_curious) + "."}))
     beats += [
-        ("I also wrote a novel. WAFT didn't.", ("intro", 100.5, 150), ["whoosh"], ["boom"], "on",
+        (f"I asked it for {say(flat['asked'])} NPCs.", ("flat", 1.0, -1), ["@small"], [], "on", {say(flat["asked"])}),
+        (f"It gave me {say(flat['got'])}.", ("flat", 4.0, -1), [], ["@big"], "off", {say(flat["got"]) + "."}),
+        (f"They tried to talk {flat['tried_to_talk']} times.", ("flat", 30.0, -1), ["@small"], [], "on",
+         {str(flat["tried_to_talk"])}),
+        (f"{say(flat['conversations']).capitalize()} conversations.", ("flat", 33.0, -1), [], ["@sting"], "off",
+         {say(flat["conversations"]).capitalize()}),
+        ("I also wrote a novel. WAFT didn't.", ("intro", 100.5, 150), ["@small"], ["@big"], "on",
          {"novel.", "didn't."}),
         ("Surviving the Singularity. Available now.", ("book", 0, 0), ["chaching"], [], "on",
          {"Surviving", "Singularity."}),
         ("Anyway.", ("black", 0, 0), [], ["foghorn"], "off", {"Anyway."}),
-        ("Give my agents a task.", ("block", 40.0, 301), ["boom"], [], "on", {"task."}),
-        ("Comment below what you'd like to see them attempt next.", ("block", 42.0, 301), ["whoosh"], ["airhorn"],
+        ("Give my agents a task.", ("block", 40.0, 301), ["@big"], [], "on", {"task."}),
+        ("Comment below what you'd like to see them attempt next.", ("block", 42.0, 301), ["@small"], ["@sting"],
          "on", {"Comment", "next."}),
     ]
     return beats
@@ -363,9 +364,34 @@ def main():
     bank["bruh"] = norm(speak(kokoro, "bruh.", voice="am_michael", speed=0.75), 0.8)
     bank.setdefault("foghorn", bank["boom"])
 
+    # pick this video's body sounds: one air horn per video at most (it lives in the intro), never the same
+    # sound twice in a row, and the spot moves (start, end, or none) so the timing never repeats exactly
+    import random as _random
+    rng = _random.Random(EPISODE)
+    pools = {"@big": ["boom", "explosion", "glitch"], "@small": ["whoosh", "pop", "ding", "glitch", "crack"],
+             "@sting": ["ding", "buzzer", "crickets", "bruh", "scratch", "chaching"]}
+    last = [None]
+
+    def pick(token):
+        choice = rng.choice([x for x in pools[token] if x != last[0]])
+        last[0] = choice
+        return choice
+
+    beats = []
+    for line, src, fx_in, fx_out, music, yellow in build_beats():
+        tokens = [x for x in fx_in + fx_out if x.startswith("@")]
+        fixed_in = [x for x in fx_in if not x.startswith("@")]
+        fixed_out = [x for x in fx_out if not x.startswith("@")]
+        for tok in tokens:
+            if rng.random() < 0.2:
+                continue                                   # sometimes nothing: silence is a hit too
+            (fixed_in if rng.random() < 0.5 else fixed_out).append(pick(tok))
+        beats.append((line, src, fixed_in, fixed_out, music, yellow))
+    assert sum(x == "airhorn" for b in beats for x in b[2] + b[3]) <= 1, "one air horn per video"
+
     # lay out the timeline: each beat lasts as long as its line, plus a little air
     plan, at = [], 0.0
-    for k, (line, src, fx_in, fx_out, music, yellow) in enumerate(build_beats()):
+    for k, (line, src, fx_in, fx_out, music, yellow) in enumerate(beats):
         vo = speak(kokoro, line)
         if k == 0:
             vo = np.concatenate([speak(kokoro, "This is")[: int(0.45 * SR)],
@@ -454,7 +480,7 @@ def main():
                 panel = Image.new("RGB", (W, TOP_H), (0, 0, 0))
             else:
                 panel = next(top)
-            if b["line"].startswith("Quality didn't"):           # freeze and drain the colour on the scratch
+            if b["line"] == "and I was unsuccessful.":           # freeze and drain the colour on the scratch
                 frozen = frozen or panel.convert("L").convert("RGB")
                 panel = frozen
             hit = hit_frames.get(fi, 0)
