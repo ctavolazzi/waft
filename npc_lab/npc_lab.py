@@ -1386,11 +1386,14 @@ def main():
     ap.add_argument("--npcs", type=int, default=8)
     ap.add_argument("--ticks", type=int, default=240)
     ap.add_argument("--iso", action="store_true", help="the isometric episode, with Pixel Lab sprites and tiles")
+    ap.add_argument("--the-one", action="store_true", help="WAFT's first Being alone on a white plane (episode 4)")
     args = ap.parse_args()
     out = HERE / "runs" / f"seed{args.seed}"
     out.mkdir(parents=True, exist_ok=True)
     if args.iso:
         return main_iso(args, out)
+    if args.the_one:
+        return main_the_one(seed=4, cycles=100)
 
     print("1/5 running WAFT's town")
     run = run_harness(args.seed, args.npcs, args.ticks)
@@ -1407,6 +1410,24 @@ def main():
     made_by = write_pdf(run, m, sprites, credits, stills, out)
     (out / "run.json").write_text(json.dumps({**run, "measured": m, "pdf_made_by": made_by}, indent=1, default=str))
     print(f"done: {out}/video.mp4  {out}/report.pdf  {out}/cover.png  {out}/run.json")
+
+
+THE_ONE = {"id": "the_one", "name": "TheOne", "genome": hashlib.sha256(b"waft:the_one:v2").hexdigest(),
+           "prompt": "a small child-sized spirit in a simple white hooded robe with gold trim, glowing gold face, "
+                     "big dark eyes"}
+
+
+def main_the_one(seed: int, cycles: int):
+    out = HERE / "runs" / "the_one"
+    out.mkdir(parents=True, exist_ok=True)
+    print(f"1/3 TheOne lives {cycles} cycles (WAFT's own loop)")
+    run = run_the_one(seed, cycles)
+    print("2/3 Pixel Lab sprite (cached after the first time)")
+    pack = pixellab_cast([dict(THE_ONE)])["sprites"]["the_one"]
+    print("3/3 the white plane")
+    run["render"] = render_plane_clip(run, pack, out / "plane.mp4", seed=seed)
+    (out / "run.json").write_text(json.dumps(run, indent=1, default=str))
+    print(f"done: {out}/plane.mp4  {out}/run.json   {run['counts']}")
 
 
 def main_iso(args, flat_out: Path):

@@ -906,7 +906,8 @@ def main():
                 td.rounded_rectangle([0, 0, tw - 1, th - 1], radius=18, fill=bg + (255,), outline=(0, 0, 0, 255), width=8)
                 td.text((tw / 2, th / 2), word, font=f_, fill=INK if bg != (235, 30, 35) else WHITE, anchor="mm")
                 tile = tile.rotate(((len(live) * 37) % 13) - 6, expand=True, resample=Image.BICUBIC)
-                canvas.paste(tile, (int(W / 2 - tile.width / 2), int(330 - tile.height / 2)), tile)
+                stamp_y = 690 if EPISODE >= 4 else 330         # episode 4: the white below TheOne is empty
+                canvas.paste(tile, (int(W / 2 - tile.width / 2), int(stamp_y - tile.height / 2)), tile)
             current = [c for c in chunks if c[0] <= i]
             if current and i < len(b["vo"]) / SR * FPS + 8:
                 start_f, text = current[-1]
