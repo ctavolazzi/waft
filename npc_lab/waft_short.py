@@ -21,6 +21,7 @@ Out: npc_lab/runs/waft_short/short.mp4 and cover.png.
 from __future__ import annotations
 
 import json
+import os
 import math
 import subprocess
 import sys
@@ -43,6 +44,7 @@ YELLOW, WHITE, INK = (255, 221, 0), (255, 255, 255), (0, 0, 0)
 VOICE, SPEED = "af_heart", 1.43     # CT: "Slow the speech down slightly ... maybe half"
 INTRO_SPEED = 1.48                     # the familiar intro, faster (CT: "snappier ... sped up")
 SOUNDS = HERE / "sounds"
+SOUNDBOARD = Path(os.environ.get("SOUNDBOARD", HERE.parent.parent / "video-octopus" / "soundboard"))
 STICKERS = HERE / "stickers"          # Unsplash photos cut out as stickers (credits in stickers/CREDITS.json)
 # a hard cut to a full-screen photo after the line, with its sound (CT: "all of a sudden it cuts to a sad cat
 # and the sad violin sound plays")
@@ -200,19 +202,20 @@ def build_beats_4() -> list:
         ("My harness: the rules an AI agent lives by.", ("intro", 3.0, 150), [], [], "on", {"harness:", "rules"}),
         ("I hatch agents from an egg and try to level them up to demigod.", ("intro", 30.0, 300), ["crack"],
          ["airhorn"], "on", {"egg", "demigod."}),
-        ("So I hatched one. Alone. On an infinite white plane.", ("plane", 0.5, 150), ["crack"], ["pop"], "on",
+        ("So I hatched one. Alone. On an infinite white plane.", ("plane", 0.5, 150), ["crack"], ["crickets"], "off",
          {"one.", "Alone."}),
         (L["dice"], ("plane", at(2), 150), [], [], "on", {"dice:"}),
         (L["logged"], ("plane", at(first("learn_skill")), 150), [], [], "on", {str(tries), str(learned)}),
         (f"Skills: {say(fin['skills'])}.", ("plane", at(12), 150), [], [], "off", {f"{say(fin['skills'])}."}),
         (L["why"], ("plane", at(20), 150), ["whoosh"], [], "on", {"Why?", "none."}),
-        (L["worse"], ("plane", at(zero_at) - 1.2, 150), ["riser"], [], "on", {"worse.", "zero", "rest?"}),
+        (L["worse"], ("plane", at(zero_at) - 1.2, 150), ["dun_dun_dun"], [], "on", {"worse.", "zero", "rest?"}),
         (L["rest"], ("plane", at(zero_at) + 2, 150), [], [], "off", {"100."}),
-        (L["matters"], ("plane", at(60), 150), ["boom"], [], "on", {"rules", "broken.", "harness.", "public."}),
-        (L["next"], ("plane", at(70), 150), ["riser"], ["ding"], "on", {"one", "demigod?", "Comment"}),
+        (L["matters"], ("plane", at(60), 150), ["boom"], ["applause"], "on",
+         {"rules", "broken.", "harness.", "public."}),
+        (L["next"], ("plane", at(70), 150), ["level_up"], [], "on", {"one", "demigod?", "Comment"}),
         ("My novel, Surviving the Singularity. Link in my bio.", ("book", 0, 0), ["chaching"], [], "on",
          {"Surviving", "Singularity."}),
-        ("Anyway.", ("black", 0, 0), [], ["foghorn"], "off", {"Anyway."}),
+        ("Anyway.", ("black", 0, 0), [], ["metal_pipe"], "off", {"Anyway."}),
         ("Thank you for watching, and don't be afraid of snakes.", ("plane", at(80), 150), [], ["pop"], "on",
          {"snakes."}),
     ]
@@ -227,8 +230,8 @@ def build_beats_4() -> list:
         L["matters"]: ["BROKEN RULES", "HARNESS", "IN PUBLIC"],
         L["next"]: ["1 SKILL?", "DEMIGOD?", "COMMENT"],
     })
-    STAMP_SOUND.update({L["dice"]: "pop", L["logged"]: "ding", f"Skills: {say(fin['skills'])}.": "buzzer",
-                        L["why"]: "glitch", L["rest"]: "pop"})
+    STAMP_SOUND.update({L["dice"]: "pop", L["logged"]: "correct", f"Skills: {say(fin['skills'])}.": "wrong",
+                        L["why"]: "error", L["rest"]: "pop", L["worse"]: "heartbeat"})
     return beats
 
 
@@ -652,6 +655,21 @@ def main():
     bank = sfx_bank()
     bank["bruh"] = norm(speak(kokoro, "bruh.", voice="am_michael", speed=0.75), 0.8)
     bank.setdefault("foghorn", bank["boom"])
+    # real recordings from the soundboard (CT: "it's not using like popular sounds ... coded sounds instead of
+    # sounds from the soundboard"): every sound on the board by its own name, and the familiar names pointed at
+    # the real ones. Credits: video-octopus/soundboard/CREDITS.md (Freesound CC0 unless it says otherwise).
+    if SOUNDBOARD.exists():
+        catalog = json.loads((SOUNDBOARD / "catalog.json").read_text())
+        for c_ in catalog:
+            if c_["kind"] == "recording":
+                bank[c_["id"]] = load_audio(SOUNDBOARD / c_["file"])
+        for name, real in {"boom": "vine_boom", "scratch": "record_scratch", "bruh": "bruh", "airhorn": "airhorn",
+                           "crack": "egg_crack", "pop": "pop", "whoosh": "whoosh", "buzzer": "wrong",
+                           "ding": "correct", "chaching": "cash_register", "crickets": "crickets",
+                           "sad_trombone_short": "sad_trombone", "glitch": "glitch", "bonk_s": "bonk",
+                           "explosion": "explosion"}.items():
+            if real in bank:
+                bank[name] = bank[real]
 
     # pick this video's body sounds: one air horn per video at most (it lives in the intro), never the same
     # sound twice in a row, and the spot moves (start, end, or none) so the timing never repeats exactly
@@ -712,7 +730,7 @@ def main():
     music = phonk_loop(int(total * 140 / 60) + 8) if EPISODE >= 3 else music_loop(int(total * 150 / 60) + 8)
     hits = []                                              # (time, strength) for the picture to shake on
     VO_RMS = 0.10                                          # every line is set to the same loudness
-    FX_CLEAR, FX_UNDER = -9.0, -14.0                       # effects vs voice, in dB: between lines, and over speech
+    FX_CLEAR, FX_UNDER = -3.0, -7.0                       # effects vs voice, in dB: between lines, and over speech
 
     def loudest(x, win=0.1):
         w = int(win * SR)
@@ -730,7 +748,8 @@ def main():
                                    * np.exp(-np.arange(int(0.25 * SR)) / SR / 0.05), 0.7))
     for b in plan:
         for k_, (when, _) in enumerate(b["stamps"]):
-            x = bank[STAMP_SOUND.get(b["line"], stamp_sounds[k_ % len(stamp_sounds)])]
+            x = bank[STAMP_SOUND.get(b["line"], stamp_sounds[k_ % len(stamp_sounds)])][: int(0.5 * SR)].copy()
+            x[-int(0.08 * SR):] *= np.linspace(1, 0, int(0.08 * SR))   # a stamp is a hit, half a second at most
             put(fx, x * VO_RMS * 10 ** (FX_UNDER / 20) / loudest(x), when)
             hits.append((when, 0.45))
     for b in plan:
@@ -738,6 +757,11 @@ def main():
                  [(s_, b["start"] + len(b["vo"]) / SR + 0.05) for s_ in b["fx_out"]]
         for s_, when in events:
             x = bank[s_]
+            cap_s = (cutaway_for(b["line"]) or (None, None, 2.4))[2] + 0.3 if s_ in b["fx_out"] else 2.4
+            if len(x) > cap_s * SR:                          # long recordings stop before they bury the next line
+                x = x[: int(cap_s * SR)].copy()
+                fade = int(0.2 * SR)
+                x[-fade:] *= np.linspace(1, 0, fade)
             i0 = int(when * SR)
             over = np.any(np.abs(vo[i0:i0 + len(x)]) > 0.02)
             target = VO_RMS * 10 ** ((FX_UNDER if over else FX_CLEAR) / 20)
@@ -755,9 +779,9 @@ def main():
     k = int(0.04 * SR)
     talk = np.convolve((np.abs(vo) > 0.01).astype(float), np.ones(k) / k, mode="same").clip(0, 1)
     # the music is part of the energy (CT: "The music is almost inaudible"): 10 dB under the voice, ducked ~2 dB
-    mus *= VO_RMS * 10 ** (-10 / 20) / (np.sqrt(np.mean(music ** 2)) or 1)
-    mus *= 1 - 0.2 * talk
-    fx *= 1 - 0.5 * talk
+    mus *= VO_RMS * 10 ** (-6 / 20) / (np.sqrt(np.mean(music ** 2)) or 1)
+    mus *= 1 - 0.3 * talk                                     # about 3 dB lower only while the voice talks
+    fx *= 1 - 0.25 * talk
     mix = vo + fx + mus
     peak = np.max(np.abs(mix)) or 1
     if peak > 0.95:
