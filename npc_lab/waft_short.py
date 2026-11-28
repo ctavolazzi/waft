@@ -42,6 +42,12 @@ FONT = "/usr/share/fonts/opentype/inter/Inter-Black.otf"
 YELLOW, WHITE, INK = (255, 221, 0), (255, 255, 255), (0, 0, 0)
 VOICE, SPEED = "af_heart", 1.32
 SOUNDS = HERE / "sounds"
+STICKERS = HERE / "stickers"          # Unsplash photos cut out as stickers (credits in stickers/CREDITS.json)
+# a hard cut to a full-screen photo after the line, with its sound (CT: "all of a sudden it cuts to a sad cat
+# and the sad violin sound plays")
+CUTAWAY = {"and I was unsuccessful.": ("photos/sad_cat.jpg", "violin", 2.7)}
+# stickers that fly in over the picture on a line
+STICKER_ON = {"It gave me one.": "shocked_dog", "Zero conversations.": "confused_dog", "kicks.": "soccer_dog"}
 # name: (file, start s, length s, peak)
 REAL = {
     "explosion": ("Explosion_10.ogg", 0.0, 2.2, 0.9),
@@ -209,6 +215,23 @@ def sfx_bank() -> dict[str, np.ndarray]:
     k = noise(0.12) * env(int(0.12 * SR), 0.001, 0.04)
     drawer[:len(k)] += k
     b["chaching"] = norm(np.concatenate([np.zeros(int(0.12 * SR)), bell])[:len(bell)] + drawer, 0.6)
+    # an original sad violin: a slow falling minor phrase, bowed (harmonics, vibrato, bow noise) with a room
+    notes = [(659.3, 0.45), (622.3, 0.3), (587.3, 0.3), (523.3, 1.0)]        # E5, D#5, D5, C5
+    phrase = []
+    for k, (f0, sec) in enumerate(notes):
+        tt = t_(sec)
+        vib = 1 + 0.006 * np.sin(2 * np.pi * 5.6 * tt) * np.minimum(1, tt / 0.25)
+        slide = 1 + 0.03 * np.exp(-tt / 0.06) if k else 1
+        ph = 2 * np.pi * np.cumsum(f0 * vib * slide) / SR
+        tone = sum(np.sin(h * ph) / h ** 1.1 for h in range(1, 12))
+        bow = np.minimum(1, tt / 0.08) * np.minimum(1, (sec - tt) / 0.06 + 0.3)
+        phrase.append(tone * bow + lowpass(noise(sec), 3000) * 0.03 * bow)
+    v = np.concatenate(phrase)
+    room = np.zeros(len(v) + int(0.35 * SR))
+    for delay, g in ((0.0, 1.0), (0.031, 0.35), (0.047, 0.3), (0.089, 0.22), (0.13, 0.15), (0.21, 0.1)):
+        i = int(delay * SR)
+        room[i:i + len(v)] += v * g
+    b["violin"] = norm(room * np.minimum(1, np.linspace(3, 0, len(room))), 0.8)
     # real recordings, openly licensed, from Wikimedia Commons (credits in sounds/CREDITS.json);
     # each one replaces the code-made sound of the same name when its file is there
     for name, (f, start, sec, gain) in REAL.items():
@@ -342,6 +365,11 @@ def book_card(i: int) -> Image.Image:
     return img
 
 
+def lab_back_out(t: float) -> float:
+    c = 1.70158
+    return 1 + (c + 1) * (t - 1) ** 3 + c * (t - 1) ** 2
+
+
 def shaken(img: Image.Image, amount: float, zoom: float) -> Image.Image:
     if amount <= 0 and zoom <= 1.0:
         return img
@@ -397,6 +425,9 @@ def main():
             vo = np.concatenate([speak(kokoro, "This is")[: int(0.45 * SR)],
                                  stutter(speak(kokoro, "WAFT."), 0.12, 3)])
         tail = 0.32 if fx_out else 0.04
+        if line in CUTAWAY:
+            fx_out = [x for x in fx_out if x != "bruh"] + [CUTAWAY[line][1]]
+            tail = CUTAWAY[line][2]
         if line == "Anyway.":
             tail = 0.7
         dur = len(vo) / SR + tail
@@ -413,7 +444,7 @@ def main():
     music = music_loop(int(total * 150 / 60) + 8)
     hits = []                                              # (time, strength) for the picture to shake on
     VO_RMS = 0.10                                          # every line is set to the same loudness
-    FX_CLEAR, FX_UNDER = -6.0, -12.0                       # effects vs voice, in dB: between lines, and over speech
+    FX_CLEAR, FX_UNDER = -9.0, -14.0                       # effects vs voice, in dB: between lines, and over speech
 
     def loudest(x, win=0.1):
         w = int(win * SR)
@@ -449,7 +480,7 @@ def main():
     talk = np.convolve((np.abs(vo) > 0.01).astype(float), np.ones(k) / k, mode="same").clip(0, 1)
     mus *= VO_RMS * 10 ** (-14 / 20) / (np.sqrt(np.mean(music ** 2)) or 1)        # bed 14 dB under the voice
     mus *= 1 - 0.55 * talk                                                       # and about 7 dB more under speech
-    fx *= 1 - 0.35 * talk
+    fx *= 1 - 0.5 * talk
     mix = vo + fx + mus
     peak = np.max(np.abs(mix)) or 1
     if peak > 0.95:
@@ -462,6 +493,10 @@ def main():
     voiced = [v for v, f in windows if v > -40]
     median_vo = float(np.median(voiced))
     worst_over = max(f - v for v, f in windows if v > median_vo - 6)      # windows with real speech in them
+    spots = sorted(((f - v, k * 0.2) for k, (v, f) in enumerate(windows) if v > median_vo - 6), reverse=True)[:3]
+    print("closest effect-to-voice windows (dB, at s):", [(round(d, 1), round(t, 1)) for d, t in spots])
+    louds = sorted(((f - median_vo, k * 0.2) for k, (v, f) in enumerate(windows)), reverse=True)[:3]
+    print("loudest effect windows (dB vs voice median, at s):", [(round(d, 1), round(t, 1)) for d, t in louds])
     loudest_fx = max(f for v, f in windows) - median_vo
     print(f"levels: effects over speech at most {worst_over:+.1f} dB vs the voice; "
           f"loudest effect {loudest_fx:+.1f} dB vs the voice's median")
@@ -500,7 +535,32 @@ def main():
             top = frames_from(videos[src[0]], src[1], n, view, (W, TOP_H), loop=True)
         chunks = caption_chunks(b["line"], max(1, int(len(b["vo"]) / SR * FPS)))
         frozen = None
+        vo_frames = int(len(b["vo"]) / SR * FPS) + 3
+        cut = CUTAWAY.get(b["line"])
+        if cut:
+            photo = Image.open(STICKERS / cut[0]).convert("RGB")
+            sc = max(W / photo.width, H / photo.height)
+            photo = photo.resize((int(photo.width * sc) + 1, int(photo.height * sc) + 1), Image.LANCZOS)
+            photo = photo.crop(((photo.width - W) // 2, (photo.height - H) // 2,
+                                (photo.width - W) // 2 + W, (photo.height - H) // 2 + H))
+            photo = Image.blend(photo, Image.new("RGB", (W, H), (40, 60, 110)), 0.18)      # a cold, sad tint
+        sticker_name = next((v for k, v in STICKER_ON.items() if b["line"].endswith(k)), None)
+        sticker = Image.open(STICKERS / f"{sticker_name}.png").convert("RGBA") if sticker_name else None
+        if sticker:
+            sticker = sticker.resize((420, int(420 * sticker.height / sticker.width)), Image.LANCZOS)
+            side = rng.choice([-1, 1])                     # which side it lands on changes every video
+            tilt = rng.uniform(8, 16) * -side
         for i in range(n):
+            if cut and i >= vo_frames:                     # the hard cut: the whole screen is the photo
+                k = (i - vo_frames) / max(1, n - vo_frames)
+                z = 1 + 0.08 * k
+                zw, zh = int(W / z), int(H / z)
+                frame_ = photo.crop(((W - zw) // 2, (H - zh) // 2, (W - zw) // 2 + zw, (H - zh) // 2 + zh))
+                ff.stdin.write(frame_.resize((W, H), Image.LANCZOS).tobytes())
+                next(bottom)
+                if top is not None:
+                    next(top)
+                continue
             fi = f_start + i
             canvas = Image.new("RGB", (W, H), (12, 10, 16))
             if src[0] == "book":
@@ -522,6 +582,13 @@ def main():
             ImageDraw.Draw(canvas).rectangle([0, BAND_Y, W, BOT_Y], fill=(12, 10, 16))
             if hit > 0.6:                                  # a white flash on the big hits
                 canvas = Image.blend(canvas, Image.new("RGB", (W, H), WHITE), 0.35 * hit)
+            if sticker is not None:                        # fly in with an overshoot, wobble, fly out
+                p_in = lab_back_out(min(1, i / 7))
+                p_out = max(0, (i - (n - 6)) / 6)
+                cx = W / 2 + side * 320 + side * (1 - p_in) * 900 + side * p_out * 900
+                cy = 680 + 12 * math.sin(i / 3)          # low in the top panel: the words above stay readable
+                rot = sticker.rotate(tilt + 4 * math.sin(i / 4), expand=True, resample=Image.BICUBIC)
+                canvas.paste(rot, (int(cx - rot.width / 2), int(cy - rot.height / 2)), rot)
             current = [c for c in chunks if c[0] <= i]
             if current and i < len(b["vo"]) / SR * FPS + 8:
                 start_f, text = current[-1]
