@@ -40,14 +40,15 @@ W, H, FPS, SR = 1080, 1920, 30, 48000
 TOP_H, BAND_Y, BOT_Y = 860, 860, 1060
 FONT = "/usr/share/fonts/opentype/inter/Inter-Black.otf"
 YELLOW, WHITE, INK = (255, 221, 0), (255, 255, 255), (0, 0, 0)
-VOICE, SPEED = "af_heart", 1.32
+VOICE, SPEED = "af_heart", 1.55
+INTRO_SPEED = 1.65                     # the familiar intro, faster (CT: "snappier ... sped up")
 SOUNDS = HERE / "sounds"
 STICKERS = HERE / "stickers"          # Unsplash photos cut out as stickers (credits in stickers/CREDITS.json)
 # a hard cut to a full-screen photo after the line, with its sound (CT: "all of a sudden it cuts to a sad cat
 # and the sad violin sound plays")
-CUTAWAY = {"and I was unsuccessful.": ("photos/sad_cat.jpg", "violin", 2.7)}
+CUTAWAY = {"and I was unsuccessful.": ("photos/sad_cat.jpg", "violin_short", 1.0)}   # CT: "3 seconds is a long time"
 if EPISODE >= 3:
-    CUTAWAY["knocked it over."] = ("photos/shocked_dog.jpg", "boom", 1.6)
+    CUTAWAY["knocked it over."] = ("photos/shocked_dog.jpg", "boom", 0.8)
 # stickers that fly in over the picture on a line
 STICKER_ON = {"It gave me one.": "shocked_dog", "Zero conversations.": "confused_dog", "kicks.": "soccer_dog"}
 if EPISODE >= 3:
@@ -94,19 +95,20 @@ def build_beats_3() -> list:
     stacks = [e for e in s_["events"] if e["what"] == "stacked"]
     knocks = [e for e in s_["events"] if e["what"] == "knocked"]
     say = lambda n: NUMBER_WORDS.get(n, str(n))
-    beats = intro_beats() + [
-        ("Last video, I told my WAFT agents to kick around a box.", ("block", 20.0, 301), ["@small"], [], "on",
+    stack_t = stacks[0]["tick"] * 3 / 24 + 0.5 if stacks else 30.0
+    # the hook first: the new task in the first seconds, on the stack itself (CT: the hook came at 15.6 s)
+    beats = [("This time, I told my agents to stack two boxes.", ("boxes", stack_t, 301, "hold"), ["boom"], [], "on",
+              {"stack", "two"})] + intro_beats() + [
+        ("Last video, I told my agents to kick around a box.", ("block", 20.0, 301), ["@small"], [], "on",
          {"box."}),
-        ("This time, I told them to stack two boxes.", ("boxes", 2.0, 301), ["@big"], [], "on", {"stack", "two"}),
         ("Every tick, each agent loops. Observe. Decide. Act. Reflect.", ("boxes", 10.0, 301), ["@small"],
          ["@sting"], "on", {"Observe.", "Decide.", "Act.", "Reflect."}),
-        ("Decide is a dice roll, weighted by personality.", ("boxes", 14.0, 301), ["@small"], [], "on", {"dice"}),
-        ("Curiosity over point six? Twenty percent chance to explore.", ("boxes", 16.0, 301), [], ["@sting"],
-         "on", {"six?", "explore."}),
-        ("Explore? Walk thirty percent closer to a box.", ("boxes", 18.0, 301), ["@small"], [], "on",
+        ("Decide is a dice roll. Curiosity over point six? Twenty percent chance to explore.", ("boxes", 14.0, 150),
+         ["@small"], ["@sting"], "on", {"dice", "six?", "explore."}),
+        ("Explore? Walk thirty percent closer to a box.", ("boxes", 18.0, 150), ["@small"], [], "on",
          {"thirty"}),
         ("Within four units? Kick.", ("boxes", 21.0, 301), [], ["@big"], "on", {"kick."}),
-        ("Boxes lose fifteen percent speed per tick.", ("boxes", 23.0, 301), ["@small"],
+        ("Boxes lose fifteen percent speed per tick.", ("boxes", 23.0, 150), ["@small"],
          [], "on", {"fifteen"}),
         ("Fast box hits still box? Stack. My rule, not theirs.", ("boxes", 25.0, 301), [], ["@big"], "on",
          {"Stack.", "rule,"}),
@@ -130,13 +132,26 @@ def build_beats_3() -> list:
                           ("boxes", k["tick"] * 3 / 24 - 0.2, 301), [], [], "off", {k["who"] + ",", "over."}))
     else:
         beats.append(("Zero stacks.", ("boxes", 30.0, 301), [], ["@sting"], "off", {"Zero"}))
+    # every number slams onto the picture as it's said, with a hit (CT: "we lost a lot of its brain rot quality")
+    STAMPS.update({
+        "Every tick, each agent loops. Observe. Decide. Act. Reflect.": ["TICK", "OBSERVE", "DECIDE", "ACT", "REFLECT"],
+        "Decide is a dice roll. Curiosity over point six? Twenty percent chance to explore.":
+            ["random.random()", "CURIOSITY > 0.6", "20%"],
+        "Explore? Walk thirty percent closer to a box.": ["EXPLORE", "30%"],
+        "Within four units? Kick.": ["< 4 UNITS", "KICK!"],
+        "Boxes lose fifteen percent speed per tick.": ["-15%", "PER TICK"],
+        "Fast box hits still box? Stack. My rule, not theirs.": ["FAST + STILL", "STACK", "MY RULE"],
+        f"{run['ticks']} ticks. {s_['kicks']} kicks.": [str(run["ticks"]), str(s_["kicks"])],
+    })
+    if stacks:
+        STAMPS[f"{say(len(stacks)).capitalize()} stack{'s' if len(stacks) != 1 else ''}. Tick {stacks[0]['tick']}."] = \
+            [str(len(stacks)), f"TICK {stacks[0]['tick']}"]
     beats += [
         ("No plan. Just dice and friction.", ("boxes", 40.0, 301), ["@small"], [], "on",
          {"dice", "friction."}),
         ("Give my agents their next task. Comment below.", ("boxes", 44.0, 301), ["@big"], [], "on",
          {"task.", "Comment"}),
-        ("I also wrote a novel. WAFT didn't.", ("intro", 100.5, 150), ["@small"], [], "on", {"novel.", "didn't."}),
-        ("Surviving the Singularity. Link in my bio.", ("book", 0, 0), ["chaching"], [], "on",
+        ("My novel, Surviving the Singularity. Link in my bio.", ("book", 0, 0), ["chaching"], [], "on",
          {"Surviving", "Singularity."}),
         ("Anyway.", ("black", 0, 0), [], ["foghorn"], "off", {"Anyway."}),
         # a sign-off never used before (videos/waft-series.md in _workbench keeps the list)
@@ -195,6 +210,14 @@ def build_beats() -> list:
          "on", {"Comment", "next."}),
     ]
     return beats
+
+
+def cutaway_for(line: str):
+    """The cutaway for a line: matched on how the line ends, so a line with names or numbers in it still hits."""
+    return next((v for k, v in CUTAWAY.items() if line.endswith(k)), None)
+
+
+STAMPS: dict[str, list[str]] = {}       # line -> words that slam onto the picture while it is said
 
 
 NUMBER_WORDS = {0: "zero", 1: "one", 2: "two", 3: "three", 4: "four", 5: "five", 6: "six", 7: "seven",
@@ -316,6 +339,16 @@ def sfx_bank() -> dict[str, np.ndarray]:
         i = int(delay * SR)
         room[i:i + len(v)] += v * g
     b["violin"] = norm(room * np.minimum(1, np.linspace(3, 0, len(room))), 0.8)
+    short = []                                          # the same violin, one second: two notes and a sag
+    for k, (f0, sec) in enumerate([(659.3, 0.22), (523.3, 0.62)]):
+        tt = t_(sec)
+        vib = 1 + 0.007 * np.sin(2 * np.pi * 6 * tt)
+        sag = 1 - 0.02 * (tt / sec) if k else 1
+        ph = 2 * np.pi * np.cumsum(f0 * vib * sag) / SR
+        tone = sum(np.sin(h * ph) / h ** 1.1 for h in range(1, 12))
+        short.append(tone * np.minimum(1, tt / 0.03) * np.minimum(1, (sec - tt) / 0.05 + 0.2))
+    vs = np.concatenate(short)
+    b["violin_short"] = norm(np.concatenate([vs, np.zeros(int(0.12 * SR))]) * np.r_[np.ones(len(vs)), np.linspace(1, 0, int(0.12 * SR))], 0.8)
     # real recordings, openly licensed, from Wikimedia Commons (credits in sounds/CREDITS.json);
     # each one replaces the code-made sound of the same name when its file is there
     for name, (f, start, sec, gain) in REAL.items():
@@ -421,8 +454,8 @@ def draw_caption(img: Image.Image, text: str, age: int, yellow: set[str]):
     scale = 1.0 + 0.25 * max(0, 1 - age / 4)                 # pop in
     words = text.upper().split()
     size = 118
-    while size > 60 and d.textlength(" ".join(words), font=font(size)) > W - 90:
-        size -= 4                                          # shrink to fit the width
+    while size > 48 and d.textlength(" ".join(words), font=font(int(size * scale))) > W - 90:
+        size -= 4                                          # shrink to fit the width, pop-in included
     f = font(int(size * scale))
     widths = [d.textlength(w_ + " ", font=f) for w_ in words]
     x = W / 2 - sum(widths) / 2
@@ -504,23 +537,30 @@ def main():
     # lay out the timeline: each beat lasts as long as its line, plus a little air
     plan, at = [], 0.0
     for k, (line, src, fx_in, fx_out, music, yellow) in enumerate(beats):
-        vo = speak(kokoro, line)
-        if k == 0:
-            vo = np.concatenate([speak(kokoro, "This is")[: int(0.45 * SR)],
-                                 stutter(speak(kokoro, "WAFT."), 0.12, 3)])
-        tail = 0.32 if fx_out else 0.04
-        if line in CUTAWAY:
-            fx_out = [x for x in fx_out if x != "bruh"] + [CUTAWAY[line][1]]
-            tail = CUTAWAY[line][2]
+        intro = line in {b[0] for b in intro_beats()}
+        vo = speak(kokoro, line, speed=INTRO_SPEED if intro else SPEED)
+        if line == "This is WAFT.":
+            vo = np.concatenate([speak(kokoro, "This is", speed=INTRO_SPEED)[: int(0.36 * SR)],
+                                 stutter(speak(kokoro, "WAFT.", speed=INTRO_SPEED), 0.1, 3)])
+        tail = 0.18 if fx_out else 0.02
+        cut_ = cutaway_for(line)
+        if cut_:
+            fx_out = [x for x in fx_out if x != "bruh"] + [cut_[1]]
+            tail = cut_[2]
         if line == "Anyway.":
-            tail = 0.7
+            tail = 0.45
         dur = len(vo) / SR + tail
+        words = STAMPS.get(line, [])
+        talk_s = len(vo) / SR
+        stamps = [(at + 0.06 + talk_s * k_ / len(words), w_) for k_, w_ in enumerate(words)]
         plan.append(dict(line=line, src=src, fx_in=fx_in, fx_out=fx_out, music=music, yellow=yellow,
-                         start=at, dur=dur, vo=vo))
+                         start=at, dur=dur, vo=vo, stamps=stamps))
         at += dur
     total = at + 0.4
     n_total = int(total * FPS)
     print(f"timeline {total:.1f} s, {len(plan)} beats")
+    for b in plan:
+        print(f"   {b['start']:5.1f}  {b['dur']:4.2f}s  voice {len(b['vo']) / SR:4.2f}s  {b['line'][:60]}")
 
     # ---- audio: three stems at set levels (CT: "The sound effects are in some cases louder than the voiceover")
     n_s = int(total * SR) + SR
@@ -541,6 +581,14 @@ def main():
     for b in plan:
         line = b["vo"] / (np.sqrt(np.mean(b["vo"][np.abs(b["vo"]) > 0.01] ** 2)) or 1) * VO_RMS
         put(vo, line, b["start"] + 0.06)
+    stamp_sounds = ["pop", "bonk_s", "pop", "glitch"]
+    bank.setdefault("bonk_s", norm(np.sin(2 * np.pi * np.cumsum(np.linspace(900, 500, int(0.25 * SR))) / SR)
+                                   * np.exp(-np.arange(int(0.25 * SR)) / SR / 0.05), 0.7))
+    for b in plan:
+        for k_, (when, _) in enumerate(b["stamps"]):
+            x = bank[stamp_sounds[k_ % len(stamp_sounds)]]
+            put(fx, x * VO_RMS * 10 ** (FX_UNDER / 20) / loudest(x), when)
+            hits.append((when, 0.45))
     for b in plan:
         events = [(s_, b["start"]) for s_ in b["fx_in"]] + \
                  [(s_, b["start"] + len(b["vo"]) / SR + 0.05) for s_ in b["fx_out"]]
@@ -562,8 +610,9 @@ def main():
     # the music and the effects duck while the voice talks (an envelope follower on the voice)
     k = int(0.04 * SR)
     talk = np.convolve((np.abs(vo) > 0.01).astype(float), np.ones(k) / k, mode="same").clip(0, 1)
-    mus *= VO_RMS * 10 ** (-14 / 20) / (np.sqrt(np.mean(music ** 2)) or 1)        # bed 14 dB under the voice
-    mus *= 1 - 0.55 * talk                                                       # and about 7 dB more under speech
+    # the music is part of the energy (CT: "The music is almost inaudible"): 10 dB under the voice, ducked ~2 dB
+    mus *= VO_RMS * 10 ** (-10 / 20) / (np.sqrt(np.mean(music ** 2)) or 1)
+    mus *= 1 - 0.2 * talk
     fx *= 1 - 0.5 * talk
     mix = vo + fx + mus
     peak = np.max(np.abs(mix)) or 1
@@ -632,7 +681,7 @@ def main():
         chunks = caption_chunks(b["line"], max(1, int(len(b["vo"]) / SR * FPS)))
         frozen = None
         vo_frames = int(len(b["vo"]) / SR * FPS) + 3
-        cut = CUTAWAY.get(b["line"])
+        cut = cutaway_for(b["line"])
         if cut:
             photo = Image.open(STICKERS / cut[0]).convert("RGB")
             sc = max(W / photo.width, H / photo.height)
@@ -685,6 +734,27 @@ def main():
                 cy = 680 + 12 * math.sin(i / 3)          # low in the top panel: the words above stay readable
                 rot = sticker.rotate(tilt + 4 * math.sin(i / 4), expand=True, resample=Image.BICUBIC)
                 canvas.paste(rot, (int(cx - rot.width / 2), int(cy - rot.height / 2)), rot)
+            live = [(t0, w_) for t0, w_ in b["stamps"] if t0 * FPS <= fi]
+            if live:                                       # the current stamp slams in: big, tilted, a pop of scale
+                t0, word = live[-1]
+                age = fi - t0 * FPS
+                sc = 1 + 0.6 * max(0, 1 - age / 4)
+                size = int(150 * sc) if len(word) < 6 else int(96 * sc)
+                f_ = font(size)
+                dd = ImageDraw.Draw(canvas)
+                while dd.textlength(word, font=f_) > W - 120 and size > 40:
+                    size -= 6
+                    f_ = font(size)
+                tw = int(dd.textlength(word, font=f_)) + 60
+                th = size + 50
+                tile = Image.new("RGBA", (tw, th), (0, 0, 0, 0))
+                td = ImageDraw.Draw(tile)
+                colors = [(255, 221, 0), (235, 30, 35), (40, 200, 255), (120, 255, 120)]
+                bg = colors[(len(live) - 1) % len(colors)]
+                td.rounded_rectangle([0, 0, tw - 1, th - 1], radius=18, fill=bg + (255,), outline=(0, 0, 0, 255), width=8)
+                td.text((tw / 2, th / 2), word, font=f_, fill=INK if bg != (235, 30, 35) else WHITE, anchor="mm")
+                tile = tile.rotate(((len(live) * 37) % 13) - 6, expand=True, resample=Image.BICUBIC)
+                canvas.paste(tile, (int(W / 2 - tile.width / 2), int(330 - tile.height / 2)), tile)
             current = [c for c in chunks if c[0] <= i]
             if current and i < len(b["vo"]) / SR * FPS + 8:
                 start_f, text = current[-1]
@@ -694,7 +764,7 @@ def main():
                 d.text((W / 2, TOP_H / 2), "ANYWAY.", font=font(170), fill=WHITE, anchor="mm",
                        stroke_width=14, stroke_fill=INK)
             ff.stdin.write(canvas.tobytes())
-            if b["line"].startswith(("One stack", "33 kicks")) and i == n - 6:
+            if b["line"].startswith(("One stack", "33 kicks")) and i == n - 3:
                 cover = canvas.copy()
     ff.stdin.close()
     if ff.wait() != 0:
