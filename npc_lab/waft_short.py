@@ -97,8 +97,10 @@ def build_beats_3() -> list:
     say = lambda n: NUMBER_WORDS.get(n, str(n))
     stack_t = stacks[0]["tick"] * 3 / 24 + 0.5 if stacks else 30.0
     # the hook first: the new task in the first seconds, on the stack itself (CT: the hook came at 15.6 s)
-    beats = [("This time, I told my agents to stack two boxes.", ("boxes", stack_t, 301, "hold"), ["boom"], [], "on",
-              {"stack", "two"})] + intro_beats() + [
+    # the hook in CT's format (2026-11-28): "I had my agents do X and you'll never guess what ..."
+    before = stack_t - 1.6                       # a moment before the stack: the tease mustn't show the answer
+    beats = [("I had my agents stack two boxes, and you'll never guess what happened.", ("boxes", before, 301, "hold"),
+              ["boom"], [], "on", {"stack", "two", "never", "guess"})] + intro_beats() + [
         ("Last video, I told my agents to kick around a box.", ("block", 20.0, 301), ["@small"], [], "on",
          {"box."}),
         ("Every tick, each agent loops. Observe. Decide. Act. Reflect.", ("boxes", 10.0, 301), ["@small"],
@@ -368,6 +370,49 @@ def load_audio(path: Path) -> np.ndarray:
     return np.frombuffer(raw, np.float32).astype(np.float64).copy()
 
 
+def phonk_loop(beats: int, bpm: float = 140) -> np.ndarray:
+    """An original phonk-style beat: a cowbell riff, a sliding distorted 808, a clap on 3, rolling hats.
+    Written here; no sample from any record."""
+    spb = 60 / bpm
+    total = np.zeros(int(beats * spb * SR) + SR)
+
+    def put(x, at, gain=1.0):
+        i = int(at * SR)
+        total[i:i + len(x)] += x[:max(0, len(total) - i)] * gain
+
+    def cowbell(f, sec=0.22):
+        tt = t_(sec)
+        tone = np.sign(np.sin(2 * np.pi * f * tt)) * 0.6 + np.sign(np.sin(2 * np.pi * f * 1.48 * tt)) * 0.4
+        return lowpass(tone, 3500) * env(int(sec * SR), 0.001, 0.07)
+
+    def bass(f0, f1, sec):
+        ph = 2 * np.pi * np.cumsum(np.linspace(f0, f1, int(sec * SR)) ** 1) / SR
+        return np.tanh(np.sin(ph) * 3) * np.minimum(1, t_(sec) / 0.005) * np.exp(-t_(sec) / (sec * 0.9))
+
+    kick = sweep_sine(160, 40, 0.2, 0.4) * env(int(0.2 * SR), 0.001, 0.08)
+    clap = np.concatenate([noise(0.012) * 0.6, noise(0.012) * 0.8, noise(0.1)]) * \
+        np.concatenate([np.ones(int(0.024 * SR)), np.exp(-t_(0.1) / 0.04)])       # three quick slaps, a tail
+    hat = noise(0.025) * env(int(0.025 * SR), 0.0005, 0.006) * 0.3
+    riff = [622.3, 622.3, 554.4, 622.3, 740.0, 622.3, 554.4, 466.2]        # D#5 minor-ish, 8 sixteenths a bar
+    roots = [77.8, 77.8, 69.3, 92.5]                                       # D#2, D#2, C#2, F#2
+    for beat in range(beats):
+        at = beat * spb
+        bar, pos = divmod(beat, 4)
+        if pos in (0, 2) or (pos == 3 and bar % 2):
+            put(kick, at, 0.8)
+        if pos == 2:
+            put(clap, at, 0.5)
+        for h in range(4 if bar % 4 == 3 and pos == 3 else 2):              # a hat roll at the end of a phrase
+            put(hat, at + h * spb / (4 if bar % 4 == 3 and pos == 3 else 2))
+        put(cowbell(riff[(beat * 2) % 8]), at, 0.22)
+        put(cowbell(riff[(beat * 2 + 1) % 8]), at + spb / 2, 0.18)
+        if pos == 0:
+            r = roots[bar % 4]
+            put(bass(r, r, spb * 2.6), at, 0.45)
+            put(bass(r * 1.5, r, spb * 1.2), at + spb * 2.8, 0.3)            # the slide
+    return total
+
+
 def music_loop(beats: int, bpm: float = 150) -> np.ndarray:
     """An original chiptune loop: kick, snare, hats, a square bass and an arpeggio, A minor."""
     spb = 60 / bpm
@@ -460,8 +505,9 @@ def draw_caption(img: Image.Image, text: str, age: int, yellow: set[str]):
     widths = [d.textlength(w_ + " ", font=f) for w_ in words]
     x = W / 2 - sum(widths) / 2
     y = BAND_Y + 100
-    for w_, wd, orig in zip(words, widths, text.split()):
-        col = YELLOW if orig in yellow or orig.strip(".,?") in yellow else WHITE
+    for k_, (w_, wd, orig) in enumerate(zip(words, widths, text.split())):
+        # three colours at once (the format): key words yellow, the rest alternating white and cyan
+        col = YELLOW if orig in yellow or orig.strip(".,?") in yellow else (WHITE, (90, 230, 255))[k_ % 2]
         d.text((x, y), w_, font=f, fill=col, anchor="lm", stroke_width=12, stroke_fill=INK)
         x += wd
 
@@ -565,7 +611,7 @@ def main():
     # ---- audio: three stems at set levels (CT: "The sound effects are in some cases louder than the voiceover")
     n_s = int(total * SR) + SR
     vo, fx, mus = np.zeros(n_s), np.zeros(n_s), np.zeros(n_s)
-    music = music_loop(int(total * 150 / 60) + 8)
+    music = phonk_loop(int(total * 140 / 60) + 8) if EPISODE >= 3 else music_loop(int(total * 150 / 60) + 8)
     hits = []                                              # (time, strength) for the picture to shake on
     VO_RMS = 0.10                                          # every line is set to the same loudness
     FX_CLEAR, FX_UNDER = -9.0, -14.0                       # effects vs voice, in dB: between lines, and over speech
