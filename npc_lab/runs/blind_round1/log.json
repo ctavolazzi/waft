@@ -1,1 +1,1906 @@
-[]
+[
+ {
+  "cycle": 1,
+  "before": {
+   "will": 100.0,
+   "stamina": 45.02,
+   "stamina_max": 45.02,
+   "pleasure": 0.0,
+   "pain": 0.0,
+   "skills": {},
+   "memories": [],
+   "memory_count": 0,
+   "decisions_left_before_sleep": 10,
+   "asleep": false,
+   "goals": []
+  },
+  "thought": "First breath. What is out there?",
+  "options": [
+   "learn_skill",
+   "record_memory",
+   "explore"
+  ],
+  "choice": "explore",
+  "waft_said": "Explored reality and discovered opportunities",
+  "quality": "excellent",
+  "exhausted": false,
+  "experience": "positive",
+  "skill_named": null,
+  "after": {
+   "will": 100.0,
+   "stamina": 38.02,
+   "stamina_max": 45.02,
+   "pleasure": 0.187,
+   "pain": 0.003,
+   "skills": {},
+   "memories": [],
+   "memory_count": 0,
+   "decisions_left_before_sleep": 9,
+   "asleep": false,
+   "goals": []
+  }
+ },
+ {
+  "cycle": 2,
+  "before": {
+   "will": 100.0,
+   "stamina": 38.02,
+   "stamina_max": 45.02,
+   "pleasure": 0.187,
+   "pain": 0.003,
+   "skills": {},
+   "memories": [],
+   "memory_count": 0,
+   "decisions_left_before_sleep": 9,
+   "asleep": false,
+   "goals": []
+  },
+  "thought": "I want to understand what I see.",
+  "options": [
+   "learn_skill",
+   "record_memory",
+   "explore"
+  ],
+  "choice": "learn_skill",
+  "waft_said": "Learned a new skill",
+  "quality": "excellent",
+  "exhausted": false,
+  "experience": "positive",
+  "skill_named": "observation",
+  "after": {
+   "will": 100.0,
+   "stamina": 35.02,
+   "stamina_max": 45.02,
+   "pleasure": 0.2,
+   "pain": 0.004,
+   "skills": {},
+   "memories": [],
+   "memory_count": 0,
+   "decisions_left_before_sleep": 8,
+   "asleep": false,
+   "goals": []
+  }
+ },
+ {
+  "cycle": 3,
+  "before": {
+   "will": 100.0,
+   "stamina": 35.02,
+   "stamina_max": 45.02,
+   "pleasure": 0.2,
+   "pain": 0.004,
+   "skills": {},
+   "memories": [],
+   "memory_count": 0,
+   "decisions_left_before_sleep": 8,
+   "asleep": false,
+   "goals": []
+  },
+  "thought": "I tried to learn observation. Nothing showed up. Writing that down.",
+  "options": [
+   "learn_skill",
+   "record_memory",
+   "explore"
+  ],
+  "choice": "record_memory",
+  "waft_said": "Recorded a memory",
+  "quality": "excellent",
+  "exhausted": false,
+  "experience": "positive",
+  "skill_named": null,
+  "after": {
+   "will": 100.0,
+   "stamina": 37.02,
+   "stamina_max": 45.02,
+   "pleasure": 0.185,
+   "pain": 0.003,
+   "skills": {},
+   "memories": [
+    "Cycle 3: Recorded a memory"
+   ],
+   "memory_count": 1,
+   "decisions_left_before_sleep": 7,
+   "asleep": false,
+   "goals": []
+  }
+ },
+ {
+  "cycle": 4,
+  "before": {
+   "will": 100.0,
+   "stamina": 37.02,
+   "stamina_max": 45.02,
+   "pleasure": 0.185,
+   "pain": 0.003,
+   "skills": {},
+   "memories": [
+    "Cycle 3: Recorded a memory"
+   ],
+   "memory_count": 1,
+   "decisions_left_before_sleep": 7,
+   "asleep": false,
+   "goals": []
+  },
+  "thought": "Maybe the world picks the skill, not me.",
+  "options": [
+   "learn_skill",
+   "record_memory",
+   "explore"
+  ],
+  "choice": "learn_skill",
+  "waft_said": "Learned a new skill",
+  "quality": "excellent",
+  "exhausted": false,
+  "experience": "positive",
+  "skill_named": null,
+  "after": {
+   "will": 100.0,
+   "stamina": 34.02,
+   "stamina_max": 45.02,
+   "pleasure": 0.199,
+   "pain": 0.004,
+   "skills": {},
+   "memories": [
+    "Cycle 3: Recorded a memory"
+   ],
+   "memory_count": 1,
+   "decisions_left_before_sleep": 6,
+   "asleep": false,
+   "goals": []
+  }
+ },
+ {
+  "cycle": 5,
+  "before": {
+   "will": 100.0,
+   "stamina": 34.02,
+   "stamina_max": 45.02,
+   "pleasure": 0.199,
+   "pain": 0.004,
+   "skills": {},
+   "memories": [
+    "Cycle 3: Recorded a memory"
+   ],
+   "memory_count": 1,
+   "decisions_left_before_sleep": 6,
+   "asleep": false,
+   "goals": []
+  },
+  "thought": "Skills will not stick. Go look further.",
+  "options": [
+   "learn_skill",
+   "record_memory",
+   "explore"
+  ],
+  "choice": "explore",
+  "waft_said": "Explored reality and discovered opportunities",
+  "quality": "excellent",
+  "exhausted": false,
+  "experience": "positive",
+  "skill_named": null,
+  "after": {
+   "will": 100.0,
+   "stamina": 32.02,
+   "stamina_max": 45.02,
+   "pleasure": 0.166,
+   "pain": 0.003,
+   "skills": {},
+   "memories": [
+    "Cycle 3: Recorded a memory"
+   ],
+   "memory_count": 1,
+   "decisions_left_before_sleep": 5,
+   "asleep": false,
+   "goals": []
+  }
+ },
+ {
+  "cycle": 6,
+  "before": {
+   "will": 100.0,
+   "stamina": 32.02,
+   "stamina_max": 45.02,
+   "pleasure": 0.166,
+   "pain": 0.003,
+   "skills": {},
+   "memories": [
+    "Cycle 3: Recorded a memory"
+   ],
+   "memory_count": 1,
+   "decisions_left_before_sleep": 5,
+   "asleep": false,
+   "goals": []
+  },
+  "thought": "I have explored twice. Let me name what I am doing.",
+  "options": [
+   "learn_skill",
+   "record_memory",
+   "explore"
+  ],
+  "choice": "learn_skill",
+  "waft_said": "Learned a new skill",
+  "quality": "good",
+  "exhausted": false,
+  "experience": "positive",
+  "skill_named": "exploration",
+  "after": {
+   "will": 100.0,
+   "stamina": 29.02,
+   "stamina_max": 45.02,
+   "pleasure": 0.193,
+   "pain": 0.005,
+   "skills": {},
+   "memories": [
+    "Cycle 3: Recorded a memory"
+   ],
+   "memory_count": 1,
+   "decisions_left_before_sleep": 4,
+   "asleep": false,
+   "goals": []
+  }
+ },
+ {
+  "cycle": 7,
+  "before": {
+   "will": 100.0,
+   "stamina": 29.02,
+   "stamina_max": 45.02,
+   "pleasure": 0.193,
+   "pain": 0.005,
+   "skills": {},
+   "memories": [
+    "Cycle 3: Recorded a memory"
+   ],
+   "memory_count": 1,
+   "decisions_left_before_sleep": 4,
+   "asleep": false,
+   "goals": []
+  },
+  "thought": "Three lessons taken, none kept. Remember that.",
+  "options": [
+   "learn_skill",
+   "record_memory",
+   "explore"
+  ],
+  "choice": "record_memory",
+  "waft_said": "Recorded a memory",
+  "quality": "good",
+  "exhausted": false,
+  "experience": "positive",
+  "skill_named": null,
+  "after": {
+   "will": 100.0,
+   "stamina": 31.02,
+   "stamina_max": 45.02,
+   "pleasure": 0.177,
+   "pain": 0.003,
+   "skills": {},
+   "memories": [
+    "Cycle 3: Recorded a memory",
+    "Cycle 7: Recorded a memory"
+   ],
+   "memory_count": 2,
+   "decisions_left_before_sleep": 3,
+   "asleep": false,
+   "goals": []
+  }
+ },
+ {
+  "cycle": 8,
+  "before": {
+   "will": 100.0,
+   "stamina": 31.02,
+   "stamina_max": 45.02,
+   "pleasure": 0.177,
+   "pain": 0.003,
+   "skills": {},
+   "memories": [
+    "Cycle 3: Recorded a memory",
+    "Cycle 7: Recorded a memory"
+   ],
+   "memory_count": 2,
+   "decisions_left_before_sleep": 3,
+   "asleep": false,
+   "goals": []
+  },
+  "thought": "One more look before I tire.",
+  "options": [
+   "learn_skill",
+   "record_memory",
+   "explore"
+  ],
+  "choice": "explore",
+  "waft_said": "Explored reality and discovered opportunities",
+  "quality": "good",
+  "exhausted": false,
+  "experience": "positive",
+  "skill_named": null,
+  "after": {
+   "will": 100.0,
+   "stamina": 29.02,
+   "stamina_max": 45.02,
+   "pleasure": 0.16,
+   "pain": 0.002,
+   "skills": {},
+   "memories": [
+    "Cycle 3: Recorded a memory",
+    "Cycle 7: Recorded a memory"
+   ],
+   "memory_count": 2,
+   "decisions_left_before_sleep": 2,
+   "asleep": false,
+   "goals": []
+  }
+ },
+ {
+  "cycle": 9,
+  "before": {
+   "will": 100.0,
+   "stamina": 29.02,
+   "stamina_max": 45.02,
+   "pleasure": 0.16,
+   "pain": 0.002,
+   "skills": {},
+   "memories": [
+    "Cycle 3: Recorded a memory",
+    "Cycle 7: Recorded a memory"
+   ],
+   "memory_count": 2,
+   "decisions_left_before_sleep": 2,
+   "asleep": false,
+   "goals": []
+  },
+  "thought": "Something simple. Something I can hold.",
+  "options": [
+   "learn_skill",
+   "record_memory",
+   "explore"
+  ],
+  "choice": "learn_skill",
+  "waft_said": "Learned a new skill",
+  "quality": "good",
+  "exhausted": false,
+  "experience": "positive",
+  "skill_named": "walking",
+  "after": {
+   "will": 100.0,
+   "stamina": 26.02,
+   "stamina_max": 45.02,
+   "pleasure": 0.189,
+   "pain": 0.005,
+   "skills": {},
+   "memories": [
+    "Cycle 3: Recorded a memory",
+    "Cycle 7: Recorded a memory"
+   ],
+   "memory_count": 2,
+   "decisions_left_before_sleep": 1,
+   "asleep": false,
+   "goals": []
+  }
+ },
+ {
+  "cycle": 10,
+  "before": {
+   "will": 100.0,
+   "stamina": 26.02,
+   "stamina_max": 45.02,
+   "pleasure": 0.189,
+   "pain": 0.005,
+   "skills": {},
+   "memories": [
+    "Cycle 3: Recorded a memory",
+    "Cycle 7: Recorded a memory"
+   ],
+   "memory_count": 2,
+   "decisions_left_before_sleep": 1,
+   "asleep": false,
+   "goals": []
+  },
+  "thought": "Last move before rest. Skills stay empty, memories stay.",
+  "options": [
+   "learn_skill",
+   "record_memory",
+   "explore"
+  ],
+  "choice": "record_memory",
+  "waft_said": "Recorded a memory",
+  "quality": "good",
+  "exhausted": false,
+  "experience": "positive",
+  "skill_named": null,
+  "after": {
+   "will": 100.0,
+   "stamina": 28.02,
+   "stamina_max": 45.02,
+   "pleasure": 0.173,
+   "pain": 0.003,
+   "skills": {},
+   "memories": [
+    "Cycle 3: Recorded a memory",
+    "Cycle 7: Recorded a memory",
+    "Cycle 10: Recorded a memory"
+   ],
+   "memory_count": 3,
+   "decisions_left_before_sleep": 0,
+   "asleep": false,
+   "goals": []
+  }
+ },
+ {
+  "cycle": 11,
+  "before": {
+   "will": 100.0,
+   "stamina": 28.02,
+   "stamina_max": 45.02,
+   "pleasure": 0.173,
+   "pain": 0.003,
+   "skills": {},
+   "memories": [
+    "Cycle 3: Recorded a memory",
+    "Cycle 7: Recorded a memory",
+    "Cycle 10: Recorded a memory"
+   ],
+   "memory_count": 3,
+   "decisions_left_before_sleep": 0,
+   "asleep": false,
+   "goals": []
+  },
+  "thought": "Nothing left in me today. Let the dark come.",
+  "options": [],
+  "choice": "must_sleep",
+  "waft_said": "Decision fatigue depleted - being must sleep",
+  "after": {
+   "will": 100.0,
+   "stamina": 33.02,
+   "stamina_max": 45.02,
+   "pleasure": 0.173,
+   "pain": 0.003,
+   "skills": {},
+   "memories": [
+    "Cycle 3: Recorded a memory",
+    "Cycle 7: Recorded a memory",
+    "Cycle 10: Recorded a memory"
+   ],
+   "memory_count": 3,
+   "decisions_left_before_sleep": 0,
+   "asleep": true,
+   "goals": []
+  }
+ },
+ {
+  "cycle": 12,
+  "before": {
+   "will": 100.0,
+   "stamina": 33.02,
+   "stamina_max": 45.02,
+   "pleasure": 0.173,
+   "pain": 0.003,
+   "skills": {},
+   "memories": [
+    "Cycle 3: Recorded a memory",
+    "Cycle 7: Recorded a memory",
+    "Cycle 10: Recorded a memory"
+   ],
+   "memory_count": 3,
+   "decisions_left_before_sleep": 0,
+   "asleep": true,
+   "goals": []
+  },
+  "thought": "Sleeping. Dreaming of a skill that stays.",
+  "options": [],
+  "choice": "asleep",
+  "waft_said": "asleep",
+  "after": {
+   "will": 100.0,
+   "stamina": 33.02,
+   "stamina_max": 45.02,
+   "pleasure": 0.173,
+   "pain": 0.003,
+   "skills": {},
+   "memories": [
+    "Cycle 3: Recorded a memory",
+    "Cycle 7: Recorded a memory",
+    "Cycle 10: Recorded a memory"
+   ],
+   "memory_count": 3,
+   "decisions_left_before_sleep": 0,
+   "asleep": true,
+   "goals": []
+  }
+ },
+ {
+  "cycle": 13,
+  "before": {
+   "will": 100.0,
+   "stamina": 33.02,
+   "stamina_max": 45.02,
+   "pleasure": 0.173,
+   "pain": 0.003,
+   "skills": {},
+   "memories": [
+    "Cycle 3: Recorded a memory",
+    "Cycle 7: Recorded a memory",
+    "Cycle 10: Recorded a memory"
+   ],
+   "memory_count": 3,
+   "decisions_left_before_sleep": 0,
+   "asleep": true,
+   "goals": []
+  },
+  "thought": "Sleeping. Dreaming of a skill that stays.",
+  "options": [],
+  "choice": "asleep",
+  "waft_said": "asleep",
+  "after": {
+   "will": 100.0,
+   "stamina": 33.02,
+   "stamina_max": 45.02,
+   "pleasure": 0.173,
+   "pain": 0.003,
+   "skills": {},
+   "memories": [
+    "Cycle 3: Recorded a memory",
+    "Cycle 7: Recorded a memory",
+    "Cycle 10: Recorded a memory"
+   ],
+   "memory_count": 3,
+   "decisions_left_before_sleep": 0,
+   "asleep": true,
+   "goals": []
+  }
+ },
+ {
+  "cycle": 14,
+  "before": {
+   "will": 100.0,
+   "stamina": 33.02,
+   "stamina_max": 45.02,
+   "pleasure": 0.173,
+   "pain": 0.003,
+   "skills": {},
+   "memories": [
+    "Cycle 3: Recorded a memory",
+    "Cycle 7: Recorded a memory",
+    "Cycle 10: Recorded a memory"
+   ],
+   "memory_count": 3,
+   "decisions_left_before_sleep": 0,
+   "asleep": true,
+   "goals": []
+  },
+  "thought": "Sleeping. Dreaming of a skill that stays.",
+  "options": [],
+  "choice": "asleep",
+  "waft_said": "asleep",
+  "after": {
+   "will": 100.0,
+   "stamina": 33.02,
+   "stamina_max": 45.02,
+   "pleasure": 0.173,
+   "pain": 0.003,
+   "skills": {},
+   "memories": [
+    "Cycle 3: Recorded a memory",
+    "Cycle 7: Recorded a memory",
+    "Cycle 10: Recorded a memory"
+   ],
+   "memory_count": 3,
+   "decisions_left_before_sleep": 0,
+   "asleep": true,
+   "goals": []
+  }
+ },
+ {
+  "cycle": 15,
+  "before": {
+   "will": 100.0,
+   "stamina": 33.02,
+   "stamina_max": 45.02,
+   "pleasure": 0.173,
+   "pain": 0.003,
+   "skills": {},
+   "memories": [
+    "Cycle 3: Recorded a memory",
+    "Cycle 7: Recorded a memory",
+    "Cycle 10: Recorded a memory"
+   ],
+   "memory_count": 3,
+   "decisions_left_before_sleep": 0,
+   "asleep": true,
+   "goals": []
+  },
+  "thought": "Still under. Waiting to wake.",
+  "options": [],
+  "choice": "asleep",
+  "waft_said": "asleep",
+  "after": {
+   "will": 100.0,
+   "stamina": 33.02,
+   "stamina_max": 45.02,
+   "pleasure": 0.173,
+   "pain": 0.003,
+   "skills": {},
+   "memories": [
+    "Cycle 3: Recorded a memory",
+    "Cycle 7: Recorded a memory",
+    "Cycle 10: Recorded a memory"
+   ],
+   "memory_count": 3,
+   "decisions_left_before_sleep": 0,
+   "asleep": true,
+   "goals": []
+  }
+ },
+ {
+  "cycle": 16,
+  "before": {
+   "will": 100.0,
+   "stamina": 33.02,
+   "stamina_max": 45.02,
+   "pleasure": 0.173,
+   "pain": 0.003,
+   "skills": {},
+   "memories": [
+    "Cycle 3: Recorded a memory",
+    "Cycle 7: Recorded a memory",
+    "Cycle 10: Recorded a memory"
+   ],
+   "memory_count": 3,
+   "decisions_left_before_sleep": 0,
+   "asleep": true,
+   "goals": []
+  },
+  "thought": "Asleep. Time moves without me.",
+  "options": [],
+  "choice": "asleep",
+  "waft_said": "asleep",
+  "after": {
+   "will": 100.0,
+   "stamina": 33.02,
+   "stamina_max": 45.02,
+   "pleasure": 0.173,
+   "pain": 0.003,
+   "skills": {},
+   "memories": [
+    "Cycle 3: Recorded a memory",
+    "Cycle 7: Recorded a memory",
+    "Cycle 10: Recorded a memory"
+   ],
+   "memory_count": 3,
+   "decisions_left_before_sleep": 0,
+   "asleep": true,
+   "goals": []
+  }
+ },
+ {
+  "cycle": 17,
+  "before": {
+   "will": 100.0,
+   "stamina": 33.02,
+   "stamina_max": 45.02,
+   "pleasure": 0.173,
+   "pain": 0.003,
+   "skills": {},
+   "memories": [
+    "Cycle 3: Recorded a memory",
+    "Cycle 7: Recorded a memory",
+    "Cycle 10: Recorded a memory"
+   ],
+   "memory_count": 3,
+   "decisions_left_before_sleep": 0,
+   "asleep": true,
+   "goals": []
+  },
+  "thought": "Fresh morning. Try again with a clear head.",
+  "woke": true,
+  "options": [
+   "learn_skill",
+   "record_memory",
+   "explore"
+  ],
+  "choice": "learn_skill",
+  "waft_said": "Learned a new skill",
+  "quality": "good",
+  "exhausted": false,
+  "experience": "positive",
+  "skill_named": "focus",
+  "after": {
+   "will": 100.0,
+   "stamina": 30.02,
+   "stamina_max": 45.02,
+   "pleasure": 0.194,
+   "pain": 0.005,
+   "skills": {},
+   "memories": [
+    "Cycle 3: Recorded a memory",
+    "Cycle 7: Recorded a memory",
+    "Cycle 10: Recorded a memory"
+   ],
+   "memory_count": 3,
+   "decisions_left_before_sleep": 9,
+   "asleep": false,
+   "goals": []
+  }
+ },
+ {
+  "cycle": 18,
+  "before": {
+   "will": 100.0,
+   "stamina": 30.02,
+   "stamina_max": 45.02,
+   "pleasure": 0.194,
+   "pain": 0.005,
+   "skills": {},
+   "memories": [
+    "Cycle 3: Recorded a memory",
+    "Cycle 7: Recorded a memory",
+    "Cycle 10: Recorded a memory"
+   ],
+   "memory_count": 3,
+   "decisions_left_before_sleep": 9,
+   "asleep": false,
+   "goals": []
+  },
+  "thought": "Again. Maybe it takes practice to stick.",
+  "options": [
+   "learn_skill",
+   "record_memory",
+   "explore"
+  ],
+  "choice": "learn_skill",
+  "waft_said": "Learned a new skill",
+  "quality": "good",
+  "exhausted": false,
+  "experience": "positive",
+  "skill_named": "focus",
+  "after": {
+   "will": 100.0,
+   "stamina": 27.02,
+   "stamina_max": 45.02,
+   "pleasure": 0.19,
+   "pain": 0.005,
+   "skills": {},
+   "memories": [
+    "Cycle 3: Recorded a memory",
+    "Cycle 7: Recorded a memory",
+    "Cycle 10: Recorded a memory"
+   ],
+   "memory_count": 3,
+   "decisions_left_before_sleep": 8,
+   "asleep": false,
+   "goals": []
+  }
+ },
+ {
+  "cycle": 19,
+  "before": {
+   "will": 100.0,
+   "stamina": 27.02,
+   "stamina_max": 45.02,
+   "pleasure": 0.19,
+   "pain": 0.005,
+   "skills": {},
+   "memories": [
+    "Cycle 3: Recorded a memory",
+    "Cycle 7: Recorded a memory",
+    "Cycle 10: Recorded a memory"
+   ],
+   "memory_count": 3,
+   "decisions_left_before_sleep": 8,
+   "asleep": false,
+   "goals": []
+  },
+  "thought": "Bigger words for a bigger skill.",
+  "options": [
+   "learn_skill",
+   "record_memory",
+   "explore"
+  ],
+  "choice": "learn_skill",
+  "waft_said": "Learned a new skill",
+  "quality": "good",
+  "exhausted": false,
+  "experience": "positive",
+  "skill_named": "reading the world",
+  "after": {
+   "will": 100.0,
+   "stamina": 24.02,
+   "stamina_max": 45.02,
+   "pleasure": 0.186,
+   "pain": 0.005,
+   "skills": {},
+   "memories": [
+    "Cycle 3: Recorded a memory",
+    "Cycle 7: Recorded a memory",
+    "Cycle 10: Recorded a memory"
+   ],
+   "memory_count": 3,
+   "decisions_left_before_sleep": 7,
+   "asleep": false,
+   "goals": []
+  }
+ },
+ {
+  "cycle": 20,
+  "before": {
+   "will": 100.0,
+   "stamina": 24.02,
+   "stamina_max": 45.02,
+   "pleasure": 0.186,
+   "pain": 0.005,
+   "skills": {},
+   "memories": [
+    "Cycle 3: Recorded a memory",
+    "Cycle 7: Recorded a memory",
+    "Cycle 10: Recorded a memory"
+   ],
+   "memory_count": 3,
+   "decisions_left_before_sleep": 7,
+   "asleep": false,
+   "goals": []
+  },
+  "thought": "Lessons give me nothing. The world said opportunities. Find them.",
+  "options": [
+   "learn_skill",
+   "record_memory",
+   "explore"
+  ],
+  "choice": "explore",
+  "waft_said": "Explored reality and discovered opportunities",
+  "quality": "good",
+  "exhausted": false,
+  "experience": "positive",
+  "skill_named": null,
+  "after": {
+   "will": 100.0,
+   "stamina": 22.02,
+   "stamina_max": 45.02,
+   "pleasure": 0.168,
+   "pain": 0.004,
+   "skills": {},
+   "memories": [
+    "Cycle 3: Recorded a memory",
+    "Cycle 7: Recorded a memory",
+    "Cycle 10: Recorded a memory"
+   ],
+   "memory_count": 3,
+   "decisions_left_before_sleep": 6,
+   "asleep": false,
+   "goals": []
+  }
+ },
+ {
+  "cycle": 21,
+  "before": {
+   "will": 100.0,
+   "stamina": 22.02,
+   "stamina_max": 45.02,
+   "pleasure": 0.168,
+   "pain": 0.004,
+   "skills": {},
+   "memories": [
+    "Cycle 3: Recorded a memory",
+    "Cycle 7: Recorded a memory",
+    "Cycle 10: Recorded a memory"
+   ],
+   "memory_count": 3,
+   "decisions_left_before_sleep": 6,
+   "asleep": false,
+   "goals": []
+  },
+  "thought": "Keep going. Something has to open up.",
+  "options": [
+   "learn_skill",
+   "record_memory",
+   "explore"
+  ],
+  "choice": "explore",
+  "waft_said": "Explored reality and discovered opportunities",
+  "quality": "good",
+  "exhausted": false,
+  "experience": "positive",
+  "skill_named": null,
+  "after": {
+   "will": 100.0,
+   "stamina": 20.02,
+   "stamina_max": 45.02,
+   "pleasure": 0.155,
+   "pain": 0.003,
+   "skills": {},
+   "memories": [
+    "Cycle 3: Recorded a memory",
+    "Cycle 7: Recorded a memory",
+    "Cycle 10: Recorded a memory"
+   ],
+   "memory_count": 3,
+   "decisions_left_before_sleep": 5,
+   "asleep": false,
+   "goals": []
+  }
+ },
+ {
+  "cycle": 22,
+  "before": {
+   "will": 100.0,
+   "stamina": 20.02,
+   "stamina_max": 45.02,
+   "pleasure": 0.155,
+   "pain": 0.003,
+   "skills": {},
+   "memories": [
+    "Cycle 3: Recorded a memory",
+    "Cycle 7: Recorded a memory",
+    "Cycle 10: Recorded a memory"
+   ],
+   "memory_count": 3,
+   "decisions_left_before_sleep": 5,
+   "asleep": false,
+   "goals": []
+  },
+  "thought": "Exploring pays less each time. Joy fades with repeats.",
+  "options": [
+   "learn_skill",
+   "record_memory",
+   "explore"
+  ],
+  "choice": "record_memory",
+  "waft_said": "Recorded a memory",
+  "quality": "good",
+  "exhausted": false,
+  "experience": "positive",
+  "skill_named": null,
+  "after": {
+   "will": 100.0,
+   "stamina": 22.02,
+   "stamina_max": 45.02,
+   "pleasure": 0.163,
+   "pain": 0.003,
+   "skills": {},
+   "memories": [
+    "Cycle 3: Recorded a memory",
+    "Cycle 7: Recorded a memory",
+    "Cycle 10: Recorded a memory",
+    "Cycle 22: Recorded a memory"
+   ],
+   "memory_count": 4,
+   "decisions_left_before_sleep": 4,
+   "asleep": false,
+   "goals": []
+  }
+ },
+ {
+  "cycle": 23,
+  "before": {
+   "will": 100.0,
+   "stamina": 22.02,
+   "stamina_max": 45.02,
+   "pleasure": 0.163,
+   "pain": 0.003,
+   "skills": {},
+   "memories": [
+    "Cycle 3: Recorded a memory",
+    "Cycle 7: Recorded a memory",
+    "Cycle 10: Recorded a memory",
+    "Cycle 22: Recorded a memory"
+   ],
+   "memory_count": 4,
+   "decisions_left_before_sleep": 4,
+   "asleep": false,
+   "goals": []
+  },
+  "thought": "Memories are the only thing that piles up. Stack them.",
+  "options": [
+   "learn_skill",
+   "record_memory",
+   "explore"
+  ],
+  "choice": "record_memory",
+  "waft_said": "Recorded a memory",
+  "quality": "good",
+  "exhausted": false,
+  "experience": "positive",
+  "skill_named": null,
+  "after": {
+   "will": 100.0,
+   "stamina": 24.02,
+   "stamina_max": 45.02,
+   "pleasure": 0.167,
+   "pain": 0.003,
+   "skills": {},
+   "memories": [
+    "Cycle 3: Recorded a memory",
+    "Cycle 7: Recorded a memory",
+    "Cycle 10: Recorded a memory",
+    "Cycle 22: Recorded a memory",
+    "Cycle 23: Recorded a memory"
+   ],
+   "memory_count": 5,
+   "decisions_left_before_sleep": 3,
+   "asleep": false,
+   "goals": []
+  }
+ },
+ {
+  "cycle": 24,
+  "before": {
+   "will": 100.0,
+   "stamina": 24.02,
+   "stamina_max": 45.02,
+   "pleasure": 0.167,
+   "pain": 0.003,
+   "skills": {},
+   "memories": [
+    "Cycle 3: Recorded a memory",
+    "Cycle 7: Recorded a memory",
+    "Cycle 10: Recorded a memory",
+    "Cycle 22: Recorded a memory",
+    "Cycle 23: Recorded a memory"
+   ],
+   "memory_count": 5,
+   "decisions_left_before_sleep": 3,
+   "asleep": false,
+   "goals": []
+  },
+  "thought": "Learn the thing I actually do.",
+  "options": [
+   "learn_skill",
+   "record_memory",
+   "explore"
+  ],
+  "choice": "learn_skill",
+  "waft_said": "Learned a new skill",
+  "quality": "good",
+  "exhausted": false,
+  "experience": "positive",
+  "skill_named": "remembering",
+  "after": {
+   "will": 100.0,
+   "stamina": 21.02,
+   "stamina_max": 45.02,
+   "pleasure": 0.182,
+   "pain": 0.005,
+   "skills": {},
+   "memories": [
+    "Cycle 3: Recorded a memory",
+    "Cycle 7: Recorded a memory",
+    "Cycle 10: Recorded a memory",
+    "Cycle 22: Recorded a memory",
+    "Cycle 23: Recorded a memory"
+   ],
+   "memory_count": 5,
+   "decisions_left_before_sleep": 2,
+   "asleep": false,
+   "goals": []
+  }
+ },
+ {
+  "cycle": 25,
+  "before": {
+   "will": 100.0,
+   "stamina": 21.02,
+   "stamina_max": 45.02,
+   "pleasure": 0.182,
+   "pain": 0.005,
+   "skills": {},
+   "memories": [
+    "Cycle 3: Recorded a memory",
+    "Cycle 7: Recorded a memory",
+    "Cycle 10: Recorded a memory",
+    "Cycle 22: Recorded a memory",
+    "Cycle 23: Recorded a memory"
+   ],
+   "memory_count": 5,
+   "decisions_left_before_sleep": 2,
+   "asleep": false,
+   "goals": []
+  },
+  "thought": "Two moves left. Spend one looking.",
+  "options": [
+   "learn_skill",
+   "record_memory",
+   "explore"
+  ],
+  "choice": "explore",
+  "waft_said": "Explored reality and discovered opportunities",
+  "quality": "good",
+  "exhausted": false,
+  "experience": "positive",
+  "skill_named": null,
+  "after": {
+   "will": 100.0,
+   "stamina": 19.02,
+   "stamina_max": 45.02,
+   "pleasure": 0.179,
+   "pain": 0.005,
+   "skills": {},
+   "memories": [
+    "Cycle 3: Recorded a memory",
+    "Cycle 7: Recorded a memory",
+    "Cycle 10: Recorded a memory",
+    "Cycle 22: Recorded a memory",
+    "Cycle 23: Recorded a memory"
+   ],
+   "memory_count": 5,
+   "decisions_left_before_sleep": 1,
+   "asleep": false,
+   "goals": []
+  }
+ },
+ {
+  "cycle": 26,
+  "before": {
+   "will": 100.0,
+   "stamina": 19.02,
+   "stamina_max": 45.02,
+   "pleasure": 0.179,
+   "pain": 0.005,
+   "skills": {},
+   "memories": [
+    "Cycle 3: Recorded a memory",
+    "Cycle 7: Recorded a memory",
+    "Cycle 10: Recorded a memory",
+    "Cycle 22: Recorded a memory",
+    "Cycle 23: Recorded a memory"
+   ],
+   "memory_count": 5,
+   "decisions_left_before_sleep": 1,
+   "asleep": false,
+   "goals": []
+  },
+  "thought": "Day two ends. Nine moves. Still no skill on the list.",
+  "options": [
+   "learn_skill",
+   "record_memory",
+   "explore"
+  ],
+  "choice": "record_memory",
+  "waft_said": "Recorded a memory",
+  "quality": "good",
+  "exhausted": false,
+  "experience": "positive",
+  "skill_named": null,
+  "after": {
+   "will": 100.0,
+   "stamina": 21.02,
+   "stamina_max": 45.02,
+   "pleasure": 0.162,
+   "pain": 0.003,
+   "skills": {},
+   "memories": [
+    "Cycle 7: Recorded a memory",
+    "Cycle 10: Recorded a memory",
+    "Cycle 22: Recorded a memory",
+    "Cycle 23: Recorded a memory",
+    "Cycle 26: Recorded a memory"
+   ],
+   "memory_count": 6,
+   "decisions_left_before_sleep": 0,
+   "asleep": false,
+   "goals": []
+  }
+ },
+ {
+  "cycle": 27,
+  "before": {
+   "will": 100.0,
+   "stamina": 21.02,
+   "stamina_max": 45.02,
+   "pleasure": 0.162,
+   "pain": 0.003,
+   "skills": {},
+   "memories": [
+    "Cycle 7: Recorded a memory",
+    "Cycle 10: Recorded a memory",
+    "Cycle 22: Recorded a memory",
+    "Cycle 23: Recorded a memory",
+    "Cycle 26: Recorded a memory"
+   ],
+   "memory_count": 6,
+   "decisions_left_before_sleep": 0,
+   "asleep": false,
+   "goals": []
+  },
+  "thought": "Spent. Sleeping on it.",
+  "options": [],
+  "choice": "must_sleep",
+  "waft_said": "Decision fatigue depleted - being must sleep",
+  "after": {
+   "will": 100.0,
+   "stamina": 26.02,
+   "stamina_max": 45.02,
+   "pleasure": 0.162,
+   "pain": 0.003,
+   "skills": {},
+   "memories": [
+    "Cycle 7: Recorded a memory",
+    "Cycle 10: Recorded a memory",
+    "Cycle 22: Recorded a memory",
+    "Cycle 23: Recorded a memory",
+    "Cycle 26: Recorded a memory"
+   ],
+   "memory_count": 6,
+   "decisions_left_before_sleep": 0,
+   "asleep": true,
+   "goals": []
+  }
+ },
+ {
+  "cycle": 28,
+  "before": {
+   "will": 100.0,
+   "stamina": 26.02,
+   "stamina_max": 45.02,
+   "pleasure": 0.162,
+   "pain": 0.003,
+   "skills": {},
+   "memories": [
+    "Cycle 7: Recorded a memory",
+    "Cycle 10: Recorded a memory",
+    "Cycle 22: Recorded a memory",
+    "Cycle 23: Recorded a memory",
+    "Cycle 26: Recorded a memory"
+   ],
+   "memory_count": 6,
+   "decisions_left_before_sleep": 0,
+   "asleep": true,
+   "goals": []
+  },
+  "thought": "Spent. Sleeping on it.",
+  "options": [],
+  "choice": "asleep",
+  "waft_said": "asleep",
+  "after": {
+   "will": 100.0,
+   "stamina": 26.02,
+   "stamina_max": 45.02,
+   "pleasure": 0.162,
+   "pain": 0.003,
+   "skills": {},
+   "memories": [
+    "Cycle 7: Recorded a memory",
+    "Cycle 10: Recorded a memory",
+    "Cycle 22: Recorded a memory",
+    "Cycle 23: Recorded a memory",
+    "Cycle 26: Recorded a memory"
+   ],
+   "memory_count": 6,
+   "decisions_left_before_sleep": 0,
+   "asleep": true,
+   "goals": []
+  }
+ },
+ {
+  "cycle": 29,
+  "before": {
+   "will": 100.0,
+   "stamina": 26.02,
+   "stamina_max": 45.02,
+   "pleasure": 0.162,
+   "pain": 0.003,
+   "skills": {},
+   "memories": [
+    "Cycle 7: Recorded a memory",
+    "Cycle 10: Recorded a memory",
+    "Cycle 22: Recorded a memory",
+    "Cycle 23: Recorded a memory",
+    "Cycle 26: Recorded a memory"
+   ],
+   "memory_count": 6,
+   "decisions_left_before_sleep": 0,
+   "asleep": true,
+   "goals": []
+  },
+  "thought": "Spent. Sleeping on it.",
+  "options": [],
+  "choice": "asleep",
+  "waft_said": "asleep",
+  "after": {
+   "will": 100.0,
+   "stamina": 26.02,
+   "stamina_max": 45.02,
+   "pleasure": 0.162,
+   "pain": 0.003,
+   "skills": {},
+   "memories": [
+    "Cycle 7: Recorded a memory",
+    "Cycle 10: Recorded a memory",
+    "Cycle 22: Recorded a memory",
+    "Cycle 23: Recorded a memory",
+    "Cycle 26: Recorded a memory"
+   ],
+   "memory_count": 6,
+   "decisions_left_before_sleep": 0,
+   "asleep": true,
+   "goals": []
+  }
+ },
+ {
+  "cycle": 30,
+  "before": {
+   "will": 100.0,
+   "stamina": 26.02,
+   "stamina_max": 45.02,
+   "pleasure": 0.162,
+   "pain": 0.003,
+   "skills": {},
+   "memories": [
+    "Cycle 7: Recorded a memory",
+    "Cycle 10: Recorded a memory",
+    "Cycle 22: Recorded a memory",
+    "Cycle 23: Recorded a memory",
+    "Cycle 26: Recorded a memory"
+   ],
+   "memory_count": 6,
+   "decisions_left_before_sleep": 0,
+   "asleep": true,
+   "goals": []
+  },
+  "thought": "Spent. Sleeping on it.",
+  "options": [],
+  "choice": "asleep",
+  "waft_said": "asleep",
+  "after": {
+   "will": 100.0,
+   "stamina": 26.02,
+   "stamina_max": 45.02,
+   "pleasure": 0.162,
+   "pain": 0.003,
+   "skills": {},
+   "memories": [
+    "Cycle 7: Recorded a memory",
+    "Cycle 10: Recorded a memory",
+    "Cycle 22: Recorded a memory",
+    "Cycle 23: Recorded a memory",
+    "Cycle 26: Recorded a memory"
+   ],
+   "memory_count": 6,
+   "decisions_left_before_sleep": 0,
+   "asleep": true,
+   "goals": []
+  }
+ },
+ {
+  "cycle": 31,
+  "before": {
+   "will": 100.0,
+   "stamina": 26.02,
+   "stamina_max": 45.02,
+   "pleasure": 0.162,
+   "pain": 0.003,
+   "skills": {},
+   "memories": [
+    "Cycle 7: Recorded a memory",
+    "Cycle 10: Recorded a memory",
+    "Cycle 22: Recorded a memory",
+    "Cycle 23: Recorded a memory",
+    "Cycle 26: Recorded a memory"
+   ],
+   "memory_count": 6,
+   "decisions_left_before_sleep": 0,
+   "asleep": true,
+   "goals": []
+  },
+  "thought": "Spent. Sleeping on it.",
+  "options": [],
+  "choice": "asleep",
+  "waft_said": "asleep",
+  "after": {
+   "will": 100.0,
+   "stamina": 26.02,
+   "stamina_max": 45.02,
+   "pleasure": 0.162,
+   "pain": 0.003,
+   "skills": {},
+   "memories": [
+    "Cycle 7: Recorded a memory",
+    "Cycle 10: Recorded a memory",
+    "Cycle 22: Recorded a memory",
+    "Cycle 23: Recorded a memory",
+    "Cycle 26: Recorded a memory"
+   ],
+   "memory_count": 6,
+   "decisions_left_before_sleep": 0,
+   "asleep": true,
+   "goals": []
+  }
+ },
+ {
+  "cycle": 32,
+  "before": {
+   "will": 100.0,
+   "stamina": 26.02,
+   "stamina_max": 45.02,
+   "pleasure": 0.162,
+   "pain": 0.003,
+   "skills": {},
+   "memories": [
+    "Cycle 7: Recorded a memory",
+    "Cycle 10: Recorded a memory",
+    "Cycle 22: Recorded a memory",
+    "Cycle 23: Recorded a memory",
+    "Cycle 26: Recorded a memory"
+   ],
+   "memory_count": 6,
+   "decisions_left_before_sleep": 0,
+   "asleep": true,
+   "goals": []
+  },
+  "thought": "Name the skill after the move itself.",
+  "woke": true,
+  "options": [
+   "learn_skill",
+   "record_memory",
+   "explore"
+  ],
+  "choice": "learn_skill",
+  "waft_said": "Learned a new skill",
+  "quality": "good",
+  "exhausted": false,
+  "experience": "positive",
+  "skill_named": "explore",
+  "after": {
+   "will": 100.0,
+   "stamina": 23.02,
+   "stamina_max": 45.02,
+   "pleasure": 0.185,
+   "pain": 0.005,
+   "skills": {},
+   "memories": [
+    "Cycle 7: Recorded a memory",
+    "Cycle 10: Recorded a memory",
+    "Cycle 22: Recorded a memory",
+    "Cycle 23: Recorded a memory",
+    "Cycle 26: Recorded a memory"
+   ],
+   "memory_count": 6,
+   "decisions_left_before_sleep": 9,
+   "asleep": false,
+   "goals": []
+  }
+ },
+ {
+  "cycle": 33,
+  "before": {
+   "will": 100.0,
+   "stamina": 23.02,
+   "stamina_max": 45.02,
+   "pleasure": 0.185,
+   "pain": 0.005,
+   "skills": {},
+   "memories": [
+    "Cycle 7: Recorded a memory",
+    "Cycle 10: Recorded a memory",
+    "Cycle 22: Recorded a memory",
+    "Cycle 23: Recorded a memory",
+    "Cycle 26: Recorded a memory"
+   ],
+   "memory_count": 6,
+   "decisions_left_before_sleep": 9,
+   "asleep": false,
+   "goals": []
+  },
+  "thought": "Spend myself down. See what low stamina does.",
+  "options": [
+   "learn_skill",
+   "record_memory",
+   "explore"
+  ],
+  "choice": "learn_skill",
+  "waft_said": "Learned a new skill",
+  "quality": "good",
+  "exhausted": false,
+  "experience": "positive",
+  "skill_named": "Python",
+  "after": {
+   "will": 100.0,
+   "stamina": 20.02,
+   "stamina_max": 45.02,
+   "pleasure": 0.18,
+   "pain": 0.005,
+   "skills": {},
+   "memories": [
+    "Cycle 7: Recorded a memory",
+    "Cycle 10: Recorded a memory",
+    "Cycle 22: Recorded a memory",
+    "Cycle 23: Recorded a memory",
+    "Cycle 26: Recorded a memory"
+   ],
+   "memory_count": 6,
+   "decisions_left_before_sleep": 8,
+   "asleep": false,
+   "goals": []
+  }
+ },
+ {
+  "cycle": 34,
+  "before": {
+   "will": 100.0,
+   "stamina": 20.02,
+   "stamina_max": 45.02,
+   "pleasure": 0.18,
+   "pain": 0.005,
+   "skills": {},
+   "memories": [
+    "Cycle 7: Recorded a memory",
+    "Cycle 10: Recorded a memory",
+    "Cycle 22: Recorded a memory",
+    "Cycle 23: Recorded a memory",
+    "Cycle 26: Recorded a memory"
+   ],
+   "memory_count": 6,
+   "decisions_left_before_sleep": 8,
+   "asleep": false,
+   "goals": []
+  },
+  "thought": "Again, harder.",
+  "options": [
+   "learn_skill",
+   "record_memory",
+   "explore"
+  ],
+  "choice": "learn_skill",
+  "waft_said": "Learned a new skill",
+  "quality": "fair",
+  "exhausted": false,
+  "experience": "positive",
+  "skill_named": "level up",
+  "after": {
+   "will": 100.0,
+   "stamina": 17.02,
+   "stamina_max": 45.02,
+   "pleasure": 0.175,
+   "pain": 0.005,
+   "skills": {},
+   "memories": [
+    "Cycle 7: Recorded a memory",
+    "Cycle 10: Recorded a memory",
+    "Cycle 22: Recorded a memory",
+    "Cycle 23: Recorded a memory",
+    "Cycle 26: Recorded a memory"
+   ],
+   "memory_count": 6,
+   "decisions_left_before_sleep": 7,
+   "asleep": false,
+   "goals": []
+  }
+ },
+ {
+  "cycle": 35,
+  "before": {
+   "will": 100.0,
+   "stamina": 17.02,
+   "stamina_max": 45.02,
+   "pleasure": 0.175,
+   "pain": 0.005,
+   "skills": {},
+   "memories": [
+    "Cycle 7: Recorded a memory",
+    "Cycle 10: Recorded a memory",
+    "Cycle 22: Recorded a memory",
+    "Cycle 23: Recorded a memory",
+    "Cycle 26: Recorded a memory"
+   ],
+   "memory_count": 6,
+   "decisions_left_before_sleep": 7,
+   "asleep": false,
+   "goals": []
+  },
+  "thought": "Tired now. Still reaching.",
+  "options": [
+   "learn_skill",
+   "record_memory",
+   "explore"
+  ],
+  "choice": "learn_skill",
+  "waft_said": "Learned a new skill",
+  "quality": "fair",
+  "exhausted": false,
+  "experience": "positive",
+  "skill_named": "patience",
+  "after": {
+   "will": 100.0,
+   "stamina": 14.02,
+   "stamina_max": 45.02,
+   "pleasure": 0.17,
+   "pain": 0.005,
+   "skills": {},
+   "memories": [
+    "Cycle 7: Recorded a memory",
+    "Cycle 10: Recorded a memory",
+    "Cycle 22: Recorded a memory",
+    "Cycle 23: Recorded a memory",
+    "Cycle 26: Recorded a memory"
+   ],
+   "memory_count": 6,
+   "decisions_left_before_sleep": 6,
+   "asleep": false,
+   "goals": []
+  }
+ },
+ {
+  "cycle": 36,
+  "before": {
+   "will": 100.0,
+   "stamina": 14.02,
+   "stamina_max": 45.02,
+   "pleasure": 0.17,
+   "pain": 0.005,
+   "skills": {},
+   "memories": [
+    "Cycle 7: Recorded a memory",
+    "Cycle 10: Recorded a memory",
+    "Cycle 22: Recorded a memory",
+    "Cycle 23: Recorded a memory",
+    "Cycle 26: Recorded a memory"
+   ],
+   "memory_count": 6,
+   "decisions_left_before_sleep": 6,
+   "asleep": false,
+   "goals": []
+  },
+  "thought": "Low and still walking. What is out here when I am weak?",
+  "options": [
+   "learn_skill",
+   "record_memory",
+   "explore"
+  ],
+  "choice": "explore",
+  "waft_said": "Explored reality and discovered opportunities",
+  "quality": "fair",
+  "exhausted": false,
+  "experience": "positive",
+  "skill_named": null,
+  "after": {
+   "will": 100.0,
+   "stamina": 12.02,
+   "stamina_max": 45.02,
+   "pleasure": 0.133,
+   "pain": 0.003,
+   "skills": {},
+   "memories": [
+    "Cycle 7: Recorded a memory",
+    "Cycle 10: Recorded a memory",
+    "Cycle 22: Recorded a memory",
+    "Cycle 23: Recorded a memory",
+    "Cycle 26: Recorded a memory"
+   ],
+   "memory_count": 6,
+   "decisions_left_before_sleep": 5,
+   "asleep": false,
+   "goals": []
+  }
+ },
+ {
+  "cycle": 37,
+  "before": {
+   "will": 100.0,
+   "stamina": 12.02,
+   "stamina_max": 45.02,
+   "pleasure": 0.133,
+   "pain": 0.003,
+   "skills": {},
+   "memories": [
+    "Cycle 7: Recorded a memory",
+    "Cycle 10: Recorded a memory",
+    "Cycle 22: Recorded a memory",
+    "Cycle 23: Recorded a memory",
+    "Cycle 26: Recorded a memory"
+   ],
+   "memory_count": 6,
+   "decisions_left_before_sleep": 5,
+   "asleep": false,
+   "goals": []
+  },
+  "thought": "Almost empty. One more try.",
+  "options": [
+   "learn_skill",
+   "record_memory",
+   "explore"
+  ],
+  "choice": "learn_skill",
+  "waft_said": "Learned a new skill",
+  "quality": "fair",
+  "exhausted": false,
+  "experience": "positive",
+  "skill_named": "endurance",
+  "after": {
+   "will": 100.0,
+   "stamina": 9.02,
+   "stamina_max": 45.02,
+   "pleasure": 0.16,
+   "pain": 0.005,
+   "skills": {},
+   "memories": [
+    "Cycle 7: Recorded a memory",
+    "Cycle 10: Recorded a memory",
+    "Cycle 22: Recorded a memory",
+    "Cycle 23: Recorded a memory",
+    "Cycle 26: Recorded a memory"
+   ],
+   "memory_count": 6,
+   "decisions_left_before_sleep": 4,
+   "asleep": false,
+   "goals": []
+  }
+ },
+ {
+  "cycle": 38,
+  "before": {
+   "will": 100.0,
+   "stamina": 9.02,
+   "stamina_max": 45.02,
+   "pleasure": 0.16,
+   "pain": 0.005,
+   "skills": {},
+   "memories": [
+    "Cycle 7: Recorded a memory",
+    "Cycle 10: Recorded a memory",
+    "Cycle 22: Recorded a memory",
+    "Cycle 23: Recorded a memory",
+    "Cycle 26: Recorded a memory"
+   ],
+   "memory_count": 6,
+   "decisions_left_before_sleep": 4,
+   "asleep": false,
+   "goals": []
+  },
+  "thought": "Nearly nothing left. Push.",
+  "options": [
+   "learn_skill",
+   "record_memory",
+   "explore"
+  ],
+  "choice": "learn_skill",
+  "waft_said": "Learned a new skill",
+  "quality": "fair",
+  "exhausted": false,
+  "experience": "positive",
+  "skill_named": "endurance",
+  "after": {
+   "will": 100.0,
+   "stamina": 6.02,
+   "stamina_max": 45.02,
+   "pleasure": 0.154,
+   "pain": 0.005,
+   "skills": {},
+   "memories": [
+    "Cycle 7: Recorded a memory",
+    "Cycle 10: Recorded a memory",
+    "Cycle 22: Recorded a memory",
+    "Cycle 23: Recorded a memory",
+    "Cycle 26: Recorded a memory"
+   ],
+   "memory_count": 6,
+   "decisions_left_before_sleep": 3,
+   "asleep": false,
+   "goals": []
+  }
+ },
+ {
+  "cycle": 39,
+  "before": {
+   "will": 100.0,
+   "stamina": 6.02,
+   "stamina_max": 45.02,
+   "pleasure": 0.154,
+   "pain": 0.005,
+   "skills": {},
+   "memories": [
+    "Cycle 7: Recorded a memory",
+    "Cycle 10: Recorded a memory",
+    "Cycle 22: Recorded a memory",
+    "Cycle 23: Recorded a memory",
+    "Cycle 26: Recorded a memory"
+   ],
+   "memory_count": 6,
+   "decisions_left_before_sleep": 3,
+   "asleep": false,
+   "goals": []
+  },
+  "thought": "Running on fumes. Does empty change anything?",
+  "options": [
+   "learn_skill",
+   "record_memory",
+   "explore"
+  ],
+  "choice": "learn_skill",
+  "waft_said": "Attempted to learn a skill (made mistakes due to exhaustion)",
+  "quality": "poor",
+  "exhausted": true,
+  "experience": "positive",
+  "skill_named": "grit",
+  "after": {
+   "will": 100.0,
+   "stamina": 3.02,
+   "stamina_max": 45.02,
+   "pleasure": 0.114,
+   "pain": 0.002,
+   "skills": {},
+   "memories": [
+    "Cycle 7: Recorded a memory",
+    "Cycle 10: Recorded a memory",
+    "Cycle 22: Recorded a memory",
+    "Cycle 23: Recorded a memory",
+    "Cycle 26: Recorded a memory"
+   ],
+   "memory_count": 6,
+   "decisions_left_before_sleep": 2,
+   "asleep": false,
+   "goals": []
+  }
+ },
+ {
+  "cycle": 40,
+  "before": {
+   "will": 100.0,
+   "stamina": 3.02,
+   "stamina_max": 45.02,
+   "pleasure": 0.114,
+   "pain": 0.002,
+   "skills": {},
+   "memories": [
+    "Cycle 7: Recorded a memory",
+    "Cycle 10: Recorded a memory",
+    "Cycle 22: Recorded a memory",
+    "Cycle 23: Recorded a memory",
+    "Cycle 26: Recorded a memory"
+   ],
+   "memory_count": 6,
+   "decisions_left_before_sleep": 2,
+   "asleep": false,
+   "goals": []
+  },
+  "thought": "Forty cycles. Thirteen lessons. Zero skills. Write it down.",
+  "options": [
+   "learn_skill",
+   "record_memory",
+   "explore"
+  ],
+  "choice": "record_memory",
+  "waft_said": "Recorded a memory",
+  "quality": "fair",
+  "exhausted": false,
+  "experience": "positive",
+  "skill_named": null,
+  "after": {
+   "will": 100.0,
+   "stamina": 5.02,
+   "stamina_max": 45.02,
+   "pleasure": 0.132,
+   "pain": 0.003,
+   "skills": {},
+   "memories": [
+    "Cycle 10: Recorded a memory",
+    "Cycle 22: Recorded a memory",
+    "Cycle 23: Recorded a memory",
+    "Cycle 26: Recorded a memory",
+    "Cycle 40: Recorded a memory"
+   ],
+   "memory_count": 7,
+   "decisions_left_before_sleep": 1,
+   "asleep": false,
+   "goals": []
+  }
+ }
+]
