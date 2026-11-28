@@ -1,0 +1,28 @@
+0:00.0  WAFT, the framework, the harness that we're using. It stands for Wave Agent Framework and Tools.
+0:06.4  It's intended to allow a ripple effect of discovery through the repo
+0:11.2  by starting an agent small, hatching it from a tiny little egg,
+0:16.0  and then watching it claw its way through a variety of tasks, checks, and balances as it levels up from basic level 1 NPC to God tier AI mega Zord or something like that, you know, like AI to an AI demigod. I like that.
+0:34.0  Where'd the idea come from? Well, I was playing around with some local models on my very underpowered ancient MacBook, and I wanted to create some benchmarks and tests to see if local AI was capable of increasing its own performance on really bad hardware.
+0:52.0  And while I was unsuccessful,
+0:55.5  the experiments that came out of it created the harness that I am now putting to the test here on YouTube.
+1:03.8  Fireship just released his 2027 trends video, and harnesses was what he was all about, so I figure it's probably a good time to debut mine and show you what it can do. So that's what I'm going to be doing in these videos here on my channel.
+1:23.0  If you're interested in that, please interact with this video in some way.
+1:28.2  And if you want to support my research directly, you can go to my website and buy a copy of my book, because I wrote a novel. That's right.
+1:39.8  The WAFT framework, the WAFT harness did not write the novel. I did.
+1:44.9  Did I use AI to help check the story for completeness, to help fill in the gaps, to help solve problems that would have been infeasible for me to solve on my own without going full Tolkien and spending several decades of my life working on this? Yes, I did.
+2:04.9  But did I just press a button and say, AI, generate me a book? No, absolutely not.
+2:11.7  What I did, though, was create a spreadsheet of every scene in the book with a list of all the characters there. And I had Claude Code help me keep track of who knows what at what time, so that I could keep everything logically coherent and make sure that I didn't break the continuity of my own 100,000 word story.
+2:36.1  I mean, hell, even George R.R. Martin has a guy who helps him keep track of the lore of his series, because how could one person hold all of that inside of their head? And if you can, props. Teach me how, because I can't. So I had AI make me a spreadsheet and used that to track the changes that I was making to the book as I was dictating it. And you know what? It did a pretty good job. It was pretty cool, actually.
+3:10.9  I have a degree in journalism. I've written a lot of stuff in my life, the old-fashioned way, pen and paper, in a dive bar, drunk as piss, the correct way, the right way to do it, the accurate, honest way.
+3:27.2  But this, you know, this was, I gotta admit, this was kind of cool. I even simulated some of the scenes in text, and could probably do it with this framework, actually, now that I think about that. I should probably do that.
+3:44.4  But anyway, each of the characters got their own folder, which was filled with backstory. Their motives, their goals, their desires, their hopes and dreams, the essence of their soul.
+3:56.4  And then I smashed them together like particles in a Claude Code particle accelerator. That was really interesting, because it kind of felt like I was playing a video game.
+4:08.4  At some points, I was a little bit confused and overwhelmed by what I was witnessing, and I had to stop, but it was very beneficial. It helped me flesh out some bad ideas and cut them before they became a problem for me later on.
+4:26.8  All in all, I would say it was an incredibly useful but also harrowing process, because like the artists and everyone else, I have now experienced firsthand how completely and utterly replaceable I feel.
+4:40.4  I feel like it's a short hop, skip, and a jump until we get AI doing all of the things and having its own taste, smart enough to have its own taste. How about that? AI being smart enough to have its own taste.
+4:58.0  But for now, I'm still the one in charge of what I like and what I don't like. There's no microwaves in my brain. None that I know of, anyway.
+5:10.0  Three years worth of work, over 10 million words dictated and whittled down, hundreds of millions of processing tokens to ensure that if I said in one place that someone said something and then said in another place that they said something different, that I could correct those things and keep it all coherent, but then also just exploring and experimenting with what the thing could do with those spreadsheets and with the tools that I developed and designed.
+5:41.5  Ta-da! My book, Surviving the Singularity, is available now.
+5:45.1  Anyway, again, anyway will be a recurring theme in my videos, I'm sure.
+5:50.3  I'm gonna play this thing out and see what type of research I can get up to with these tools. So if you're interested in that, please, you know, if you're interested in that, you know what to do.
+6:05.9  I appreciate you being here, and see you in the next one.
