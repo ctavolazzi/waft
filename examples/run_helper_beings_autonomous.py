@@ -131,7 +131,7 @@ async def run_autonomous_environment(num_cycles: int = 20):
             # Update will_to_live based on cycle
             will_change = being.calculate_will_to_live_change(
                 {
-                    "decisions_made": 0,  # Will be updated after decision
+                    "decisions_made": 1,  # fix (2026-11-28): every awake cycle makes one decision
                     "pain": being.pain,
                     "pleasure": being.pleasure,
                 }
@@ -157,13 +157,18 @@ async def run_autonomous_environment(num_cycles: int = 20):
                     being.will_to_live = min(
                         100.0, being.will_to_live + experience.get("intensity", 0.0) * 2.0
                     )
+                elif experience.get("type") == "negative":
+                    # fix (2026-11-28): a bad experience costs will, as a good one adds it
+                    being.will_to_live = max(
+                        0.0, being.will_to_live - experience.get("intensity", 0.0) * 20.0
+                    )
 
                 # Learn from experience
                 if decision_type == "learn_skill" and not experience.get("stamina_depleted"):
-                    # Improve a random skill
-                    if being.skills:
-                        skill_name = list(being.skills.keys())[0]
-                        being.learn_skill(skill_name, "cognitive", level_increase=1.0)
+                    # Improve a skill it has; fix (2026-11-28): a Being is born with none, so the first
+                    # learn_skill now learns its first skill instead of doing nothing
+                    skill_name = list(being.skills.keys())[0] if being.skills else "first skill"
+                    being.learn_skill(skill_name, "cognitive", level_increase=1.0)
 
                 # Record memory
                 if decision_type == "record_memory":

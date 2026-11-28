@@ -27,7 +27,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "src"))
-OUT = HERE / "runs" / "the_one_live"
+OUT = HERE / "runs" / __import__("os").environ.get("THE_ONE_RUN", "the_one_live")   # one folder per run
 STATE, LOG = OUT / "being.pkl", OUT / "log.json"
 
 
@@ -48,18 +48,25 @@ def options(one) -> list[str]:
 
 
 def load():
+    global FIXED
     data = pickle.loads(STATE.read_bytes())
     random.setstate(data["rng"])
+    FIXED = data.get("fixed", False)
     return data["one"], data["cycle"]
 
 
+FIXED = False                           # set by `new --fixed`: WAFT's loop with the three fixes (see act)
+
+
 def save(one, cycle):
-    STATE.write_bytes(pickle.dumps({"one": one, "cycle": cycle, "rng": random.getstate()}))
+    STATE.write_bytes(pickle.dumps({"one": one, "cycle": cycle, "rng": random.getstate(), "fixed": FIXED}))
 
 
 def main():
     cmd = sys.argv[1] if len(sys.argv) > 1 else "look"
     if cmd == "new":
+        global FIXED
+        FIXED = "--fixed" in sys.argv
         from waft.being import BeingSystem
         OUT.mkdir(parents=True, exist_ok=True)
         random.seed(4)
@@ -67,7 +74,7 @@ def main():
             one = BeingSystem(project_path=Path(tempfile.mkdtemp(prefix="the_one_live_"))).get_or_create_the_one()
         save(one, 0)
         LOG.write_text("[]")
-        print(json.dumps({"cycle": 0, "state": state(one), "options": options(one)}, indent=1))
+        print(json.dumps({"cycle": 0, "state": state(one), "options": options(one), "fixed": FIXED}, indent=1))
         return
     if cmd == "render":                     # the run on the white plane, for a video (runs/the_one_live/plane.mp4)
         return render()
@@ -76,8 +83,9 @@ def main():
         print(json.dumps({"cycle": cycle, "state": state(one), "options": options(one)}, indent=1))
         return
     if cmd != "act":
-        sys.exit("use: new | look | act <decision> \"<thought>\"")
+        sys.exit("use: new [--fixed] | look | act <decision> \"<thought>\" [skill name for learn_skill]")
     choice, thought = sys.argv[2], sys.argv[3] if len(sys.argv) > 3 else ""
+    skill = sys.argv[4] if len(sys.argv) > 4 else ""
     from waft.core.being_decisions import BeingDecisionSystem
     cycle += 1
     before = state(one)
@@ -93,7 +101,9 @@ def main():
             return
         row["woke"] = True
     one.regenerate_stamina()
-    change = one.calculate_will_to_live_change({"decisions_made": 0, "pain": one.pain, "pleasure": one.pleasure})
+    # fix 3: WAFT's example loop passes decisions_made 0, so deciding never tires the will; the fixed loop passes 1
+    change = one.calculate_will_to_live_change({"decisions_made": 1 if FIXED else 0, "pain": one.pain,
+                                                "pleasure": one.pleasure})
     one.will_to_live = max(0.0, min(100.0, one.will_to_live + change))
     allowed = options(one)
     row["options"] = allowed
@@ -110,12 +120,18 @@ def main():
                                                              experience=ex)
         if ex.get("type") == "positive":
             one.will_to_live = min(100.0, one.will_to_live + ex.get("intensity", 0.0) * 2.0)
+        elif FIXED and ex.get("type") == "negative":     # fix 2: a bad experience costs will, as a good one adds it
+            one.will_to_live = max(0.0, one.will_to_live - ex.get("intensity", 0.0) * 20.0)
         if choice == "learn_skill" and not ex.get("stamina_depleted") and one.skills:
-            one.learn_skill(list(one.skills)[0], "cognitive", level_increase=1.0)
+            one.learn_skill(skill if skill in one.skills else list(one.skills)[0], "cognitive", level_increase=1.0)
+        elif FIXED and choice == "learn_skill" and not ex.get("stamina_depleted"):
+            # fix 1: WAFT only improved a skill the Being already had, and it is born with none; now the first one
+            # is learned (named by the brain)
+            one.learn_skill(skill or "first skill", "cognitive", level_increase=1.0)
         if choice == "record_memory":
             one.record_memory(f"Cycle {cycle}: {ex.get('description', choice)}", "experience")
         row.update(choice=choice, waft_said=ex.get("description"), quality=ex.get("quality"),
-                   exhausted=bool(ex.get("stamina_depleted")))
+                   exhausted=bool(ex.get("stamina_depleted")), experience=ex.get("type"), skill_named=skill or None)
     row["after"] = state(one)
     _log(row)
     save(one, cycle)
