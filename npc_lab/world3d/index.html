@@ -1,0 +1,151 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>html,body{margin:0;background:#000}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"/world3d/node_modules/three/build/three.module.js"}}</script>
+</head><body>
+<script type="module">
+// TheOne's world for the WAFT Shorts: an old-3D-software dreamscape (sky, rough dark ground, gold columns,
+// chrome spheres, a purple cube) around WAFT's giant stone egg. TheOne is its Pixel Lab sprite, flat, always facing
+// the camera, picking the frame for its walking direction relative to the camera. What it does each cycle comes
+// from the live run's log (runs/the_one_live/log.json), passed in by render.js.
+import * as THREE from 'three';
+
+const W = 1080, H = 860;
+const renderer = new THREE.WebGLRenderer({antialias: true, preserveDrawingBuffer: true});
+renderer.setSize(W, H);
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.25;
+document.body.appendChild(renderer.domElement);
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(34, W / H, 0.1, 500);
+
+function canvasTex(w, h, draw) {
+  const c = document.createElement('canvas'); c.width = w; c.height = h;
+  draw(c.getContext('2d'), w, h);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+}
+function rng(seed) { return () => (seed = (seed * 16807) % 2147483647) / 2147483647; }
+
+// sky: a gradient dome with soft cloud streaks
+const sky = canvasTex(1024, 512, (g, w, h) => {
+  const gr = g.createLinearGradient(0, 0, 0, h);
+  gr.addColorStop(0, '#1d2f8f'); gr.addColorStop(0.45, '#4f6fd0'); gr.addColorStop(0.52, '#c9d6f2'); gr.addColorStop(1, '#e9eef8');
+  g.fillStyle = gr; g.fillRect(0, 0, w, h);
+  const r = rng(7);
+  for (let i = 0; i < 90; i++) {
+    g.fillStyle = `rgba(255,255,255,${0.05 + r() * 0.12})`;
+    const y = h * (0.12 + r() * 0.36), x = r() * w, len = 80 + r() * 260;
+    g.beginPath(); g.ellipse(x, y, len, 6 + r() * 14, 0, 0, Math.PI * 2); g.fill();
+  }
+});
+const dome = new THREE.Mesh(new THREE.SphereGeometry(200, 48, 24), new THREE.MeshBasicMaterial({map: sky, side: THREE.BackSide}));
+scene.add(dome);
+
+// reflections for the chrome and gold come from the sky itself
+const pmrem = new THREE.PMREMGenerator(renderer);
+const envScene = new THREE.Scene(); const envDome = dome.clone(); envDome.scale.setScalar(0.2); envScene.add(envDome);
+scene.environment = pmrem.fromScene(envScene).texture;
+
+// ground: rough dark stone
+const groundTex = canvasTex(1024, 1024, (g, w, h) => {
+  g.fillStyle = '#2a2a2e'; g.fillRect(0, 0, w, h);
+  const r = rng(11);
+  for (let i = 0; i < 60000; i++) {
+    const v = 20 + r() * 70; g.fillStyle = `rgb(${v},${v},${v + 4})`;
+    g.fillRect(r() * w, r() * h, 1 + r() * 3, 1 + r() * 3);
+  }
+});
+groundTex.wrapS = groundTex.wrapT = THREE.RepeatWrapping; groundTex.repeat.set(14, 14);
+const ground = new THREE.Mesh(new THREE.CircleGeometry(160, 64), new THREE.MeshStandardMaterial({map: groundTex, roughness: 1}));
+ground.rotation.x = -Math.PI / 2; scene.add(ground);
+
+scene.add(new THREE.HemisphereLight(0xbfd0ff, 0x222226, 1.2));
+const sun = new THREE.DirectionalLight(0xfff2dd, 2.4); sun.position.set(8, 14, 6); scene.add(sun);
+
+const gold = new THREE.MeshStandardMaterial({color: 0xe8b830, metalness: 1, roughness: 0.28});
+const chrome = new THREE.MeshStandardMaterial({color: 0xffffff, metalness: 1, roughness: 0.04});
+function column(x, z, h, ball) {
+  const g = new THREE.Group();
+  const base = new THREE.Mesh(new THREE.BoxGeometry(1.5, 0.35, 1.5), gold); base.position.y = 0.17; g.add(base);
+  const shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.5, h, 24), gold); shaft.position.y = h / 2 + 0.35; g.add(shaft);
+  const cap = new THREE.Mesh(new THREE.BoxGeometry(1.6, 0.35, 1.6), gold); cap.position.y = h + 0.5; g.add(cap);
+  if (ball) { const s = new THREE.Mesh(new THREE.SphereGeometry(0.9, 48, 32), chrome); s.position.y = h + 1.55; g.add(s); }
+  g.position.set(x, 0, z); scene.add(g);
+}
+column(-5.5, -3, 5, true); column(5.5, -3.5, 5.6, true); column(-7, 4, 4.2, false); column(9.5, -1.5, 3.6, true);
+const floating = new THREE.Mesh(new THREE.SphereGeometry(1.2, 48, 32), chrome); floating.position.set(-3, 7.5, -9); scene.add(floating);
+
+// WAFT's egg: giant, stone, cracked
+const stone = canvasTex(1024, 512, (g, w, h) => {
+  g.fillStyle = '#b9b6ad'; g.fillRect(0, 0, w, h);
+  const r = rng(5);
+  for (let i = 0; i < 20000; i++) { const v = 140 + r() * 90; g.fillStyle = `rgb(${v},${v - 4},${v - 12})`; g.fillRect(r() * w, r() * h, 2, 2); }
+  g.strokeStyle = '#2b2620'; g.lineWidth = 7; g.beginPath(); g.moveTo(0, h * 0.48);
+  for (let x = 0; x <= w; x += 32) g.lineTo(x, h * 0.48 + (r() - 0.5) * 70); g.stroke();
+});
+const egg = new THREE.Mesh(new THREE.SphereGeometry(1, 64, 48), new THREE.MeshStandardMaterial({map: stone, roughness: 0.9}));
+egg.scale.set(2.4, 3.3, 2.4); egg.position.set(1.5, 3.1, -6.5); scene.add(egg);
+const cube = new THREE.Mesh(new THREE.BoxGeometry(2.2, 2.2, 2.2), new THREE.MeshStandardMaterial({color: 0x8a2be2, roughness: 0.6}));
+cube.position.set(7, 1.1, -7.5); cube.rotation.y = 0.5; scene.add(cube);
+
+// TheOne
+const DIRS = ['south', 'south-east', 'east', 'north-east', 'north', 'north-west', 'west', 'south-west'];
+const loader = new THREE.TextureLoader();
+const tex = {};
+async function loadSprites(meta) {
+  const jobs = [];
+  for (const d of DIRS) {
+    const list = [meta.rotations[d], ...meta.animations.walking[d]];
+    tex[d] = list.map(p => { const t = loader.load(window.SPRITE_ROOT + p, () => { window.LOADED = (window.LOADED || 0) + 1; }); t.magFilter = THREE.NearestFilter;
+      t.minFilter = THREE.NearestFilter; t.colorSpace = THREE.SRGBColorSpace; return t; });
+  }
+}
+const one = new THREE.Sprite(new THREE.SpriteMaterial({transparent: true}));
+one.scale.set(2.6, 2.6, 1); scene.add(one);
+const shadow = new THREE.Mesh(new THREE.CircleGeometry(0.55, 24), new THREE.MeshBasicMaterial({color: 0, transparent: true, opacity: 0.45}));
+shadow.rotation.x = -Math.PI / 2; scene.add(shadow);
+
+// a walk: a slow loop around the egg; explore cycles walk, the rest stand
+let pos = new THREE.Vector3(4.4, 0, -1.2), heading = 0, travelled = 0;
+function stepTo(t, moving, dt) {
+  if (moving) {
+    heading += dt * 0.55;
+    const target = new THREE.Vector3(0.8 + Math.cos(heading) * 3.6, 0, -1.2 + Math.sin(heading) * 2.6);
+    const v = target.clone().sub(pos); travelled += v.length(); pos.lerp(target, Math.min(1, dt * 3));
+    return v;
+  }
+  return null;
+}
+window.ready = async (meta) => { await loadSprites(meta);
+  for (let k = 0; k < 100 && (window.LOADED || 0) < DIRS.length * 7; k++) await new Promise(r => setTimeout(r, 100));
+  one.material.map = tex.south[0]; one.material.needsUpdate = true; return window.LOADED; };
+let lastV = new THREE.Vector3(0, 0, 1);
+window.frame = (t, dt, state) => {
+  // camera: a slow drift around the scene at an isometric-ish height
+  const a = 0.45 + 0.3 * Math.sin(t / 9);
+  camera.position.set(Math.sin(a) * 16 + 1.2, 4.6, Math.cos(a) * 16 - 2.4);
+  camera.lookAt(1.2, 2.6, -2.4);
+  const moving = state.moving;
+  const v = stepTo(t, moving, dt);
+  if (v && v.length() > 1e-4) lastV = v.clone();
+  // direction relative to the camera: south faces the camera, east is screen right
+  const fwd = new THREE.Vector3(); camera.getWorldDirection(fwd); fwd.y = 0; fwd.normalize();
+  const right = new THREE.Vector3().crossVectors(fwd, new THREE.Vector3(0, 1, 0)).normalize();
+  const sx = lastV.dot(right), sz = -lastV.dot(fwd);          // +sz = toward the camera
+  let ang = Math.atan2(sx, sz);                                 // 0 = south, +pi/2 = east
+  let k = Math.round(ang / (Math.PI / 4)); k = ((k % 8) + 8) % 8;
+  const dir = DIRS[k];
+  const frames = tex[dir];
+  one.material.map = moving ? frames[1 + (Math.floor(t * 8) % (frames.length - 1))] : frames[0];
+  one.material.needsUpdate = true;
+  one.material.color.set(state.asleep ? 0x6a6a9a : 0xffffff);
+  const bob = state.exhausted ? Math.sin(t * 20) * 0.03 : 0;
+  one.position.set(pos.x, 1.08 + bob, pos.z); shadow.position.set(pos.x, 0.02, pos.z);
+  floating.position.y = 7.5 + Math.sin(t / 2) * 0.4;
+  egg.rotation.y = t * 0.05;
+  renderer.render(scene, camera);
+  window.__dbg = {pos: one.position.toArray().map(x => +x.toFixed(2)), dir, cam: camera.position.toArray().map(x => +x.toFixed(1)), map: !!one.material.map, w: one.material.map && one.material.map.image && one.material.map.image.width};
+  return true;
+};
+window.READY = true;
+</script>
+</body></html>

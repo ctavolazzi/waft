@@ -320,7 +320,8 @@ def panel(name: str, i: int, n: int, ctx: dict) -> Image.Image:
             im = Image.open(M / "this_is_fine.jpg").convert("RGB")
             im = im.resize((W, int(im.height * W / im.width)), Image.LANCZOS)
             img.paste(im, (0, H - im.height - 30))
-            chip(d, W / 2, 120, ctx.get("label", "WAFT: POSITIVE EXPERIENCE"), F(54), bg=GREEN)
+            lab = ctx.get("label", "WAFT: POSITIVE EXPERIENCE")
+            chip(d, W / 2, 120, lab, F(54 if len(lab) < 30 else 38), bg=GREEN)
             return img
         im = Image.open(M / "woman_yelling_at_cat.jpg").convert("RGB")
         im = im.resize((W, int(im.height * W / im.width)), Image.LANCZOS)
@@ -329,6 +330,28 @@ def panel(name: str, i: int, n: int, ctx: dict) -> Image.Image:
         meme_text(W * 0.25, y0 - 70, ctx["left"], 44, W / 2 - 40)
         if p > 0.4:
             meme_text(W * 0.75, y0 - 70, ctx["right"], 44, W / 2 - 40)
+        return img
+    if name == "sisyphus":                            # Camus: one must imagine Sisyphus happy; WAFT made it so
+        img = plane((120, 80, 20))
+        d = ImageDraw.Draw(img)
+        d.polygon([(0, H), (0, 760), (W, 300), (W, H)], fill=(120, 110, 100), outline=INK)
+        d.line([(0, 760), (W, 300)], fill=INK, width=8)
+        cyc = (p * 1.6) % 1.0                          # push up slowly, roll back fast
+        up = cyc / 0.8 if cyc < 0.8 else 1 - (cyc - 0.8) / 0.2
+        x = 180 + 600 * up
+        y = 760 - (760 - 300) * x / W
+        r_ = 95
+        bx = x + 120
+        by = 760 - 460 * bx / W - r_ + 8                 # resting on the slope
+        ang = up * 400
+        d.ellipse([bx - r_, by - r_, bx + r_, by + r_], fill=(150, 145, 140), outline=INK, width=8)
+        d.line([bx, by, bx + r_ * 0.8 * math.cos(math.radians(ang)), by + r_ * 0.8 * math.sin(math.radians(ang))],
+               fill=(90, 85, 80), width=8)
+        put(img, one("east", i // 3 if cyc < 0.8 else None, 6), x, y + 10)
+        chip(d, W / 2, 90, "ONE MUST IMAGINE THEONE HAPPY", F(48), fg=YELLOW)
+        if ctx.get("code"):
+            chip(d, W / 2, 190, 'experience["type"] = "positive"', F(40, "mono"), fg=(120, 255, 140))
+            chip(d, W / 2, 270, "WILL TO LIVE: 100. ALWAYS.", F(40), bg=GREEN)
         return img
     if name == "news":                               # the study (coverage: TokenPost, CryptoBriefing, Nov 2026)
         img = plane((40, 40, 60))

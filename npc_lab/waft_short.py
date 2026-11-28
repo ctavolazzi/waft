@@ -88,7 +88,8 @@ BOXES = HERE / "runs" / "seed7" / "boxes" / "town.mp4"
 PLANE = HERE / "runs" / "the_one" / "plane.mp4"
 TOP_Y0 = 40                                     # where the plane's crop starts: its readout sits near the top
 LIVE_PLANE = HERE / "runs" / "the_one_live" / "plane.mp4"     # the run with Claude as TheOne's brain
-GAMEPLAY = LIVE_PLANE if EPISODE == 5 else PLANE if EPISODE >= 4 else BOXES if EPISODE == 3 else BLOCK
+WORLD = HERE / "runs" / "the_one_live" / "world.mp4"         # TheOne's 3D world (npc_lab/world3d/render.js)
+GAMEPLAY = WORLD if EPISODE == 5 and WORLD.exists() else LIVE_PLANE if EPISODE == 5 else PLANE if EPISODE >= 4 else BOXES if EPISODE == 3 else BLOCK
 
 
 def intro_beats() -> list:
@@ -277,14 +278,16 @@ def build_beats_5() -> list:
         "zero": "Skills: zero.",
         "always": "Learning in WAFT? Fake. Always has been.",
         "rest": "So it tried to rest. WAFT said no. Too happy to rest.",
-        "plan": "So it made a plan.",
+        "plan": "So it locked in and made a plan.",
         "drake": "Break itself on purpose. If it hurts, maybe it can rest.",
-        "burn": "Cycle after cycle, it burned its stamina.",
+        "burn": "Cycle after cycle, it crashed out on purpose.",
         "zeroed": "Zero.",
         "filed": "And WAFT called it...",
         "positive": "a positive experience.",
         "pain": "Its pain went down.",
-        "bug": "That's the bug. If nothing can go wrong, nothing gets learned.",
+        "camus": "Camus said one must imagine Sisyphus happy.",
+        "hardcoded": "WAFT hard-coded it.",
+        "bug": "But if nothing can go wrong, nothing gets learned. That's the bug.",
         "made": "Oh, and the same AI edited this video.",
         "next": "Round two, I fix it. Top comment picks its first test.",
         "book": "This is the change that's coming. I wrote a novel about getting through it. "
@@ -313,8 +316,11 @@ def build_beats_5() -> list:
          ["drumroll", "heartbeat"], [], "on", {"burned"}),
         (L["zeroed"], S("collapse"), ["thud"], [], "off", {"Zero."}),
         (L["filed"], S("collapse"), [], [], "off", {"called"}),
-        (L["positive"], S("fine_real"), ["tada"], ["laugh_track"], "on", {"positive"}),
+        (L["positive"], S("fine_real", label="POV: YOUR HARNESS SAYS YOU'RE THRIVING"), ["tada"], ["laugh_track"], "on",
+         {"positive"}),
         (L["pain"], S("pain"), [], [], "on", {"pain", "down."}),
+        (L["camus"], S("sisyphus"), ["suspense"], [], "on", {"Camus", "Sisyphus", "happy."}),
+        (L["hardcoded"], S("sisyphus", code=True), [], ["vine_boom"], "on", {"hard-coded"}),
         (L["bug"], S("rule", lines=[("NOTHING CAN GO WRONG,", WHITE), ("NOTHING GETS LEARNED.", YELLOW)]),
          [], [], "on", {"bug.", "wrong,", "learned."}),
         (L["made"], S("made", commands=cmds), ["glitch"], [], "on", {"edited"}),
@@ -324,7 +330,11 @@ def build_beats_5() -> list:
         ("Thank you for watching, and we'll see you on the flip-flop, clip-clop.", S("outro"), [], ["boing"], "on",
          {"flip-flop,", "clip-clop."}),
     ]
-    STAMPS.update({L["learn"]: ["~correct"] * 4})
+    STAMPS.update({L["learn"]: ["~correct"] * 4, L["plug"]: ["HE'S JUST A LITTLE GUY"], L["plan"]: ["LOCKED IN"],
+                   L["burn"]: ["CRASH OUT"], L["zeroed"]: ["-1000 AURA"]})
+    STAMP_SOUND.update({L["plug"]: "pop", L["plan"]: "vine_boom", L["burn"]: "glitch", L["zeroed"]: "bruh"})
+    # where a stamp sits on each scene, clear of that scene's own words
+    STAMP_AT.update({L["plug"]: 230, L["plan"]: 680, L["burn"]: 440, L["zeroed"]: 330})
     return beats
 
 
@@ -383,6 +393,33 @@ def build_beats() -> list:
     return beats
 
 
+def world_hud(img: Image.Image, t: float) -> Image.Image:
+    """The live run's readout on the 3D strip: the cycle showing at time t, timed as world3d/render.js laid them."""
+    import scenes_5 as sc
+    log = sc.log()
+    secs = json.loads((HERE / "runs" / "the_one_live" / "world.json").read_text())["seconds"]
+    row = log[min(len(log) - 1, int((t % secs) / secs * len(log)))]
+    a = row["after"]
+    d = ImageDraw.Draw(img)
+    f = font(30)
+    vals = [f"CYCLE {row['cycle']}", f"WILL {a['will']:.0f}", f"SKILLS {len(a['skills'])}", f"MEMORIES {a['memory_count']}"]
+    widths = [d.textlength(v, font=f) + 32 for v in vals]
+    x = W / 2 - (sum(widths) + 12 * 3) / 2
+    for v, w_ in zip(vals, widths):
+        d.rounded_rectangle([x, 22, x + w_, 70], radius=12, fill=(24, 22, 32))
+        d.text((x + w_ / 2, 46), v, font=f, fill=WHITE, anchor="mm")
+        x += w_ + 12
+    frac = max(0.0, min(1.0, a["stamina"] / a["stamina_max"]))
+    x0, x1 = W / 2 - 230, W / 2 + 230
+    d.rounded_rectangle([x0, 84, x1, 120], radius=12, fill=(24, 22, 32))
+    col = (90, 220, 120) if frac > 0.4 else (255, 200, 60) if frac > 0.1 else (235, 60, 60)
+    if frac > 0.01:
+        d.rounded_rectangle([x0 + 5, 89, x0 + 5 + (x1 - x0 - 10) * frac, 115], radius=9, fill=col)
+    d.text((W / 2, 102), "ASLEEP" if a["asleep"] else "STAMINA" if frac > 0.01 else "STAMINA 0", font=font(22),
+           fill=WHITE, anchor="mm")
+    return img
+
+
 def cutaway_for(line: str):
     """The cutaway for a line: matched on how the line ends, so a line with names or numbers in it still hits."""
     return next((v for k, v in CUTAWAY.items() if line.endswith(k)), None)
@@ -390,6 +427,7 @@ def cutaway_for(line: str):
 
 STAMP_SOUND: dict[str, str] = {}        # line -> the one sound its stamps make (a sound should mean something)
 STAMPS: dict[str, list[str]] = {}       # line -> words that slam onto the picture while it is said
+STAMP_AT: dict[str, int] = {}           # line -> the stamp's height on the panel, when not the default
 
 
 NUMBER_WORDS = {0: "zero", 1: "one", 2: "two", 3: "three", 4: "four", 5: "five", 6: "six", 7: "seven",
@@ -922,6 +960,7 @@ def main():
             clip_len = run3["summary"]["render"]["seconds"]
             bottom_start = (knock[0]["tick"] * 3 / 24 - line["start"] - 0.4) % clip_len
     bottom = frames_from(GAMEPLAY, bottom_start, n_total,
+                         "crop=1080:860:0:0" if GAMEPLAY == WORLD else
                          "crop=800:640:240:20" if EPISODE >= 4 else "crop=700:560:290:120", (W, H - BOT_Y), loop=True)
     hit_frames = {}
     for t, s in hits:
@@ -1000,7 +1039,10 @@ def main():
             panel = shaken(panel, 26 * hit, 1 + 0.12 * hit + 0.015 * math.sin(fi / 9))
             canvas.paste(panel, (0, 0))
             if src[0] != "black":
-                canvas.paste(next(bottom), (0, BOT_Y))
+                strip = next(bottom)
+                if GAMEPLAY == WORLD:                          # the run's readout over the 3D world, cycle by cycle
+                    strip = world_hud(strip.copy(), fi / FPS)
+                canvas.paste(strip, (0, BOT_Y))
             else:
                 next(bottom)
             ImageDraw.Draw(canvas).rectangle([0, BAND_Y, W, BOT_Y], fill=(12, 10, 16))
@@ -1034,7 +1076,7 @@ def main():
                 td.rounded_rectangle([0, 0, tw - 1, th - 1], radius=18, fill=bg + (255,), outline=(0, 0, 0, 255), width=8)
                 td.text((tw / 2, th / 2), word, font=f_, fill=INK if bg != (235, 30, 35) else WHITE, anchor="mm")
                 tile = tile.rotate(((len(live) * 37) % 13) - 6, expand=True, resample=Image.BICUBIC)
-                stamp_y = 232 if EPISODE >= 4 else 330         # episode 4: the gap above TheOne's head
+                stamp_y = STAMP_AT.get(b["line"], 232 if EPISODE >= 4 else 330)   # episode 4: the gap above its head
                 canvas.paste(tile, (int(W / 2 - tile.width / 2), int(stamp_y - tile.height / 2)), tile)
             current = [c for c in chunks if c[0] <= i]
             if current and i < len(b["vo"]) / SR * FPS + 8:
