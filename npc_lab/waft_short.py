@@ -61,7 +61,7 @@ if EPISODE == 3:
 if EPISODE >= 4:
     STICKER_ON = {"Anyway.": "sad_cat"}
 if EPISODE == 5:
-    CUTAWAY = {"and I was unsuccessful.": ("photos/sad_cat.jpg", "violin_short", 1.0),
+    CUTAWAY = {"and I was unsuccessful.": ("photos/sad_cat.jpg", "sad_violin", 1.0),
                "Its pain went down.": ("photos/shocked_dog.jpg", "crowd_gasp", 1.0)}
     STICKER_ON = {"Anyway.": "soccer_dog"}
 # lines spoken in TheOne's own voice: its logged thoughts, read word for word
@@ -94,7 +94,8 @@ def intro_beats() -> list:
     return [
         ("This is WAFT.", ("intro", 1.0, 150), ["boom"], [], "on", {"WAFT"}),
         ("WAFT hatches agents from an egg", ("intro", 12.6, 150), ["crack"], ["pop"], "on", {"egg"}),
-        ("and levels them up to AI demigod.", ("intro", 30.0, 300), ["riser"], ["airhorn"], "on", {"demigod."}),
+        ("and levels them up to AI demigod.", ("intro", 30.0, 300), ["suspense" if EPISODE >= 5 else "riser"],
+         ["airhorn"], "on", {"demigod."}),
         ("I built it on an ancient MacBook to test local AI,", ("intro", 37.0, 150), ["whoosh"], [], "on",
          {"ancient"}),
         ("and I was unsuccessful.", ("intro", 53.0, -1), ["scratch"], ["bruh"], "off", {"unsuccessful."}),
