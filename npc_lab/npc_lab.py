@@ -71,8 +71,15 @@ def font(size: int) -> ImageFont.FreeTypeFont:
 
 # ---------------------------------------------------------------- 1. the harness
 
-def run_harness(seed: int, n: int, ticks: int) -> dict:
-    """Run WAFT's town and record what it does. No behaviour is added here."""
+BLOCK_R, BLOCK_PUSH, BLOCK_FRICTION = 4.0, 4.8, 0.85
+
+
+def run_harness(seed: int, n: int, ticks: int, block: bool = False) -> dict:
+    """Run WAFT's town and record what it does. No behaviour is added here, with one switch:
+    block=True puts a block in the town. The block obeys simple physics (an NPC that steps into it
+    kicks it the way it was stepping; it slides, slows and bounces off the edges). WAFT still decides
+    every action; the only change is that "explore", which WAFT's NPCs choose on their own, now heads
+    for the block instead of a random spot."""
     from waft.ai_town import TownAgent, TownWorld
     from waft.core.agent.state import AgentConfig
 
@@ -114,17 +121,58 @@ def run_harness(seed: int, n: int, ticks: int) -> dict:
 
     manager = world.conversation_manager
     name_of = {c["id"]: c["name"] for c in cast}
+    ball = {"x": 50.0, "y": 50.0, "vx": 0.0, "vy": 0.0}
+    kicks = []
+    if block:
+        import types
+        rng = random.Random(seed)
+        for agent in world.agents.values():
+            plain = agent.act
+
+            async def act(self, decision, _plain=plain):
+                if decision.get("action") != "explore":
+                    return await _plain(decision)
+                tx, ty = ball["x"] + rng.uniform(-3, 3), ball["y"] + rng.uniform(-3, 3)
+                self.position["x"] += (tx - self.position["x"]) * 0.3     # WAFT's own explore step size
+                self.position["y"] += (ty - self.position["y"]) * 0.3
+                return {"action": "explore", "target": {"x": tx, "y": ty}, "new_position": self.position}
+            agent.act = types.MethodType(act, agent)
     frames, conversations, seen = [], [], {}
 
     def snapshot() -> dict:
-        return {c["id"]: [round(world.agents[c["id"]].position["x"], 2),
+        snap = {c["id"]: [round(world.agents[c["id"]].position["x"], 2),
                           round(world.agents[c["id"]].position["y"], 2),
                           manager.active_conversations.get(c["id"])] for c in cast}
+        if block:
+            snap["_block"] = [round(ball["x"], 2), round(ball["y"], 2)]
+        return snap
+
+    def physics(tick: int, before: dict):
+        for c in cast:
+            ax, ay = before[c["id"]]
+            pos = world.agents[c["id"]].position
+            dx, dy = pos["x"] - ax, pos["y"] - ay
+            step = math.hypot(dx, dy)
+            if step > 0.01 and math.hypot(pos["x"] - ball["x"], pos["y"] - ball["y"]) < BLOCK_R:
+                ball["vx"], ball["vy"] = dx / step * BLOCK_PUSH, dy / step * BLOCK_PUSH
+                kicks.append({"tick": tick, "who": c["name"]})
+        ball["x"] += ball["vx"]
+        ball["y"] += ball["vy"]
+        ball["vx"] *= BLOCK_FRICTION
+        ball["vy"] *= BLOCK_FRICTION
+        for k, v in (("x", "vx"), ("y", "vy")):
+            if not 0 <= ball[k] <= 100:
+                ball[v] = -ball[v]
+                ball[k] = min(100.0, max(0.0, ball[k]))
 
     async def go():
         frames.append(snapshot())
         for tick in range(1, ticks + 1):
+            before = {c["id"]: (world.agents[c["id"]].position["x"], world.agents[c["id"]].position["y"])
+                      for c in cast}
             await world.tick()
+            if block:
+                physics(tick, before)
             for cid, conv in manager.conversations.items():
                 if cid not in seen:
                     seen[cid] = {"id": cid, "start": tick, "end": None,
@@ -143,7 +191,7 @@ def run_harness(seed: int, n: int, ticks: int) -> dict:
         c["relationships"] = len(agent.relationships)
         c["tried_to_talk"] = sum(1 for j in agent.state.journal if j.get("type") == "Reflection"
                                  and j.get("content", {}).get("action") == "seek_conversation")
-    return {"seed": seed, "ticks": ticks, "probe": probe_result, "cast": cast,
+    return {"seed": seed, "ticks": ticks, "probe": probe_result, "cast": cast, "kicks": kicks, "block": block,
             "frames": frames, "conversations": conversations,
             "waft_commit": subprocess.run(["git", "-C", str(REPO), "rev-parse", "--short", "HEAD"],
                                           capture_output=True, text=True).stdout.strip()}
@@ -510,7 +558,8 @@ DIRS8 = ["south", "south-east", "east", "north-east", "north", "north-west", "we
 HAIR_NAMES = ["black", "dark brown", "light brown", "blonde", "red", "grey", "white", "navy blue"]
 SKIN_NAMES = ["very light", "light", "tan", "olive", "brown", "dark brown"]
 TILES = {"grass": "soft green meadow grass on top of dark soil",
-         "path": "worn grey cobblestone path"}
+         "path": "worn grey cobblestone path",
+         "block": "a small red wooden toy crate"}
 GRID = 12                 # the town's 100 x 100 becomes 12 x 12 tiles
 TW, TH = 32, 16           # one tile's top face, in canvas pixels
 
@@ -625,9 +674,11 @@ def pixellab_tiles() -> dict:
         if f.exists():
             continue
         before = generations_left()
+        small = name == "block"                           # the block is half a tile, a full cube
         r = pl("POST", "/create-isometric-tile", {
-            "description": prompt, "image_size": {"width": 32, "height": 32},
-            "isometric_tile_size": 32, "isometric_tile_shape": "thin tile", "seed": 7})
+            "description": prompt, "image_size": {"width": 24 if small else 32, "height": 24 if small else 32},
+            "isometric_tile_size": 16 if small else 32, "isometric_tile_shape": "block" if small else "thin tile",
+            "seed": 7})
         job_id = r.get("background_job_id") or r.get("job_id")
         tile_id = r.get("tile_id") or r.get("id")
         job = pl_wait([job_id])[0] if job_id else {}
@@ -883,6 +934,83 @@ def render_iso(run: dict, m: dict, world: Image.Image, flat_sprites: dict, pls: 
     outlined(d, (W / 2, H - 95), "I MADE IT ISOMETRIC", font(72), fill=(255, 214, 110), anchor="mm")
     cover.save(out / "cover.png")
     return stills, {"generations": spent, "seconds": log["seconds"], "tiles_generations": tiles["_spent"]}
+
+
+def render_town_clip(run: dict, world: Image.Image, pls: dict, tiles: dict, path: Path, per_tick: int = 3) -> dict:
+    """The isometric town on its own (no cards): NPCs, the block, a kick counter. 1280x720, 24 fps."""
+    cast, frames, sprites = run["cast"], run["frames"], pls["sprites"]
+    ox, oy = LW // 2, LH // 2 + 4
+    path_cells = {(i, j) for i in range(GRID) for j in range(GRID) if i == GRID // 2 or j == GRID // 2 - 1}
+    tile_top = tiles["grass"].getbbox()[1]
+    base = world.copy().convert("RGBA")
+    for i, j in sorted(((i, j) for i in range(GRID) for j in range(GRID)), key=lambda c: c[0] + c[1]):
+        x, y = iso_xy(i, j, math.pi / 4, 0.5)
+        tile = tiles["path"] if (i, j) in path_cells else tiles["grass"]
+        base.paste(tile, (int(ox + x - TW / 2), int(oy + y - tile_top)), tile)
+    kicks_at = {}
+    for k in run.get("kicks", []):
+        kicks_at.setdefault(k["tick"], []).append(k["who"])
+    ff = subprocess.Popen(
+        ["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}",
+         "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "18", str(path)],
+        stdin=subprocess.PIPE)
+    facing = {c["id"]: "south" for c in cast}
+    flash, count, f_name, f_hud, f_kick = {}, 0, font(22), font(34), font(30)
+    total = (len(frames) - 1) * per_tick
+    for i in range(total):
+        tick, sub = divmod(i, per_tick)
+        a, b, t = frames[tick], frames[tick + 1], sub / per_tick
+        if sub == 0 and tick + 1 in kicks_at:
+            for who in kicks_at[tick + 1]:
+                flash[who] = i
+                count += 1
+        canvas = base.copy()
+        d = ImageDraw.Draw(canvas)
+        things = []
+        for c in cast:
+            (ax, ay, _), (bx, by, _) = a[c["id"]], b[c["id"]]
+            u, v = (ax + (bx - ax) * t) * GRID / 100, (ay + (by - ay) * t) * GRID / 100
+            moving = abs(bx - ax) + abs(by - ay) > 0.01
+            if moving:
+                facing[c["id"]] = facing8(bx - ax, by - ay)
+            spr = sprites[c["id"]]["walk"][facing[c["id"]]][(i // 3) % 6] if moving else \
+                sprites[c["id"]]["rot"][facing[c["id"]]]
+            things.append((u + v, "npc", c, u, v, spr))
+        if "_block" in a:
+            (ax, ay), (bx, by) = a["_block"], b["_block"]
+            u, v = (ax + (bx - ax) * t) * GRID / 100, (ay + (by - ay) * t) * GRID / 100
+            speed = math.hypot(bx - ax, by - ay)
+            things.append((u + v, "block", None, u, v, min(8, speed * 2)))
+        labels = []
+        for _, kind, c, u, v, extra in sorted(things, key=lambda x: x[0]):
+            x, y = iso_xy(u, v, math.pi / 4, 0.5)
+            fx, fy = int(ox + x), int(oy + y)
+            if kind == "block":
+                hop = int(abs(math.sin(i * 0.9)) * extra)
+                d.ellipse([fx - 8, fy - 3, fx + 8, fy + 3], fill=(14, 12, 20))
+                blk = tiles["block"]
+                canvas.paste(blk, (fx - blk.width // 2, fy - blk.height + 4 - hop), blk)
+                continue
+            ax_, ay_ = feet(extra)
+            d.ellipse([fx - 9, fy - 3, fx + 9, fy + 3], fill=(14, 12, 20))
+            canvas.paste(extra, (fx - ax_, fy - ay_), extra)
+            box = extra.getbbox() or (0, 0, 0, 0)
+            labels.append((fx, fy - ay_ + box[1] - 3, c))
+        big = canvas.resize((W, H), Image.NEAREST)
+        d = ImageDraw.Draw(big)
+        for lx, ly, c in labels:
+            outlined(d, (lx * 2, ly * 2), c["name"], f_name,
+                     fill=tuple(min(255, v + 70) for v in c["colors"]["shirt"]), anchor="mb")
+            if c["name"] in flash and i - flash[c["name"]] < 14:
+                outlined(d, (lx * 2, ly * 2 - 28 - (i - flash[c["name"]]) * 2), "KICK!", f_kick,
+                         fill=(255, 214, 110), anchor="mb")
+        outlined(d, (28, 22), f"TICK {tick + 1} / {run['ticks']}", f_hud)
+        outlined(d, (W - 28, 22), f"kicks: {count}", f_hud, fill=(255, 214, 110), anchor="ra")
+        ff.stdin.write(big.convert("RGB").tobytes())
+    ff.stdin.close()
+    if ff.wait() != 0:
+        raise SystemExit("ffmpeg failed")
+    return {"kicks": count, "seconds": total / FPS}
 
 
 def iso_pdf_section(run: dict, pls: dict, spend: dict) -> str:

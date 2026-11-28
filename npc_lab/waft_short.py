@@ -20,6 +20,7 @@ Out: npc_lab/runs/waft_short/short.mp4 and cover.png.
 """
 from __future__ import annotations
 
+import json
 import math
 import subprocess
 import sys
@@ -30,7 +31,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
 HERE = Path(__file__).resolve().parent
-OUT = HERE / "runs" / "waft_short"
+OUT = HERE / "runs" / "waft_short_2"
 INTRO = HERE / "runs" / "waft_intro" / "video.mp4"
 ISO = HERE / "runs" / "seed7" / "iso" / "video.mp4"
 KOKORO = Path.home() / ".cache" / "rda" / "kokoro"
@@ -38,7 +39,7 @@ W, H, FPS, SR = 1080, 1920, 30, 48000
 TOP_H, BAND_Y, BOT_Y = 860, 860, 1060
 FONT = "/usr/share/fonts/opentype/inter/Inter-Black.otf"
 YELLOW, WHITE, INK = (255, 221, 0), (255, 255, 255), (0, 0, 0)
-VOICE, SPEED = "af_heart", 1.18
+VOICE, SPEED = "af_heart", 1.32
 SOUNDS = HERE / "sounds"
 # name: (file, start s, length s, peak)
 REAL = {
@@ -50,35 +51,60 @@ REAL = {
     "foghorn": ("Fog_signal_Bremerhaven.ogg", 0.0, 2.0, 0.9),
 }
 
-# One beat per line: (what the voice says, where the picture comes from in the WAFT intro
-# (seconds, and how far right to look), effects at the start, effects at the end, music on/off,
-# words to put in yellow). Picture "iso" is the NPC town; "book" and "black" are drawn here.
-BEATS = [
-    ("This is WAFT.",                                 (1.0, 150),   ["boom"], [],          "on",  {"WAFT"}),
-    ("Wave Agent Framework and Tools.",               (3.0, 150),   ["whoosh"], [],        "on",  set()),
-    ("A ripple of discovery through the repo.",       (7.0, 150),   ["whoosh"], [],        "on",  {"ripple"}),
-    ("You hatch an agent from a tiny little egg.",    (12.2, 150),  ["crack"], ["pop"],    "on",  {"egg"}),
-    ("It claws its way through tasks, checks and balances.", (19.0, 300), ["whoosh"], [], "on",  {"claws"}),
-    ("From level one NPC, to AI demigod.",            (28.5, 300),  ["riser"], ["airhorn"], "on", {"demigod"}),
-    ("I built it on my ancient MacBook,",             (36.0, 150),  ["whoosh"], [],        "on",  {"ancient"}),
-    ("trying to make local AI improve itself.",       (42.0, 150),  [], [],                "on",  set()),
-    ("I was unsuccessful.",                           (53.0, 150),  ["scratch"], ["bruh"], "off", {"unsuccessful"}),
-    ("But the experiments built the harness.",        ("iso", 0),   ["boom"], [],          "on",  {"harness"}),
-    ("I also wrote a novel.",                         (89.0, 150),  ["ding"], [],          "on",  {"novel"}),
-    ("WAFT didn't write it. I did.",                  (100.5, 150), [], ["boom"],          "on",  {"did."}),
-    ("Did I just press a button and say, AI, generate me a book?", (125.0, 150), ["whoosh"], [], "on", {"button"}),
-    ("No. Absolutely not.",                           (126.5, 150), ["buzzer"], [],        "off", {"No."}),
-    ("I tracked every scene and every character in a spreadsheet.", (133.0, 150), ["whoosh"], [], "on", {"spreadsheet."}),
-    ("Then smashed them together in a Claude Code particle accelerator.", (237.0, 150), ["riser"], ["explosion"], "on",
-     {"particle", "accelerator."}),
-    ("There's no microwaves in my brain.",            (299.0, 150), ["glitch"], [],        "on",  {"microwaves"}),
-    ("None that I know of, anyway.",                  (303.5, 150), [], ["crickets"],      "off", set()),
-    ("Three years. Over ten million words.",          (322.0, 150), ["boom"], ["boom"],    "on",  {"years.", "million"}),
-    ("My book, Surviving the Singularity, is available now.", ("book", 0), ["chaching"], [], "on",
-     {"Surviving", "Singularity,"}),
-    ("Anyway.",                                       ("black", 0), [], ["foghorn"],       "off", {"Anyway."}),
-    ("See you in the next one.",                      ("iso", 12),  ["pop"], ["airhorn"],  "on",  set()),
-]
+# Short 2 (CT, 2026-11-28: "even snappier ... it doesn't have a whole lot of substance ... give them a
+# block to kick around"). Every number in a line is read from a run's own record, never typed in.
+FLAT = HERE / "runs" / "seed7" / "video.mp4"
+BLOCK = HERE / "runs" / "seed7" / "block" / "town.mp4"
+
+
+def build_beats() -> list:
+    """(line, (picture, start s, crop x), effects in, effects out, music, yellow words)."""
+    flat = json.loads((HERE / "runs" / "seed7" / "run.json").read_text())["measured"]
+    blk = json.loads((HERE / "runs" / "seed7" / "block" / "run.json").read_text())["summary"]
+    base = json.loads((HERE.parent / "self_improvement_baseline.json").read_text())
+    better = json.loads((HERE.parent / "self_improvement_improved.json").read_text())
+    passed0, passed1 = sum(x["passed"] for x in base), sum(x["passed"] for x in better)
+    q0, q1 = {x["quality"] for x in base}, {x["quality"] for x in better}
+    curious = [n for n in blk["by_npc"] if blk["curiosity"][n] > 0.6]       # WAFT lets only these explore
+    by_curious = sum(blk["by_npc"][n] for n in curious)
+    say = lambda n: NUMBER_WORDS.get(n, str(n))
+    beats = [
+        ("This is WAFT.", ("intro", 1.0, 150), ["boom"], [], "on", {"WAFT"}),
+        ("It hatches AI agents from an egg,", ("intro", 12.6, 150), ["crack"], ["pop"], "on", {"egg,"}),
+        ("and levels them up to AI demigod.", ("intro", 30.0, 300), ["riser"], ["airhorn"], "on", {"demigod."}),
+        ("I built it on an ancient MacBook.", ("intro", 37.0, 150), ["whoosh"], [], "on", {"ancient"}),
+        (f"Tests passed went from {say(passed0)} to {say(passed1)}.", ("intro", 53.0, -1), ["ding"], [], "on",
+         {say(passed1) + "."}),
+    ]
+    if q0 == q1:
+        beats.append(("Quality didn't move. At all.", ("intro", 53.0, -1), ["scratch"], ["bruh"], "off",
+                      {"move.", "all."}))
+    beats += [
+        ("So now I test it in public.", ("block", 6.0, 301), ["boom"], [], "on", {"public."}),
+        (f"I asked it for {say(flat['asked'])} NPCs.", ("flat", 1.0, -1), ["whoosh"], [], "on", {say(flat["asked"])}),
+        (f"It gave me {say(flat['got'])}.", ("flat", 4.0, -1), [], ["boom"], "off", {say(flat["got"]) + "."}),
+        (f"They tried to talk {flat['tried_to_talk']} times.", ("flat", 30.0, -1), ["whoosh"], [], "on",
+         {str(flat["tried_to_talk"])}),
+        (f"{say(flat['conversations']).capitalize()} conversations.", ("flat", 33.0, -1), [], ["crickets"], "off",
+         {say(flat["conversations"]).capitalize()}),
+        ("So I gave them a block.", ("block", 1.0, 301), ["pop"], [], "on", {"block."}),
+        (f"{blk['kicks']} kicks.", ("block", 20.0, 301), ["boom"], ["airhorn"], "on", {str(blk["kicks"])}),
+    ]
+    if len(curious) >= 2:
+        beats.append((f"{curious[0]} and {curious[1]}, the curious ones, did {by_curious}.", ("block", 30.0, 301),
+                      ["whoosh"], ["ding"], "on", {curious[0], "curious", str(by_curious) + "."}))
+    beats += [
+        ("I also wrote a novel. WAFT didn't.", ("intro", 100.5, 150), ["whoosh"], ["boom"], "on",
+         {"novel.", "didn't."}),
+        ("Surviving the Singularity. Available now.", ("book", 0, 0), ["chaching"], [], "on",
+         {"Surviving", "Singularity."}),
+        ("Anyway.", ("black", 0, 0), [], ["foghorn"], "off", {"Anyway."}),
+    ]
+    return beats
+
+
+NUMBER_WORDS = {0: "zero", 1: "one", 2: "two", 3: "three", 4: "four", 5: "five", 6: "six", 7: "seven",
+                8: "eight", 9: "nine", 10: "ten"}
 
 
 # ---------------------------------------------------------------- sound
@@ -337,14 +363,14 @@ def main():
 
     # lay out the timeline: each beat lasts as long as its line, plus a little air
     plan, at = [], 0.0
-    for k, (line, src, fx_in, fx_out, music, yellow) in enumerate(BEATS):
+    for k, (line, src, fx_in, fx_out, music, yellow) in enumerate(build_beats()):
         vo = speak(kokoro, line)
         if k == 0:
             vo = np.concatenate([speak(kokoro, "This is")[: int(0.45 * SR)],
                                  stutter(speak(kokoro, "WAFT."), 0.12, 3)])
-        tail = 0.55 if fx_out else 0.18
+        tail = 0.32 if fx_out else 0.04
         if line == "Anyway.":
-            tail = 1.0
+            tail = 1.2
         dur = len(vo) / SR + tail
         plan.append(dict(line=line, src=src, fx_in=fx_in, fx_out=fx_out, music=music, yellow=yellow,
                          start=at, dur=dur, vo=vo))
@@ -396,11 +422,7 @@ def main():
                            "-crf", "21", str(raw)], stdin=subprocess.PIPE)
     # the isometric episode's town footage only (it starts after 26.8 s of intro and runs 30 s),
     # cut to its own file so the loop never reaches the episode's cards
-    town = OUT / "town.mp4"
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", "27.0", "-t", "29.5", "-i", str(ISO),
-                    "-an", "-c:v", "libx264", "-crf", "16", str(town)], check=True)
-    town_start = 0.0
-    bottom = frames_from(town, 0.0, n_total, "crop=700:560:290:120", (W, H - BOT_Y), loop=True)
+    bottom = frames_from(BLOCK, 0.0, n_total, "crop=700:560:290:120", (W, H - BOT_Y), loop=True)
     hit_frames = {}
     for t, s in hits:
         f0 = int(t * FPS)
@@ -412,12 +434,13 @@ def main():
         n = int(round((b["start"] + b["dur"]) * FPS)) - int(round(b["start"] * FPS))
         f_start = int(round(b["start"] * FPS))
         src = b["src"]
-        if src[0] == "iso":
-            top = frames_from(town, src[1], n, "crop=820:656:230:40", (W, TOP_H), loop=True)
-        elif src[0] in ("book", "black"):
+        videos = {"intro": INTRO, "flat": FLAT, "block": BLOCK}
+        if src[0] in ("book", "black"):
             top = None
         else:
-            top = frames_from(INTRO, src[0], n, f"crop=979:624:{src[1]}:0", (W, TOP_H))
+            view = (f"crop=1280:640:0:0,scale={W}:-2:flags=neighbor,pad={W}:{TOP_H}:0:(oh-ih)/2:color=0x0c0a10"
+                    if src[2] < 0 else f"crop=979:624:{src[2]}:0")      # crop x < 0: fit the whole frame
+            top = frames_from(videos[src[0]], src[1], n, view, (W, TOP_H), loop=True)
         chunks = caption_chunks(b["line"], max(1, int(len(b["vo"]) / SR * FPS)))
         frozen = None
         for i in range(n):
@@ -429,7 +452,7 @@ def main():
                 panel = Image.new("RGB", (W, TOP_H), (0, 0, 0))
             else:
                 panel = next(top)
-            if b["line"] == "I was unsuccessful.":           # freeze and drain the colour on the scratch
+            if b["line"].startswith("Quality didn't"):           # freeze and drain the colour on the scratch
                 frozen = frozen or panel.convert("L").convert("RGB")
                 panel = frozen
             hit = hit_frames.get(fi, 0)
@@ -451,7 +474,7 @@ def main():
                 d.text((W / 2, TOP_H / 2), "ANYWAY.", font=font(170), fill=WHITE, anchor="mm",
                        stroke_width=14, stroke_fill=INK)
             ff.stdin.write(canvas.tobytes())
-            if b["line"].startswith("From level one") and i == n - 10:
+            if b["line"].endswith("kicks.") and i == n - 6:
                 cover = canvas.copy()
     ff.stdin.close()
     if ff.wait() != 0:
@@ -463,7 +486,6 @@ def main():
                     "-ar", "48000", "-shortest", "-movflags", "+faststart", str(short)], check=True)
     raw.unlink()
     wav.unlink()
-    town.unlink()
     if cover is not None:
         cover.save(OUT / "cover.png")
     print(f"done: {short}")
