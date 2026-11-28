@@ -282,8 +282,11 @@ def caption_chunks(text: str, n_frames: int) -> list[tuple[int, str]]:
 def draw_caption(img: Image.Image, text: str, age: int, yellow: set[str]):
     d = ImageDraw.Draw(img)
     scale = 1.0 + 0.25 * max(0, 1 - age / 4)                 # pop in
-    f = font(int(118 * scale))
     words = text.upper().split()
+    size = 118
+    while size > 60 and d.textlength(" ".join(words), font=font(size)) > W - 90:
+        size -= 4                                          # shrink to fit the width
+    f = font(int(size * scale))
     widths = [d.textlength(w_ + " ", font=f) for w_ in words]
     x = W / 2 - sum(widths) / 2
     y = BAND_Y + 100
@@ -391,8 +394,13 @@ def main():
     ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24",
                            "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-pix_fmt", "yuv420p",
                            "-crf", "21", str(raw)], stdin=subprocess.PIPE)
-    town_start = 28.0                                     # where the isometric episode's town begins
-    bottom = frames_from(ISO, town_start, n_total, "crop=700:560:290:120", (W, H - BOT_Y), loop=True)
+    # the isometric episode's town footage only (it starts after 26.8 s of intro and runs 30 s),
+    # cut to its own file so the loop never reaches the episode's cards
+    town = OUT / "town.mp4"
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", "27.0", "-t", "29.5", "-i", str(ISO),
+                    "-an", "-c:v", "libx264", "-crf", "16", str(town)], check=True)
+    town_start = 0.0
+    bottom = frames_from(town, 0.0, n_total, "crop=700:560:290:120", (W, H - BOT_Y), loop=True)
     hit_frames = {}
     for t, s in hits:
         f0 = int(t * FPS)
@@ -405,7 +413,7 @@ def main():
         f_start = int(round(b["start"] * FPS))
         src = b["src"]
         if src[0] == "iso":
-            top = frames_from(ISO, town_start + src[1], n, "crop=820:656:230:40", (W, TOP_H))
+            top = frames_from(town, src[1], n, "crop=820:656:230:40", (W, TOP_H), loop=True)
         elif src[0] in ("book", "black"):
             top = None
         else:
@@ -455,6 +463,7 @@ def main():
                     "-ar", "48000", "-shortest", "-movflags", "+faststart", str(short)], check=True)
     raw.unlink()
     wav.unlink()
+    town.unlink()
     if cover is not None:
         cover.save(OUT / "cover.png")
     print(f"done: {short}")
