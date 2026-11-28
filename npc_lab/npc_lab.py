@@ -4,6 +4,10 @@ NPC Lab: one file that makes WAFT run a town of NPCs, then turns what the
 harness actually did into a PDF you can read and a video you can watch.
 
     python npc_lab/npc_lab.py --seed 7 --npcs 8 --ticks 240
+    python npc_lab/npc_lab.py --seed 7 --iso      # the same run, isometric, Pixel Lab sprites
+
+Pixel Lab: set PIXELLAB_API_KEY. NPCs and tiles are cached in npc_lab/pixellab/, so they are
+paid for once.
 
 Out, in npc_lab/runs/seed<seed>/:
     run.json     every position, conversation and finding, as recorded
@@ -35,6 +39,12 @@ import re
 import subprocess
 import sys
 import tempfile
+import time
+import urllib.error
+import urllib.request
+import os
+import math
+import zipfile
 import warnings
 from collections import Counter
 from pathlib import Path
@@ -417,7 +427,9 @@ def data_uri(img: Image.Image) -> str:
     return "data:image/png;base64," + base64.b64encode(buf.getvalue()).decode()
 
 
-def write_pdf(run: dict, m: dict, sprites: dict, credits: dict, stills: list[Path], out: Path) -> str:
+def write_pdf(run: dict, m: dict, sprites: dict, credits: dict, stills: list[Path], out: Path,
+              extra_html: str = "", title: str = "", rerun: str = "") -> str:
+    title = title or f"NPC Lab, seed {run['seed']}"
     cast_rows = "".join(
         f"<tr><td><img class='spr' src='{data_uri(sprites[c['id']]['down'][0].resize((56, 72), Image.NEAREST))}'></td>"
         f"<td><b>{c['name']}</b><br><code>{c['genome'][:12]}</code></td>"
@@ -441,10 +453,11 @@ def write_pdf(run: dict, m: dict, sprites: dict, credits: dict, stills: list[Pat
  .big li {{ font-size: 13pt; font-weight: bold; margin-bottom: 5pt; }} .spr {{ image-rendering: pixelated; width: 42pt; }}
  .still {{ width: 100%; margin-top: 8pt; }} code {{ font-size: 8.5pt; }} .meta {{ color: #555; }}
 </style>
-<h1>NPC Lab, seed {run['seed']}</h1>
+<h1>{title}</h1>
 <p class="meta">WAFT commit {run['waft_commit']} · {len(run['cast'])} NPCs · {run['ticks']} ticks · made by npc_lab/npc_lab.py</p>
 <h2>What happened</h2>
 <ul class="big">{''.join(f'<li>{line}</li>' for line in m['headlines'])}</ul>
+{extra_html}
 <h2>What was run</h2>
 <p>WAFT's own town simulation (<code>waft.ai_town</code>: TownWorld and TownAgent). This script chose the names and the
 seed, called <code>world.tick()</code> {run['ticks']} times, and wrote down every position and every conversation.
@@ -478,16 +491,429 @@ One step's result, checked in this run, has the keys <code>{', '.join(run['probe
 <h2>How this file was made</h2><p>{pdf_note}</p>
 <h2>Credits</h2>
 <p>Landscape: photo by {credits['author']} on Unsplash, {credits['page']} (pixelated and darkened here).</p>
-<p>Run it again: <code>python npc_lab/npc_lab.py --seed {run['seed']} --npcs {len(run['cast'])} --ticks {run['ticks']}</code></p>
+<p>Run it again: <code>python npc_lab/npc_lab.py --seed {run['seed']} --npcs {len(run['cast'])} --ticks {run['ticks']}{rerun}</code></p>
 """
     target = out / "report.pdf"
     if pdf["ok"]:
         from waft.document_builder import DocumentBuilder
-        DocumentBuilder.lab_notes(title=f"NPC Lab, seed {run['seed']}", content=html).save(target)
+        DocumentBuilder.lab_notes(title=title, content=html).save(target)
         return "waft.DocumentBuilder"
     from weasyprint import HTML
     HTML(string=html).write_pdf(str(target))
     return "weasyprint"
+
+
+# ---------------------------------------------------------------- 7. isometric, with Pixel Lab
+
+PL_API = "https://api.pixellab.ai/v2"
+DIRS8 = ["south", "south-east", "east", "north-east", "north", "north-west", "west", "south-west"]
+HAIR_NAMES = ["black", "dark brown", "light brown", "blonde", "red", "grey", "white", "navy blue"]
+SKIN_NAMES = ["very light", "light", "tan", "olive", "brown", "dark brown"]
+TILES = {"grass": "soft green meadow grass on top of dark soil",
+         "path": "worn grey cobblestone path"}
+GRID = 12                 # the town's 100 x 100 becomes 12 x 12 tiles
+TW, TH = 32, 16           # one tile's top face, in canvas pixels
+
+
+def pl(method: str, path: str, body: dict | None = None, raw: bool = False):
+    """Call Pixel Lab. On CT's machine set PIXELLAB_API_KEY; in the cloud the proxy adds the key."""
+    key = os.environ.get("PIXELLAB_API_KEY", "proxy-injected")
+    data = json.dumps(body).encode() if body is not None else None
+    for _ in range(80):
+        req = urllib.request.Request(PL_API + path, data=data, method=method, headers={
+            "Authorization": f"Bearer {key}", "Content-Type": "application/json"})
+        try:
+            with urllib.request.urlopen(req, timeout=180) as r:
+                payload = r.read()
+                return payload if raw else json.loads(payload)
+        except urllib.error.HTTPError as exc:
+            msg = exc.read().decode(errors="replace")
+            if exc.code == 429 or "concurrent" in msg.lower():
+                time.sleep(15)            # the plan allows 8 jobs at once; wait for a slot
+                continue
+            raise RuntimeError(f"Pixel Lab {method} {path}: {exc.code} {msg[:400]}")
+    raise RuntimeError(f"Pixel Lab stayed busy: {method} {path}")
+
+
+def pl_wait(job_ids: list[str]) -> list[dict]:
+    done = {}
+    while len(done) < len(job_ids):
+        for j in job_ids:
+            if j in done:
+                continue
+            job = pl("GET", f"/background-jobs/{j}")
+            if job["status"] == "failed":
+                raise RuntimeError(f"Pixel Lab job {j} failed: {json.dumps(job)[:400]}")
+            if job["status"] == "completed":
+                done[j] = job
+        if len(done) < len(job_ids):
+            time.sleep(8)
+    return [done[j] for j in job_ids]
+
+
+def generations_left() -> float:
+    return pl("GET", "/balance")["subscription"]["generations"]
+
+
+def hue_name(h: float) -> str:
+    for edge, name in [(0.04, "red"), (0.10, "orange"), (0.17, "yellow"), (0.25, "lime green"), (0.42, "green"),
+                       (0.50, "teal"), (0.57, "sky blue"), (0.68, "blue"), (0.77, "purple"), (0.88, "magenta"),
+                       (0.96, "pink"), (1.01, "red")]:
+        if h < edge:
+            return name
+    return "red"
+
+
+def describe(member: dict) -> str:
+    """The Pixel Lab prompt, read off the same genome bytes the code sprites use."""
+    g = bytes.fromhex(member["genome"])
+    return (f"a villager with {SKIN_NAMES[g[0] % 6]} skin, {HAIR_NAMES[g[1] % 8]} hair, "
+            f"a {hue_name(g[2] / 255)} shirt and dark {hue_name(g[4] / 255)} trousers")
+
+
+def pixellab_cast(cast: list[dict]) -> dict:
+    """Get each NPC from Pixel Lab: 8 isometric rotations plus a walk in 8 directions.
+    Cached by genome in npc_lab/pixellab/, so a re-run spends nothing."""
+    root = HERE / "pixellab"
+    todo = [c for c in cast if not (root / c["genome"][:12] / "meta.json").exists()]
+    log = {"started": time.time(), "generations_before": None, "generations_after": None, "new": len(todo)}
+    if todo:
+        log["generations_before"] = generations_left()
+        made = {}
+        for c in todo:                                   # 1 generation each
+            r = pl("POST", "/create-character-with-8-directions", {
+                "description": describe(c), "image_size": {"width": 48, "height": 48},
+                "view": "low top-down", "isometric": True, "seed": int(c["genome"][:7], 16)})
+            made[c["id"]] = r
+            print(f"      {c['name']}: drawing ({describe(c)})")
+        pl_wait([r["background_job_id"] for r in made.values()])
+        walks = []
+        for c in todo:                                   # 8 generations each, one per direction
+            r = pl("POST", "/characters/animations", {
+                "character_id": made[c["id"]]["character_id"], "mode": "template",
+                "template_animation_id": "walking", "animation_name": "walking", "isometric": True})
+            walks += r["background_job_ids"]
+            print(f"      {c['name']}: walking")
+        pl_wait(walks)
+        for c in todo:
+            folder = root / c["genome"][:12]
+            folder.mkdir(parents=True, exist_ok=True)
+            blob = pl("GET", f"/characters/{made[c['id']]['character_id']}/zip", raw=True)
+            zipfile.ZipFile(io.BytesIO(blob)).extractall(folder)
+            (folder / "meta.json").write_text(json.dumps({
+                "name": c["name"], "prompt": describe(c), "character_id": made[c["id"]]["character_id"],
+                "fetched": time.strftime("%Y-%m-%d")}, indent=1))
+        log["generations_after"] = generations_left()
+    log["seconds"] = round(time.time() - log["started"])
+    sprites = {}
+    for c in cast:
+        folder = root / c["genome"][:12]
+        meta = json.loads((folder / "metadata.json").read_text())["states"][0]["frames"]
+        load = lambda rel: Image.open(folder / rel).convert("RGBA")
+        sprites[c["id"]] = {"rot": {d: load(meta["rotations"][d]) for d in DIRS8},
+                            "walk": {d: [load(f) for f in meta["animations"]["walking"][d]] for d in DIRS8},
+                            "meta": json.loads((folder / "meta.json").read_text())}
+    return {"sprites": sprites, "log": log}
+
+
+def pixellab_tiles() -> dict:
+    root = HERE / "pixellab" / "tiles"
+    root.mkdir(parents=True, exist_ok=True)
+    spent = 0
+    for name, prompt in TILES.items():
+        f = root / f"{name}.png"
+        if f.exists():
+            continue
+        before = generations_left()
+        r = pl("POST", "/create-isometric-tile", {
+            "description": prompt, "image_size": {"width": 32, "height": 32},
+            "isometric_tile_size": 32, "isometric_tile_shape": "thin tile", "seed": 7})
+        job_id = r.get("background_job_id") or r.get("job_id")
+        tile_id = r.get("tile_id") or r.get("id")
+        job = pl_wait([job_id])[0] if job_id else {}
+        found = re.search(r'"base64":\s*"(?:data:image/png;base64,)?([A-Za-z0-9+/=]{200,})"', json.dumps(job))
+        if not found and tile_id:
+            found = re.search(r'"base64":\s*"(?:data:image/png;base64,)?([A-Za-z0-9+/=]{200,})"',
+                              json.dumps(pl("GET", f"/isometric-tiles/{tile_id}")))
+        if not found:
+            raise RuntimeError(f"no tile image in Pixel Lab's answer: {json.dumps(r)[:300]}")
+        f.write_bytes(base64.b64decode(found.group(1)))
+        spent += before - generations_left()
+    return {n: Image.open(root / f"{n}.png").convert("RGBA") for n in TILES} | {"_spent": spent}
+
+
+def iso_xy(u: float, v: float, theta: float, squash: float) -> tuple[float, float]:
+    """Town grid (u, v, 0..GRID) to canvas offset from the centre. theta 0 and squash 1 is a flat map
+    seen from above; theta 45 degrees and squash 0.5 is isometric."""
+    s = TW / math.sqrt(2)
+    u, v = u - GRID / 2, v - GRID / 2
+    return ((u * math.cos(theta) - v * math.sin(theta)) * s,
+            (u * math.sin(theta) + v * math.cos(theta)) * s * squash)
+
+
+def facing8(du: float, dv: float) -> str:
+    sx, sy = du - dv, (du + dv) * 0.5             # how a step looks on screen once isometric
+    a = math.degrees(math.atan2(sy, sx)) % 360
+    return ["east", "south-east", "south", "south-west", "west", "north-west", "north", "north-east"][
+        int((a + 22.5) // 45) % 8]
+
+
+def ease(t: float) -> float:
+    t = max(0.0, min(1.0, t))
+    return t * t * (3 - 2 * t)
+
+
+def back_out(t: float) -> float:
+    t = max(0.0, min(1.0, t))
+    c = 1.70158
+    return 1 + (c + 1) * (t - 1) ** 3 + c * (t - 1) ** 2
+
+
+def feet(img: Image.Image) -> tuple[int, int]:
+    box = img.getbbox()
+    return ((box[0] + box[2]) // 2, box[3]) if box else (img.width // 2, img.height)
+
+
+def render_iso(run: dict, m: dict, world: Image.Image, flat_sprites: dict, pls: dict, tiles: dict,
+               out: Path, flat_video: Path) -> tuple[list[Path], dict]:
+    cast, frames = run["cast"], run["frames"]
+    sprites, log = pls["sprites"], pls["log"]
+    sky = world.copy()
+    ImageDraw.Draw(sky).rectangle([0, 0, LW, LH], fill=None)
+    ox, oy = LW // 2, LH // 2 + 4
+    body = out / "iso_body.mp4"
+    ff = subprocess.Popen(
+        ["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}",
+         "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "20", str(body)],
+        stdin=subprocess.PIPE)
+    put = lambda img: ff.stdin.write(img.convert("RGB").tobytes())
+    hold = lambda img, seconds: [put(img) for _ in range(int(seconds * FPS))]
+    f_name, f_hud, f_lab = font(22), font(34), font(52)
+    gm = (tiles["grass"].resize((1, 1)).getpixel((0, 0)), tiles["path"].resize((1, 1)).getpixel((0, 0)))
+    path_cells = {(i, j) for i in range(GRID) for j in range(GRID) if i == GRID // 2 or j == GRID // 2 - 1}
+    tile_top = tiles["grass"].getbbox()[1]
+
+    def ground(canvas, theta, squash, built=None):
+        d = ImageDraw.Draw(canvas)
+        for i in range(GRID):
+            for j in range(GRID):
+                if built is not None and built.get((i, j)) is not None:
+                    continue
+                pts = [iso_xy(a, b, theta, squash) for a, b in ((i, j), (i + 1, j), (i + 1, j + 1), (i, j + 1))]
+                col = gm[1] if (i, j) in path_cells else gm[0]
+                shade = 0.92 if (i + j) % 2 else 1.0
+                d.polygon([(ox + x, oy + y) for x, y in pts], fill=tuple(int(c * shade) for c in col[:3]),
+                          outline=tuple(int(c * 0.7) for c in col[:3]))
+        if built:
+            for (i, j), drop in sorted(built.items(), key=lambda kv: kv[0][0] + kv[0][1]):
+                if drop is None:
+                    continue
+                x, y = iso_xy(i, j, math.pi / 4, 0.5)
+                tile = tiles["path"] if (i, j) in path_cells else tiles["grass"]
+                canvas.paste(tile, (int(ox + x - TW / 2), int(oy + y - tile_top - drop)), tile)
+
+    def npc_layer(canvas, tick_pos, theta, squash, swap=None, step_i=0, facing=None, moving=None):
+        d = ImageDraw.Draw(canvas)
+        labels = []
+        for c in sorted(cast, key=lambda c: tick_pos[c["id"]][0] + tick_pos[c["id"]][1]):
+            u, v = tick_pos[c["id"]][0] * GRID / 100, tick_pos[c["id"]][1] * GRID / 100
+            x, y = iso_xy(u, v, theta, squash)
+            fx, fy = int(ox + x), int(oy + y)
+            k = 1.0 if swap is None else swap.get(c["id"], 1.0)   # >0 old sprite shrinking, <0 new one growing
+            if k > 0 and swap is not None or (swap is None and facing is None):
+                spr = flat_sprites[c["id"]]["down"][0]
+                size = max(1, int(28 * (k if swap is not None else 1)))
+                spr = spr.resize((max(1, size * 14 // 18), size), Image.NEAREST)
+                canvas.paste(spr, (fx - spr.width // 2, fy - spr.height), spr)
+                labels.append((fx, fy - spr.height - 3, c))
+            else:
+                g = -k if swap is not None else 1.0
+                d_ = facing[c["id"]] if facing else "south"
+                if moving and moving.get(c["id"]):
+                    frames_ = sprites[c["id"]]["walk"][d_]
+                    spr = frames_[(step_i // 3) % len(frames_)]
+                else:
+                    spr = sprites[c["id"]]["rot"][d_]
+                if g != 1.0:
+                    spr = spr.resize((max(1, int(spr.width * g)), max(1, int(spr.height * g))), Image.NEAREST)
+                ax, ay = feet(spr)
+                d.ellipse([fx - 9, fy - 3, fx + 9, fy + 3], fill=(14, 12, 20))
+                canvas.paste(spr, (fx - ax, fy - ay), spr)
+                box = spr.getbbox() or (0, 0, 0, 0)
+                labels.append((fx, fy - ay + box[1] - 3, c))
+        return labels
+
+    def finish(canvas, labels, hud_tick=None, label=None, talking=None):
+        big = canvas.resize((W, H), Image.NEAREST)
+        d = ImageDraw.Draw(big)
+        for lx, ly, c in labels:
+            outlined(d, (lx * 2, ly * 2), c["name"], f_name,
+                     fill=tuple(min(255, v + 70) for v in c["colors"]["shirt"]), anchor="mb")
+        if hud_tick is not None:
+            outlined(d, (28, 22), f"TICK {hud_tick} / {run['ticks']}", f_hud)
+            outlined(d, (W - 28, 22), f"talking: {talking} pair{'s' if talking != 1 else ''}", f_hud, anchor="ra")
+        if label:
+            d.rectangle([0, H - 96, W, H], fill=(12, 10, 18))
+            outlined(d, (W / 2, H - 48), label, f_lab, fill=(255, 214, 110), anchor="mm")
+        return big
+
+    spent = (log["generations_before"] - log["generations_after"]) if log["generations_before"] else None
+    used = f"{spent:g} Pixel Lab generations" if spent is not None else "Pixel Lab, from the cache"
+    hold(card(world, "Now make it isometric."), 2.5)
+    hold(card(world, "Pixel Lab drew all 8. Every direction.",
+              f"{used}, {log['seconds'] // 60} min {log['seconds'] % 60} s" if spent is not None else used), 3)
+
+    # turntable: each NPC turns through its 8 directions, then walks a lap
+    for i in range(int(5 * FPS)):
+        img = world.resize((W, H), Image.NEAREST).point(lambda v: v * 0.28).convert("RGBA")
+        d = ImageDraw.Draw(img)
+        for k, c in enumerate(cast):
+            dirn = DIRS8[(i // 4 + k) % 8]
+            spr = sprites[c["id"]]["rot"][dirn] if i < 2.5 * FPS else \
+                sprites[c["id"]]["walk"][dirn][(i // 3) % len(sprites[c["id"]]["walk"][dirn])]
+            spr = spr.resize((spr.width * 2, spr.height * 2), Image.NEAREST)
+            cx = int(W * (k + 0.5) / len(cast))
+            ax, ay = feet(spr)
+            img.paste(spr, (cx - ax, 430 - ay), spr)
+            outlined(d, (cx, 470), c["name"], font(26), fill=tuple(min(255, v + 70) for v in c["colors"]["shirt"]), anchor="ma")
+        outlined(d, (W / 2, 90), "8 NPCs x 8 directions" if i < 2.5 * FPS else "plus a walk, 6 frames each way",
+                 font(56), anchor="ma")
+        put(img)
+
+    start = {c["id"]: frames[0][c["id"]] for c in cast}
+    beats = [("WAFT's town is a flat 100 x 100 square.", 2.5, 0, 0),
+             ("Turn it 45 degrees.", 2.0, 1, 0),
+             ("Squash it to half height.", 2.0, 1, 1)]
+    for label, secs, rot, sq in beats:
+        n = int(secs * FPS)
+        for i in range(n):
+            t = ease(i / (n - 1)) if (rot and not sq and label.startswith("Turn")) or (sq and label.startswith("Squash")) else 1
+            theta = (math.pi / 4) * (t if label.startswith("Turn") else (1 if rot else 0))
+            squash = 1 - 0.5 * (t if label.startswith("Squash") else 0)
+            canvas = world.copy().convert("RGBA")
+            ground(canvas, theta, squash)
+            labels = npc_layer(canvas, start, theta, squash)
+            put(finish(canvas, labels, label=label))
+
+    order = sorted(((i, j) for i in range(GRID) for j in range(GRID)), key=lambda c: c[0] + c[1])
+    n = int(2.5 * FPS)
+    for f in range(n):
+        built = {}
+        for i, j in order:
+            t0 = (i + j) / (2 * GRID) * 0.7
+            p = (f / (n - 1) - t0) / 0.3
+            if p > 0:
+                built[(i, j)] = int((1 - back_out(p)) * 40)
+        canvas = world.copy().convert("RGBA")
+        ground(canvas, math.pi / 4, 0.5, built)
+        put(finish(canvas, npc_layer(canvas, start, math.pi / 4, 0.5), label="Pixel Lab tiles."))
+    full = {(i, j): 0 for i in range(GRID) for j in range(GRID)}
+
+    n = int(1.5 * FPS)
+    for f in range(n):
+        p = f / (n - 1)
+        swap = {}
+        for k, c in enumerate(cast):
+            q = (p - k * 0.06) / 0.4
+            swap[c["id"]] = 1 - q * 2 if q < 0.5 else -back_out((q - 0.5) * 2) if q < 1 else -1.0
+            if q <= 0:
+                swap[c["id"]] = 1.0
+        canvas = world.copy().convert("RGBA")
+        ground(canvas, math.pi / 4, 0.5, full)
+        put(finish(canvas, npc_layer(canvas, start, math.pi / 4, 0.5, swap=swap, facing={c["id"]: "south" for c in cast}),
+                   label="Pixel Lab NPCs."))
+    base = world.copy().convert("RGBA")
+    ground(base, math.pi / 4, 0.5, full)
+    still = base.copy()
+    hold(finish(still, npc_layer(still, start, math.pi / 4, 0.5, facing={c["id"]: "south" for c in cast}),
+                label="That's isometric."), 1.8)
+
+    # the same recording, played back isometric
+    facing = {c["id"]: "south" for c in cast}
+    per_tick, stills = 3, []
+    total = (len(frames) - 1) * per_tick
+    for i in range(total):
+        tick, sub = divmod(i, per_tick)
+        a, b, t = frames[tick], frames[tick + 1], sub / per_tick
+        pos, moving = {}, {}
+        for c in cast:
+            (ax, ay, _), (bx, by, conv) = a[c["id"]], b[c["id"]]
+            pos[c["id"]] = (ax + (bx - ax) * t, ay + (by - ay) * t)
+            moving[c["id"]] = abs(bx - ax) + abs(by - ay) > 0.01
+            if moving[c["id"]]:
+                facing[c["id"]] = facing8(bx - ax, by - ay)
+        canvas = base.copy()
+        labels = npc_layer(canvas, pos, math.pi / 4, 0.5, step_i=i, facing=facing, moving=moving)
+        talking = sum(1 for c in cast if b[c["id"]][2]) // 2
+        big = finish(canvas, labels, hud_tick=tick + 1, talking=talking)
+        put(big)
+        if i in (total // 4, total // 2, 3 * total // 4):
+            stills.append(out / f"iso_still_{len(stills) + 1}.png")
+            big.save(stills[-1])
+        if i == total // 2:
+            cover = big.copy()
+
+    same = (f"Same seed. Still {m['conversations']} conversations." if m["conversations"] == 0
+            else f"Same seed. {m['conversations']} conversations.")
+    hold(card(world, same), 3)
+    hold(card(world, "Better looking, though."), 2.5)
+    hold(card(world, "The PDF has the whole log.", "report.pdf"), 2.5)
+    ff.stdin.close()
+    if ff.wait() != 0:
+        raise SystemExit("ffmpeg failed")
+
+    # open on 4 seconds of last episode's real footage, labelled, then this body
+    video = out / "video.mp4"
+    intro = []
+    if flat_video.exists():
+        intro = ["-ss", "11", "-t", "4", "-i", str(flat_video)]
+        filt = ("[0:v]drawbox=y=ih-96:w=iw:h=96:color=0x0c0a12:t=fill,"
+                f"drawtext=fontfile={FONT}:text='LAST TIME':fontcolor=0xffd66e:fontsize=52:"
+                "x=(w-tw)/2:y=h-48-th/2:borderw=4:bordercolor=0x0c0a12,setsar=1[a];"
+                "[1:v]setsar=1[b];[a][b]concat=n=2:v=1[v]")
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", *intro, "-i", str(body), "-filter_complex", filt,
+                        "-map", "[v]", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "20",
+                        "-movflags", "+faststart", str(video)], check=True)
+        body.unlink()
+    else:
+        body.rename(video)
+
+    d = ImageDraw.Draw(cover)
+    d.rectangle([0, H - 190, W, H], fill=(12, 10, 18))
+    outlined(d, (W / 2, H - 95), "I MADE IT ISOMETRIC", font(72), fill=(255, 214, 110), anchor="mm")
+    cover.save(out / "cover.png")
+    return stills, {"generations": spent, "seconds": log["seconds"], "tiles_generations": tiles["_spent"]}
+
+
+def iso_pdf_section(run: dict, pls: dict, spend: dict) -> str:
+    rows = "".join(
+        f"<tr><td><img class='spr' src='{data_uri(pls['sprites'][c['id']]['rot']['south'])}'></td>"
+        f"<td><b>{c['name']}</b></td><td>{pls['sprites'][c['id']]['meta']['prompt']}</td>"
+        f"<td><code>{pls['sprites'][c['id']]['meta']['character_id'][:8]}</code></td></tr>" for c in run["cast"])
+    sheet = Image.new("RGBA", (68 * 8, 68 * len(run["cast"])), (235, 235, 230, 255))
+    for r, c in enumerate(run["cast"]):
+        for k, dname in enumerate(DIRS8):
+            spr = pls["sprites"][c["id"]]["rot"][dname]
+            sheet.paste(spr, (68 * k, 68 * r), spr)
+    g = spend["generations"]
+    return f"""
+<h2>This episode: going isometric</h2>
+<p>The simulation is the same recording as before: WAFT's town, seed {run['seed']}, {run['ticks']} ticks. Only the
+picture changed. Each NPC's look was turned into a text prompt read off its genome (skin, hair, shirt and trouser
+colours), and Pixel Lab drew it isometric in 8 directions, then drew a walk for each direction (6 frames).</p>
+<p>The ground is a {GRID} x {GRID} grid of two Pixel Lab isometric tiles. The projection is the textbook one: turn the
+flat map 45 degrees, then squash it to half height. The video shows those two steps happening.</p>
+<table>
+<tr><td>Pixel Lab generations spent on NPCs this run</td><td>{g if g is not None else '0 (all from the cache)'}</td></tr>
+<tr><td>Pixel Lab generations spent on tiles this run</td><td>{spend['tiles_generations']}</td></tr>
+<tr><td>Time waiting on Pixel Lab</td><td>{spend['seconds'] // 60} min {spend['seconds'] % 60} s</td></tr>
+<tr><td>Pixel Lab settings</td><td>create-character-with-8-directions, 48 x 48, low top-down, isometric; walk from the
+"walking" template, isometric. Tiles: create-isometric-tile, 32 px, thin tile, seed 7</td></tr>
+</table>
+<table><tr><th></th><th>NPC</th><th>Prompt sent to Pixel Lab</th><th>Pixel Lab id</th></tr>{rows}</table>
+<p>All 8 directions, south first, clockwise:</p>
+<img style="width:100%; image-rendering: pixelated" src="{data_uri(sheet)}">
+"""
 
 
 # ---------------------------------------------------------------- main
@@ -497,9 +923,12 @@ def main():
     ap.add_argument("--seed", type=int, default=7)
     ap.add_argument("--npcs", type=int, default=8)
     ap.add_argument("--ticks", type=int, default=240)
+    ap.add_argument("--iso", action="store_true", help="the isometric episode, with Pixel Lab sprites and tiles")
     args = ap.parse_args()
     out = HERE / "runs" / f"seed{args.seed}"
     out.mkdir(parents=True, exist_ok=True)
+    if args.iso:
+        return main_iso(args, out)
 
     print("1/5 running WAFT's town")
     run = run_harness(args.seed, args.npcs, args.ticks)
@@ -516,6 +945,29 @@ def main():
     made_by = write_pdf(run, m, sprites, credits, stills, out)
     (out / "run.json").write_text(json.dumps({**run, "measured": m, "pdf_made_by": made_by}, indent=1, default=str))
     print(f"done: {out}/video.mp4  {out}/report.pdf  {out}/cover.png  {out}/run.json")
+
+
+def main_iso(args, flat_out: Path):
+    out = flat_out / "iso"
+    out.mkdir(parents=True, exist_ok=True)
+    print("1/6 running WAFT's town")
+    run = run_harness(args.seed, args.npcs, args.ticks)
+    m = measure(run, probe_waft_pdf())
+    flat = {c["id"]: make_sprites(c) for c in run["cast"]}
+    world, credits = make_world()
+    print("2/6 Pixel Lab: NPCs")
+    pls = pixellab_cast(run["cast"])
+    print("3/6 Pixel Lab: tiles")
+    tiles = pixellab_tiles()
+    print("4/6 rendering the isometric video")
+    stills, spend = render_iso(run, m, world, flat, pls, tiles, out, flat_out / "video.mp4")
+    print("5/6 writing the PDF")
+    made_by = write_pdf(run, m, flat, credits, stills, out, extra_html=iso_pdf_section(run, pls, spend),
+                        title=f"NPC Lab, seed {run['seed']}: isometric", rerun=" --iso")
+    print("6/6 saving the recording")
+    (out / "run.json").write_text(json.dumps({**run, "measured": m, "pixellab": spend, "pdf_made_by": made_by},
+                                             indent=1, default=str))
+    print(f"done: {out}/video.mp4  {out}/report.pdf  {out}/cover.png")
 
 
 if __name__ == "__main__":
