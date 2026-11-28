@@ -41,6 +41,8 @@ W, H, FPS, SR = 1080, 1920, 30, 48000
 TOP_H, BAND_Y, BOT_Y = 860, 860, 1060
 FONT = "/usr/share/fonts/opentype/inter/Inter-Black.otf"
 YELLOW, WHITE, INK = (255, 221, 0), (255, 255, 255), (0, 0, 0)
+# the box YouTube Shorts and Instagram Reels both leave clear (npc_lab/safe_zone.py): words stay inside it
+CAP_X, CAP_W = 476, 790
 VOICE, SPEED = "af_heart", 1.43     # CT: "Slow the speech down slightly ... maybe half"
 INTRO_SPEED = 1.48                     # the familiar intro, faster (CT: "snappier ... sped up")
 SOUNDS = HERE / "sounds"
@@ -330,11 +332,11 @@ def build_beats_5() -> list:
         ("Thank you for watching, and we'll see you on the flip-flop, clip-clop.", S("outro"), [], ["boing"], "on",
          {"flip-flop,", "clip-clop."}),
     ]
-    STAMPS.update({L["learn"]: ["~correct"] * 4, L["plug"]: ["HE'S JUST A LITTLE GUY"], L["plan"]: ["LOCKED IN"],
+    STAMPS.update({L["learn"]: ["~correct"] * 4, L["plug"]: ["HE'S JUST A LITTLE GUY"],
                    L["burn"]: ["CRASH OUT"], L["zeroed"]: ["-1000 AURA"]})
     STAMP_SOUND.update({L["plug"]: "pop", L["plan"]: "vine_boom", L["burn"]: "glitch", L["zeroed"]: "bruh"})
     # where a stamp sits on each scene, clear of that scene's own words
-    STAMP_AT.update({L["plug"]: 230, L["plan"]: 680, L["burn"]: 395, L["zeroed"]: 330})
+    STAMP_AT.update({L["plug"]: 360, L["burn"]: 440, L["zeroed"]: 470})
     return beats
 
 
@@ -402,20 +404,20 @@ def world_hud(img: Image.Image, t: float) -> Image.Image:
     a = row["after"]
     d = ImageDraw.Draw(img)
     f = font(30)
-    vals = [f"CYCLE {row['cycle']}", f"WILL {a['will']:.0f}", f"SKILLS {len(a['skills'])}", f"MEMORIES {a['memory_count']}"]
+    vals = [f"CYCLE {row['cycle']}", f"WILL {a['will']:.0f}", f"SKILLS {len(a['skills'])}"]
     widths = [d.textlength(v, font=f) + 32 for v in vals]
-    x = W / 2 - (sum(widths) + 12 * 3) / 2
+    x = CAP_X - (sum(widths) + 12 * (len(vals) - 1)) / 2
     for v, w_ in zip(vals, widths):
         d.rounded_rectangle([x, 22, x + w_, 70], radius=12, fill=(24, 22, 32))
         d.text((x + w_ / 2, 46), v, font=f, fill=WHITE, anchor="mm")
         x += w_ + 12
     frac = max(0.0, min(1.0, a["stamina"] / a["stamina_max"]))
-    x0, x1 = W / 2 - 230, W / 2 + 230
+    x0, x1 = CAP_X - 230, CAP_X + 230
     d.rounded_rectangle([x0, 84, x1, 120], radius=12, fill=(24, 22, 32))
     col = (90, 220, 120) if frac > 0.4 else (255, 200, 60) if frac > 0.1 else (235, 60, 60)
     if frac > 0.01:
         d.rounded_rectangle([x0 + 5, 89, x0 + 5 + (x1 - x0 - 10) * frac, 115], radius=9, fill=col)
-    d.text((W / 2, 102), "ASLEEP" if a["asleep"] else "STAMINA" if frac > 0.01 else "STAMINA 0", font=font(22),
+    d.text((CAP_X, 102), "ASLEEP" if a["asleep"] else "STAMINA" if frac > 0.01 else "STAMINA 0", font=font(22),
            fill=WHITE, anchor="mm")
     return img
 
@@ -728,11 +730,11 @@ def draw_caption(img: Image.Image, text: str, age: int, yellow: set[str]):
     scale = 1.0 + 0.25 * max(0, 1 - age / 4)                 # pop in
     words = text.upper().split()
     size = 118
-    while size > 48 and d.textlength(" ".join(words), font=font(int(size * scale))) > W - 90:
+    while size > 48 and d.textlength(" ".join(words), font=font(int(size * scale))) > CAP_W:
         size -= 4                                          # shrink to fit the width, pop-in included
     f = font(int(size * scale))
     widths = [d.textlength(w_ + " ", font=f) for w_ in words]
-    x = W / 2 - sum(widths) / 2
+    x = CAP_X - sum(widths) / 2
     y = BAND_Y + 100
     for k_, (w_, wd, orig) in enumerate(zip(words, widths, text.split())):
         # three colours at once (the format): key words yellow, the rest alternating white and cyan
@@ -750,7 +752,7 @@ def book_card(i: int) -> Image.Image:
     img = Image.new("RGB", (W, TOP_H), (24, 22, 30))
     cover = Image.open(BOOK_COVER).convert("RGB")
     k = lab_back_out(min(1.0, i / 7))
-    h = int((TOP_H - 70) * max(0.05, k))
+    h = int((TOP_H - 320) * max(0.05, k))                 # the cover's own title stays inside the safe box
     cv = cover.resize((max(1, int(cover.width * h / cover.height)), max(1, h)), Image.LANCZOS)
     tilt = (1 - min(1.0, i / 7)) * -8
     shadow = Image.new("RGBA", (cv.width + 40, cv.height + 40), (0, 0, 0, 0))
@@ -758,7 +760,7 @@ def book_card(i: int) -> Image.Image:
     framed = shadow.copy()
     framed.paste(cv, (10, 10))
     framed = framed.rotate(tilt, expand=True, resample=Image.BICUBIC)
-    img.paste(framed, (W // 2 - framed.width // 2, TOP_H // 2 - framed.height // 2), framed)
+    img.paste(framed, (CAP_X - framed.width // 2, 565 - framed.height // 2), framed)
     return img
 
 
@@ -1064,7 +1066,7 @@ def main():
                     (int(104 * sc) if len(word) < 6 else int(66 * sc))         # episode 4: between readout and head
                 f_ = font(size)
                 dd = ImageDraw.Draw(canvas)
-                while dd.textlength(word, font=f_) > W - 120 and size > 40:
+                while dd.textlength(word, font=f_) > CAP_W - 40 and size > 40:
                     size -= 6
                     f_ = font(size)
                 tw = int(dd.textlength(word, font=f_)) + 60
@@ -1077,14 +1079,14 @@ def main():
                 td.text((tw / 2, th / 2), word, font=f_, fill=INK if bg != (235, 30, 35) else WHITE, anchor="mm")
                 tile = tile.rotate(((len(live) * 37) % 13) - 6, expand=True, resample=Image.BICUBIC)
                 stamp_y = STAMP_AT.get(b["line"], 232 if EPISODE >= 4 else 330)   # episode 4: the gap above its head
-                canvas.paste(tile, (int(W / 2 - tile.width / 2), int(stamp_y - tile.height / 2)), tile)
+                canvas.paste(tile, (int(CAP_X - tile.width / 2), int(stamp_y - tile.height / 2)), tile)
             current = [c for c in chunks if c[0] <= i]
             if current and i < len(b["vo"]) / SR * FPS + 8:
                 start_f, text = current[-1]
                 draw_caption(canvas, text, i - start_f, b["yellow"])
             if src[0] == "black":
                 d = ImageDraw.Draw(canvas)
-                d.text((W / 2, TOP_H / 2), "ANYWAY.", font=font(170), fill=WHITE, anchor="mm",
+                d.text((CAP_X, TOP_H / 2 + 80), "ANYWAY.", font=font(150), fill=WHITE, anchor="mm",
                        stroke_width=14, stroke_fill=INK)
             ff.stdin.write(canvas.tobytes())
             if b["line"].startswith(("One stack", "33 kicks")) and i == n - 3:
