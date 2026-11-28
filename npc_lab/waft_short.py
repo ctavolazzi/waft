@@ -313,7 +313,7 @@ def build_beats_5() -> list:
         (L["burn"], S("burn", notes=[sc.sentence(19, "Keep burning"), sc.sentence(21, "Halfway"),
                                      sc.sentence(22, "Pain is barely"), sc.sentence(36, "Next one"),
                                      sc.sentence(37, "This is the one")]),
-         ["drumroll", "heartbeat"], [], "on", {"burned"}),
+         ["drumroll"], [], "on", {"crashed", "purpose."}),
         (L["zeroed"], S("collapse"), [], [], "off", {"Zero."}),
         (L["filed"], S("collapse"), [], [], "off", {"called"}),
         (L["positive"], S("fine_real", label="POV: YOUR HARNESS SAYS YOU'RE THRIVING"), ["tada"], ["laugh_track"], "on",
