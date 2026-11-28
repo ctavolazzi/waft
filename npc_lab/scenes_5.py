@@ -290,6 +290,46 @@ def flames(d, i, x0, x1, base, height):
 def panel(name: str, i: int, n: int, ctx: dict) -> Image.Image:
     p = i / max(1, n - 1)
     rng = random.Random(i)
+    if name in ("drake_real", "fine_real", "yelling"):      # the real meme templates (stickers/memes, from imgflip)
+        M = HERE / "stickers" / "memes"
+        img = Image.new("RGB", (W, H), (12, 10, 16))
+        d = ImageDraw.Draw(img)
+
+        def meme_text(x, y, text, size, width):
+            f = F(size)
+            lines = wrap(d, text.upper(), f, width)
+            yy = y - len(lines) * size * 0.55
+            for ln in lines:
+                d.text((x, yy), ln, font=f, fill=WHITE if name != "drake_real" else INK, anchor="mm",
+                       stroke_width=7 if name != "drake_real" else 0, stroke_fill=INK)
+                yy += size * 1.25
+
+        if name == "drake_real":
+            im = Image.open(M / "drake.jpg").convert("RGB").resize((H, H), Image.LANCZOS)
+            img.paste(Image.new("RGB", (W, H), WHITE))
+            img.paste(im, ((W - H) // 2 - 110, 0))
+            meme_text(W - 240, H // 4, ctx["no"], 64, 440)
+            if p > 0.45:
+                meme_text(W - 240, 3 * H // 4, ctx["yes"], 64, 440)
+            else:
+                d.rectangle([0, H // 2, W, H], fill=WHITE)
+                im2 = im.crop((0, 0, H, H // 2))
+                img.paste(im2, ((W - H) // 2 - 110, 0))
+            return img
+        if name == "fine_real":
+            im = Image.open(M / "this_is_fine.jpg").convert("RGB")
+            im = im.resize((W, int(im.height * W / im.width)), Image.LANCZOS)
+            img.paste(im, (0, H - im.height - 30))
+            chip(d, W / 2, 120, ctx.get("label", "WAFT: POSITIVE EXPERIENCE"), F(54), bg=GREEN)
+            return img
+        im = Image.open(M / "woman_yelling_at_cat.jpg").convert("RGB")
+        im = im.resize((W, int(im.height * W / im.width)), Image.LANCZOS)
+        y0 = H - im.height
+        img.paste(im, (0, y0))
+        meme_text(W * 0.25, y0 - 70, ctx["left"], 44, W / 2 - 40)
+        if p > 0.4:
+            meme_text(W * 0.75, y0 - 70, ctx["right"], 44, W / 2 - 40)
+        return img
     if name == "news":                               # the study (coverage: TokenPost, CryptoBriefing, Nov 2026)
         img = plane((40, 40, 60))
         d = ImageDraw.Draw(img)

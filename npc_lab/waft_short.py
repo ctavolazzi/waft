@@ -61,9 +61,11 @@ if EPISODE == 3:
 if EPISODE >= 4:
     STICKER_ON = {"Anyway.": "sad_cat"}
 if EPISODE == 5:
-    CUTAWAY = {"and I was unsuccessful.": ("photos/sad_cat.jpg", "sad_violin", 1.0),
-               "Its pain went down.": ("photos/shocked_dog.jpg", "crowd_gasp", 1.0)}
-    STICKER_ON = {"Anyway.": "soccer_dog"}
+    # the real memes (CT, 2026-11-28: "you're using stock animal photos instead of popular memes"), from imgflip
+    CUTAWAY = {"and I was unsuccessful.": ("memes/sad_pablo_escobar_top.jpg", "sad_violin", 1.0),
+               "Skills: zero.": ("memes/hide_the_pain_harold_top.jpg", "bruh", 0.9),
+               "Its pain went down.": ("memes/surprised_pikachu.jpg", "crowd_gasp", 1.0)}
+    STICKER_ON = {"Anyway.": "memes/roll_safe.jpg"}
 # lines spoken in TheOne's own voice: its logged thoughts, read word for word
 VOICE_FOR: dict[str, str] = {}
 # a long, steady sound sits lower than a hit, so the voice stays on top (CT: the voice louder than the effects)
@@ -300,19 +302,21 @@ def build_beats_5() -> list:
         (L["learn"], S("counter"), [], [], "on", {"learned", "Fourteen"}),
         (L["zero"], S("counter", final=True), ["wrong"], [], "off", {"zero."}),
         (L["always"], S("always"), [], ["dun_dun_dun"], "off", {"Fake.", "Always"}),
-        (L["rest"], S("rest_locked", label="TOO HAPPY TO REST"), [], ["buzzer"], "on", {"no.", "happy"}),
-        (L["plan"], S("plan", thought=sc.sentence(18, "If I burn")), ["suspense"], [], "on", {"plan."}),
-        (L["drake"], S("drake"), [], ["vine_boom"], "on", {"purpose.", "hurts,"}),
+        (L["rest"], S("yelling", left="TheOne: let me rest", right="WAFT: you're too happy"), [], ["buzzer"], "on",
+         {"no.", "happy"}),
+        (L["plan"], S("plan", thought=sc.sentence(18, "If I burn")), [], [], "on", {"plan."}),
+        (L["drake"], S("drake_real", no="Learn a skill", yes="Break myself on purpose"), [], ["vine_boom"], "on",
+         {"purpose.", "hurts,"}),
         (L["burn"], S("burn", notes=[sc.sentence(19, "Keep burning"), sc.sentence(21, "Halfway"),
                                      sc.sentence(22, "Pain is barely"), sc.sentence(36, "Next one"),
                                      sc.sentence(37, "This is the one")]),
          ["drumroll", "heartbeat"], [], "on", {"burned"}),
         (L["zeroed"], S("collapse"), ["thud"], [], "off", {"Zero."}),
         (L["filed"], S("collapse"), [], [], "off", {"called"}),
-        (L["positive"], S("fine"), ["tada"], ["laugh_track"], "on", {"positive"}),
+        (L["positive"], S("fine_real"), ["tada"], ["laugh_track"], "on", {"positive"}),
         (L["pain"], S("pain"), [], [], "on", {"pain", "down."}),
         (L["bug"], S("rule", lines=[("NOTHING CAN GO WRONG,", WHITE), ("NOTHING GETS LEARNED.", YELLOW)]),
-         ["vine_boom"], [], "on", {"bug.", "wrong,", "learned."}),
+         [], [], "on", {"bug.", "wrong,", "learned."}),
         (L["made"], S("made", commands=cmds), ["glitch"], [], "on", {"edited"}),
         (L["next"], S("comment"), ["level_up"], ["notification"], "on", {"fix", "Top", "comment"}),
         (L["book"], ("book", 0, 0), ["chaching"], [], "on", {"change", "Surviving", "Singularity."}),
@@ -953,11 +957,18 @@ def main():
             photo = photo.resize((int(photo.width * sc) + 1, int(photo.height * sc) + 1), Image.LANCZOS)
             photo = photo.crop(((photo.width - W) // 2, (photo.height - H) // 2,
                                 (photo.width - W) // 2 + W, (photo.height - H) // 2 + H))
-            photo = Image.blend(photo, Image.new("RGB", (W, H), (40, 60, 110)), 0.18)      # a cold, sad tint
+            if "sad" in cut[0]:
+                photo = Image.blend(photo, Image.new("RGB", (W, H), (40, 60, 110)), 0.18)  # a cold, sad tint
         sticker_name = next((v for k, v in STICKER_ON.items() if b["line"].endswith(k)), None)
-        sticker = Image.open(STICKERS / f"{sticker_name}.png").convert("RGBA") if sticker_name else None
+        sticker = Image.open(STICKERS / (sticker_name if "." in sticker_name else f"{sticker_name}.png")).convert("RGBA") \
+            if sticker_name else None
+        if sticker is not None and "." in sticker_name:               # a rectangular meme: give it a frame
+            framed = Image.new("RGBA", (sticker.width + 24, sticker.height + 24), (255, 255, 255, 255))
+            framed.paste(sticker, (12, 12))
+            sticker = framed
         if sticker:
-            sticker = sticker.resize((420, int(420 * sticker.height / sticker.width)), Image.LANCZOS)
+            sw = 640 if "." in sticker_name else 420                  # a meme reads bigger than a cutout
+            sticker = sticker.resize((sw, int(sw * sticker.height / sticker.width)), Image.LANCZOS)
             side = rng.choice([-1, 1])                     # which side it lands on changes every video
             tilt = rng.uniform(8, 16) * -side
         for i in range(n):
