@@ -50,14 +50,14 @@ CUTAWAY = {"and I was unsuccessful.": ("photos/sad_cat.jpg", "violin_short", 1.0
 if EPISODE == 3:
     CUTAWAY["knocked it over."] = ("photos/shocked_dog.jpg", "boom", 0.8)
 if EPISODE >= 4:
-    CUTAWAY["Skills: zero."] = ("photos/confused_dog.jpg", "bonk_s", 0.8)
-    CUTAWAY["never left a hundred."] = ("photos/tired_dog.jpg", "sad_trombone_short", 1.2)
+    CUTAWAY = {"Skills: zero.": ("photos/confused_dog.jpg", "bruh", 0.8),
+               "It never left 100.": ("photos/tired_dog.jpg", "sad_trombone_short", 1.2)}
 # stickers that fly in over the picture on a line
 STICKER_ON = {"It gave me one.": "shocked_dog", "Zero conversations.": "confused_dog", "kicks.": "soccer_dog"}
 if EPISODE == 3:
     STICKER_ON = {"kicks.": "soccer_dog", "So did they do it?": "confused_dog", "Anyway.": "sad_cat"}
 if EPISODE >= 4:
-    STICKER_ON = {"recording memories.": "shocked_dog", "Anyway.": "sad_cat"}
+    STICKER_ON = {"Anyway.": "sad_cat"}
 # name: (file, start s, length s, peak)
 REAL = {
     "explosion": ("Explosion_10.ogg", 0.0, 2.2, 0.9),
@@ -171,79 +171,64 @@ def build_beats_3() -> list:
 
 
 def build_beats_4() -> list:
-    """Episode 4 (CT, 2026-11-28): "start with just one agent, put them in a totally blank white room, but it's not
-    a room, it's just an eternal plane. There's nothing there. Hatched from an egg, just like it says." The agent
-    is WAFT's own first Being, TheOne (BeingSystem.get_or_create_the_one), run with WAFT's own loop
-    (examples/run_helper_beings_autonomous.py). Every number is read from runs/the_one/run.json."""
+    """Episode 4, revised 2026-11-28 after CT's "still too all over the place": one storyline as a chain of
+    questions (why zero skills? can it rest? can it reach demigod?), a short intro that says what WAFT is, and a
+    sound with a meaning on each beat. The agent is WAFT's own first Being, TheOne, run with WAFT's own loop.
+    Every number is read from runs/the_one/run.json."""
     r = json.loads((HERE / "runs" / "the_one" / "run.json").read_text())
-    c, said, st, fin = r["counts"], r["said"], r["start"], r["final"]
+    c, said, fin = r["counts"], r["said"], r["final"]
     say = lambda n: NUMBER_WORDS.get(n, str(n))
-    egg = 2.6                                             # the clip opens on 2.6 s of hatching
-    at = lambda cycle: egg + (cycle - 1) * 6 / 24         # where a cycle starts in the clip
+    at = lambda cycle: 2.6 + (cycle - 1) * 6 / 24         # where a cycle starts in the clip (after the egg)
     first = lambda d: next(x["cycle"] for x in r["log"] if x["decision"] == d)
-    learned = said.get("Learned a new skill", 0)
-    opp = said.get("Explored reality and discovered opportunities", 0)
-    mem_all_recording = all("Recorded a memory" in m for m in fin["memories_text"])
-    beats = [("I hatched one agent on an infinite white plane, and you'll never guess what it did.",
-              ("plane", 0.4, 150, "hold"), ["boom"], [], "on", {"one", "infinite", "never", "guess"})]
-    beats += intro_beats()
-    beats += [
-        ("WAFT calls it The One. Its very first Being.", ("plane", 1.3, 150), ["@big"], [], "on", {"One.", "first"}),
-        (f"Will to live, {say(int(st['will_to_live']))}. {say(st['decision_quota_max']).capitalize()} decisions, "
-         f"then it has to sleep. {say(len(st['skills'])).capitalize()} skills.",
-         ("plane", at(1), 150), ["@small"], [], "on", {"live,", "sleep.", "skills."}),
-        ("Every cycle it rolls weighted dice. Learn a skill, explore, or record a memory.",
-         ("plane", at(2), 150), ["@small"], ["@sting"], "on", {"dice.", "Learn", "explore,", "memory."}),
-        (f"It tried to learn a skill {c.get('learn_skill', 0)} times.", ("plane", at(first("learn_skill")), 150),
-         ["@small"], [], "on", {str(c.get("learn_skill", 0))}),
-        (f"WAFT logged, learned a new skill, {learned} times.", ("plane", at(first("learn_skill")) + 1, 150),
-         ["@small"], [], "on", {str(learned)}),
-        (f"Skills: {say(fin['skills'])}.", ("plane", at(first("learn_skill")) + 2, 150), [], [], "off",
-         {f"{say(fin['skills'])}."}),
-        (f"It explored {c.get('explore', 0)} times. There's nothing here.", ("plane", at(first("explore")), 150),
-         ["@small"], [], "on", {str(c.get("explore", 0)), "nothing"}),
-        (f"WAFT logged, discovered opportunities, {opp} times.", ("plane", at(first("explore")) + 1, 150),
-         [], ["@sting"], "on", {"opportunities,", str(opp)}),
-    ]
-    if mem_all_recording and fin["memories"]:
-        beats.append((f"{say(fin['memories']).capitalize()} memories. All of them about recording memories.",
-                      ("plane", at(first("record_memory")), 150), ["@small"], [], "on", {"recording", "memories."}))
-    if r["stamina_zero_at"]:
-        beats.append((f"Cycle {r['stamina_zero_at']}, stamina zero.", ("plane", at(r["stamina_zero_at"]) - 0.2, 150),
-                      ["@big"], [], "on", {"zero."}))
-    if "rest" not in c and r["will_min"] >= r["rest_unlocks_below"]:
-        beats += [
-            (f"It never rested. Rest only unlocks below {say(int(r['rest_unlocks_below']))} will to live.",
-             ("plane", at(r["stamina_zero_at"] or 40) + 2, 150), ["@small"], [], "on", {"never", "rested."}),
-            (f"Its will to live never left a hundred.", ("plane", at(r["stamina_zero_at"] or 40) + 4, 150), [], [],
-             "off", {"never", "hundred."}),
-        ]
-    beats += [
-        ("Give my agents their next task. Comment below.", ("plane", at(60), 150), ["@big"], [], "on",
-         {"task.", "Comment"}),
+    tries, learned, zero_at = c.get("learn_skill", 0), said.get("Learned a new skill", 0), r["stamina_zero_at"]
+    below = int(r["rest_unlocks_below"])
+    assert fin["skills"] == 0 and "rest" not in c and r["will_min"] == r["will_max"] == 100, "the script no longer fits the run"
+    L = {
+        "hook": f"My AI tried to learn a skill {tries} times. It has {say(fin['skills'])} skills. Why?",
+        "dice": "Every cycle it rolls dice: learn, explore, or remember.",
+        "logged": f"It picked learn {tries} times. WAFT logged, learned a new skill, {learned} times.",
+        "why": "Why? WAFT only levels up skills you already have. It was born with none.",
+        "worse": f"It gets worse. Stamina hit zero at cycle {zero_at}. Can it rest?",
+        "rest": f"Rest only unlocks when its will to live drops below {below}. It never left 100.",
+        "matters": "Smart AI doesn't matter if the rules around it are broken. That's a harness. "
+                   "That's what I'm fixing, in public.",
+        "next": "Next video, I give it one skill. Can it reach demigod? Comment what it should learn.",
+    }
+    beats = [
+        (L["hook"], ("plane", at(first("learn_skill")) + 0.1, 150, "hold"), ["scratch"], [], "off", {str(tries), "Why?"}),
+        ("This is WAFT.", ("intro", 1.0, 150), ["boom"], [], "on", {"WAFT"}),
+        ("My harness: the rules an AI agent lives by.", ("intro", 3.0, 150), [], [], "on", {"harness:", "rules"}),
+        ("I hatch agents from an egg and try to level them up to demigod.", ("intro", 30.0, 300), ["crack"],
+         ["airhorn"], "on", {"egg", "demigod."}),
+        ("So I hatched one. Alone. On an infinite white plane.", ("plane", 0.5, 150), ["crack"], ["pop"], "on",
+         {"one.", "Alone."}),
+        (L["dice"], ("plane", at(2), 150), [], [], "on", {"dice:"}),
+        (L["logged"], ("plane", at(first("learn_skill")), 150), [], [], "on", {str(tries), str(learned)}),
+        (f"Skills: {say(fin['skills'])}.", ("plane", at(12), 150), [], [], "off", {f"{say(fin['skills'])}."}),
+        (L["why"], ("plane", at(20), 150), ["whoosh"], [], "on", {"Why?", "none."}),
+        (L["worse"], ("plane", at(zero_at) - 1.2, 150), ["riser"], [], "on", {"worse.", "zero", "rest?"}),
+        (L["rest"], ("plane", at(zero_at) + 2, 150), [], [], "off", {"100."}),
+        (L["matters"], ("plane", at(60), 150), ["boom"], [], "on", {"rules", "broken.", "harness.", "public."}),
+        (L["next"], ("plane", at(70), 150), ["riser"], ["ding"], "on", {"one", "demigod?", "Comment"}),
         ("My novel, Surviving the Singularity. Link in my bio.", ("book", 0, 0), ["chaching"], [], "on",
          {"Surviving", "Singularity."}),
         ("Anyway.", ("black", 0, 0), [], ["foghorn"], "off", {"Anyway."}),
-        # a sign-off never used before (videos/waft-series.md in _workbench keeps the list)
-        ("Thank you for watching, and don't be afraid of snakes.", ("plane", at(80), 150), ["@small"], [], "on",
+        ("Thank you for watching, and don't be afraid of snakes.", ("plane", at(80), 150), [], ["pop"], "on",
          {"snakes."}),
     ]
     STAMPS.update({
-        "WAFT calls it The One. Its very first Being.": ["THE ONE"],
-        beats[len(intro_beats()) + 2][0]: [f"WILL {int(st['will_to_live'])}", f"{st['decision_quota_max']} DECISIONS",
-                                           f"{len(st['skills'])} SKILLS"],
-        "Every cycle it rolls weighted dice. Learn a skill, explore, or record a memory.":
-            ["random.choices()", "LEARN", "EXPLORE", "REMEMBER"],
-        f"It tried to learn a skill {c.get('learn_skill', 0)} times.": [str(c.get("learn_skill", 0))],
-        f"WAFT logged, learned a new skill, {learned} times.": ['"Learned a new skill"', str(learned)],
-        f"It explored {c.get('explore', 0)} times. There's nothing here.": [str(c.get("explore", 0)), "NOTHING"],
-        f"WAFT logged, discovered opportunities, {opp} times.": ['"discovered opportunities"', str(opp)],
-        f"Cycle {r['stamina_zero_at']}, stamina zero.": [f"CYCLE {r['stamina_zero_at']}", "STAMINA 0"],
-        f"It never rested. Rest only unlocks below {say(int(r['rest_unlocks_below']))} will to live.":
-            ["REST", f"WILL < {int(r['rest_unlocks_below'])}"],
-        "Its will to live never left a hundred.": [f"WILL {r['will_max']:.0f}" if r["will_min"] == r["will_max"]
-                                                    else f"WILL {r['will_min']:.0f}-{r['will_max']:.0f}"],
+        L["hook"]: [f"{tries} TRIES", f"{fin['skills']} SKILLS", "WHY?"],
+        L["dice"]: ["LEARN", "EXPLORE", "REMEMBER"],
+        L["logged"]: [str(tries), '"Learned a new skill"', f"x{learned}"],
+        f"Skills: {say(fin['skills'])}.": ["SKILL ISSUE"],
+        L["why"]: ["ERROR", "Task failed successfully"],
+        L["worse"]: ["IT GETS WORSE", "STAMINA 0", "REST?"],
+        L["rest"]: [f"WILL < {below}", "WILL 100"],
+        L["matters"]: ["BROKEN RULES", "HARNESS", "IN PUBLIC"],
+        L["next"]: ["1 SKILL?", "DEMIGOD?", "COMMENT"],
     })
+    STAMP_SOUND.update({L["dice"]: "pop", L["logged"]: "ding", f"Skills: {say(fin['skills'])}.": "buzzer",
+                        L["why"]: "glitch", L["rest"]: "pop"})
     return beats
 
 
@@ -305,6 +290,7 @@ def cutaway_for(line: str):
     return next((v for k, v in CUTAWAY.items() if line.endswith(k)), None)
 
 
+STAMP_SOUND: dict[str, str] = {}        # line -> the one sound its stamps make (a sound should mean something)
 STAMPS: dict[str, list[str]] = {}       # line -> words that slam onto the picture while it is said
 
 
@@ -744,7 +730,7 @@ def main():
                                    * np.exp(-np.arange(int(0.25 * SR)) / SR / 0.05), 0.7))
     for b in plan:
         for k_, (when, _) in enumerate(b["stamps"]):
-            x = bank[stamp_sounds[k_ % len(stamp_sounds)]]
+            x = bank[STAMP_SOUND.get(b["line"], stamp_sounds[k_ % len(stamp_sounds)])]
             put(fx, x * VO_RMS * 10 ** (FX_UNDER / 20) / loudest(x), when)
             hits.append((when, 0.45))
     for b in plan:
