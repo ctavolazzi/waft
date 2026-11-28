@@ -138,6 +138,18 @@ def main():
     # 5. Short 2: the box, with an NPC right next to it
     box = frame(RUNS / "seed7" / "block" / "town.mp4", 40.8)
     save(cover(box, (600, 505), 3.0, [("WHO KICKED", WHITE), ("THE BOX?!", YELLOW)], 170), RUNS / "waft_short_2")
+    episode_3()
+
+
+def episode_3():
+    """Short 3: the one stack, at the moment it existed."""
+    run = json.loads((RUNS / "seed7" / "boxes" / "run.json").read_text())
+    st = [e for e in run["summary"]["events"] if e["what"] == "stacked"]
+    if not st:
+        return
+    stacked = frame(RUNS / "seed7" / "boxes" / "town.mp4", st[0]["tick"] * 3 / 24 + 0.5)
+    save(cover(stacked, (696, 455), 3.0, [("THEY STACKED IT", WHITE), ("ONCE.", YELLOW)], 150),
+         RUNS / "waft_short_3")
 
 
 if __name__ == "__main__":

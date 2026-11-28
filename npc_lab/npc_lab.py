@@ -72,14 +72,19 @@ def font(size: int) -> ImageFont.FreeTypeFont:
 # ---------------------------------------------------------------- 1. the harness
 
 BLOCK_R, BLOCK_PUSH, BLOCK_FRICTION = 4.0, 4.8, 0.85
+STACK_R, STACK_SPEED = 3.0, 1.5        # a box sliding into a resting box this close and this fast lands on it
 
 
-def run_harness(seed: int, n: int, ticks: int, block: bool = False) -> dict:
+def run_harness(seed: int, n: int, ticks: int, block: bool = False, boxes: int = 0) -> dict:
     """Run WAFT's town and record what it does. No behaviour is added here, with one switch:
     block=True puts a block in the town. The block obeys simple physics (an NPC that steps into it
     kicks it the way it was stepping; it slides, slows and bounces off the edges). WAFT still decides
     every action; the only change is that "explore", which WAFT's NPCs choose on their own, now heads
-    for the block instead of a random spot."""
+    for the block instead of a random spot.
+
+    boxes=2 (or more): the same, with several boxes and one more rule. A box sliding faster than
+    STACK_SPEED into a resting box with nothing on it lands on top (a stack). Kicking a stack knocks the
+    top box off. Explore heads for the nearest box."""
     from waft.ai_town import TownAgent, TownWorld
     from waft.core.agent.state import AgentConfig
 
@@ -137,7 +142,76 @@ def run_harness(seed: int, n: int, ticks: int, block: bool = False) -> dict:
                 self.position["y"] += (ty - self.position["y"]) * 0.3
                 return {"action": "explore", "target": {"x": tx, "y": ty}, "new_position": self.position}
             agent.act = types.MethodType(act, agent)
+    rng_b = random.Random(seed * 31 + 1)
+    crates = [{"x": rng_b.uniform(30, 70), "y": rng_b.uniform(30, 70), "vx": 0.0, "vy": 0.0, "on": None}
+              for _ in range(boxes)]
+    events = []
+    if boxes:
+        import types
+        rng = random.Random(seed)
+        for agent in world.agents.values():
+            plain = agent.act
+
+            async def act(self, decision, _plain=plain):
+                if decision.get("action") != "explore":
+                    return await _plain(decision)
+                ground = [b for b in crates if b["on"] is None]
+                near = min(ground, key=lambda b: math.hypot(b["x"] - self.position["x"], b["y"] - self.position["y"]))
+                tx, ty = near["x"] + rng.uniform(-3, 3), near["y"] + rng.uniform(-3, 3)
+                self.position["x"] += (tx - self.position["x"]) * 0.3     # WAFT's own explore step size
+                self.position["y"] += (ty - self.position["y"]) * 0.3
+                return {"action": "explore", "target": {"x": tx, "y": ty}, "new_position": self.position}
+            agent.act = types.MethodType(act, agent)
     frames, conversations, seen = [], [], {}
+
+    def crate_physics(tick: int, before: dict):
+        top_of = {id(b["on"]): b for b in crates if b["on"] is not None}
+        for c in cast:
+            ax, ay = before[c["id"]]
+            pos = world.agents[c["id"]].position
+            dx, dy = pos["x"] - ax, pos["y"] - ay
+            step = math.hypot(dx, dy)
+            if step <= 0.01:
+                continue
+            for b in crates:
+                if b["on"] is not None or math.hypot(pos["x"] - b["x"], pos["y"] - b["y"]) >= BLOCK_R:
+                    continue
+                top = top_of.get(id(b))
+                if top is not None:                      # kicking a stack knocks the top box off
+                    top["on"] = None
+                    top["x"], top["y"] = b["x"] + dx / step * 5, b["y"] + dy / step * 5
+                    top["vx"], top["vy"] = dx / step * BLOCK_PUSH * 0.6, dy / step * BLOCK_PUSH * 0.6
+                    top_of.pop(id(b))
+                    events.append({"tick": tick, "what": "knocked", "who": c["name"]})
+                b["vx"], b["vy"] = dx / step * BLOCK_PUSH, dy / step * BLOCK_PUSH
+                b["last"] = c["name"]
+                kicks.append({"tick": tick, "who": c["name"]})
+        for b in crates:
+            if b["on"] is not None:
+                b["x"], b["y"] = b["on"]["x"], b["on"]["y"]
+                continue
+            b["x"] += b["vx"]
+            b["y"] += b["vy"]
+            speed = math.hypot(b["vx"], b["vy"])
+            for other in crates:
+                if other is b or other["on"] is not None or id(other) in top_of:
+                    continue
+                if math.hypot(b["x"] - other["x"], b["y"] - other["y"]) < STACK_R and \
+                        math.hypot(other["vx"], other["vy"]) < 0.3:
+                    if speed >= STACK_SPEED and id(b) not in top_of:
+                        b["on"], b["vx"], b["vy"] = other, 0.0, 0.0
+                        b["x"], b["y"] = other["x"], other["y"]
+                        top_of[id(other)] = b
+                        events.append({"tick": tick, "what": "stacked", "speed": round(speed, 2), "who": b.get("last")})
+                    else:                                # too slow: it just bumps and stops
+                        b["vx"] = b["vy"] = 0.0
+                    break
+            b["vx"] *= BLOCK_FRICTION
+            b["vy"] *= BLOCK_FRICTION
+            for k, v in (("x", "vx"), ("y", "vy")):
+                if not 0 <= b[k] <= 100:
+                    b[v] = -b[v]
+                    b[k] = min(100.0, max(0.0, b[k]))
 
     def snapshot() -> dict:
         snap = {c["id"]: [round(world.agents[c["id"]].position["x"], 2),
@@ -145,6 +219,8 @@ def run_harness(seed: int, n: int, ticks: int, block: bool = False) -> dict:
                           manager.active_conversations.get(c["id"])] for c in cast}
         if block:
             snap["_block"] = [round(ball["x"], 2), round(ball["y"], 2)]
+        if boxes:
+            snap["_boxes"] = [[round(b["x"], 2), round(b["y"], 2), 0 if b["on"] is None else 1] for b in crates]
         return snap
 
     def physics(tick: int, before: dict):
@@ -173,6 +249,8 @@ def run_harness(seed: int, n: int, ticks: int, block: bool = False) -> dict:
             await world.tick()
             if block:
                 physics(tick, before)
+            if boxes:
+                crate_physics(tick, before)
             for cid, conv in manager.conversations.items():
                 if cid not in seen:
                     seen[cid] = {"id": cid, "start": tick, "end": None,
@@ -191,7 +269,7 @@ def run_harness(seed: int, n: int, ticks: int, block: bool = False) -> dict:
         c["relationships"] = len(agent.relationships)
         c["tried_to_talk"] = sum(1 for j in agent.state.journal if j.get("type") == "Reflection"
                                  and j.get("content", {}).get("action") == "seek_conversation")
-    return {"seed": seed, "ticks": ticks, "probe": probe_result, "cast": cast, "kicks": kicks, "block": block,
+    return {"seed": seed, "ticks": ticks, "probe": probe_result, "cast": cast, "kicks": kicks, "block": block, "boxes": boxes, "events": events,
             "frames": frames, "conversations": conversations,
             "waft_commit": subprocess.run(["git", "-C", str(REPO), "rev-parse", "--short", "HEAD"],
                                           capture_output=True, text=True).stdout.strip()}
@@ -950,6 +1028,8 @@ def render_town_clip(run: dict, world: Image.Image, pls: dict, tiles: dict, path
     kicks_at = {}
     for k in run.get("kicks", []):
         kicks_at.setdefault(k["tick"], []).append(k["who"])
+    events_at = {e["tick"]: e for e in run.get("events", [])}
+    shout, stacks = None, 0
     ff = subprocess.Popen(
         ["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}",
          "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "18", str(path)],
@@ -964,6 +1044,10 @@ def render_town_clip(run: dict, world: Image.Image, pls: dict, tiles: dict, path
             for who in kicks_at[tick + 1]:
                 flash[who] = i
                 count += 1
+        if sub == 0 and tick + 1 in events_at:
+            e = events_at[tick + 1]
+            shout = ("STACKED!" if e["what"] == "stacked" else f"{e['who'].upper()} KNOCKED IT OVER", i)
+            stacks += e["what"] == "stacked"
         canvas = base.copy()
         d = ImageDraw.Draw(canvas)
         things = []
@@ -981,15 +1065,22 @@ def render_town_clip(run: dict, world: Image.Image, pls: dict, tiles: dict, path
             u, v = (ax + (bx - ax) * t) * GRID / 100, (ay + (by - ay) * t) * GRID / 100
             speed = math.hypot(bx - ax, by - ay)
             things.append((u + v, "block", None, u, v, min(8, speed * 2)))
+        for k_, ((ax, ay, al), (bx, by, bl)) in enumerate(zip(a.get("_boxes", []), b.get("_boxes", []))):
+            u, v = (ax + (bx - ax) * t) * GRID / 100, (ay + (by - ay) * t) * GRID / 100
+            speed = math.hypot(bx - ax, by - ay)
+            things.append((u + v + 0.01 * bl, "block", None, u, v, (0 if bl else min(8, speed * 2), bl)))
         labels = []
         for _, kind, c, u, v, extra in sorted(things, key=lambda x: x[0]):
             x, y = iso_xy(u, v, math.pi / 4, 0.5)
             fx, fy = int(ox + x), int(oy + y)
             if kind == "block":
-                hop = int(abs(math.sin(i * 0.9)) * extra)
-                d.ellipse([fx - 8, fy - 3, fx + 8, fy + 3], fill=(14, 12, 20))
+                bounce, level = extra if isinstance(extra, tuple) else (extra, 0)
+                hop = int(abs(math.sin(i * 0.9)) * bounce)
+                if not level:
+                    d.ellipse([fx - 8, fy - 3, fx + 8, fy + 3], fill=(14, 12, 20))
                 blk = tiles["block"]
-                canvas.paste(blk, (fx - blk.width // 2, fy - blk.height + 4 - hop), blk)
+                lift = level * 13                         # a stacked box sits one box-height up
+                canvas.paste(blk, (fx - blk.width // 2, fy - blk.height + 4 - hop - lift), blk)
                 continue
             ax_, ay_ = feet(extra)
             d.ellipse([fx - 9, fy - 3, fx + 9, fy + 3], fill=(14, 12, 20))
@@ -1005,7 +1096,10 @@ def render_town_clip(run: dict, world: Image.Image, pls: dict, tiles: dict, path
                 outlined(d, (lx * 2, ly * 2 - 28 - (i - flash[c["name"]]) * 2), "KICK!", f_kick,
                          fill=(255, 214, 110), anchor="mb")
         outlined(d, (28, 22), f"TICK {tick + 1} / {run['ticks']}", f_hud)
-        outlined(d, (W - 28, 22), f"kicks: {count}", f_hud, fill=(255, 214, 110), anchor="ra")
+        outlined(d, (W - 28, 22), f"kicks: {count}" + (f"   stacks: {stacks}" if run.get("boxes") else ""), f_hud,
+                 fill=(255, 214, 110), anchor="ra")
+        if shout and i - shout[1] < 3 * FPS:
+            outlined(d, (700, 170), shout[0], font(44), fill=(255, 214, 110), anchor="mm")   # inside both Short crops
         ff.stdin.write(big.convert("RGB").tobytes())
     ff.stdin.close()
     if ff.wait() != 0:

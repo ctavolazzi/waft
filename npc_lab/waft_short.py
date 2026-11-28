@@ -46,8 +46,12 @@ STICKERS = HERE / "stickers"          # Unsplash photos cut out as stickers (cre
 # a hard cut to a full-screen photo after the line, with its sound (CT: "all of a sudden it cuts to a sad cat
 # and the sad violin sound plays")
 CUTAWAY = {"and I was unsuccessful.": ("photos/sad_cat.jpg", "violin", 2.7)}
+if EPISODE >= 3:
+    CUTAWAY["knocked it over."] = ("photos/shocked_dog.jpg", "boom", 1.6)
 # stickers that fly in over the picture on a line
 STICKER_ON = {"It gave me one.": "shocked_dog", "Zero conversations.": "confused_dog", "kicks.": "soccer_dog"}
+if EPISODE >= 3:
+    STICKER_ON = {"kicks.": "soccer_dog", "So did they do it?": "confused_dog", "Anyway.": "sad_cat"}
 # name: (file, start s, length s, peak)
 REAL = {
     "explosion": ("Explosion_10.ogg", 0.0, 2.2, 0.9),
@@ -62,9 +66,89 @@ REAL = {
 # block to kick around"). Every number in a line is read from a run's own record, never typed in.
 FLAT = HERE / "runs" / "seed7" / "video.mp4"
 BLOCK = HERE / "runs" / "seed7" / "block" / "town.mp4"
+BOXES = HERE / "runs" / "seed7" / "boxes" / "town.mp4"
+GAMEPLAY = BOXES if EPISODE >= 3 else BLOCK            # the little guys underneath: this episode's run
+
+
+def intro_beats() -> list:
+    """The same every video (CT: "I do like that it's like a familiar intro"); his words."""
+    return [
+        ("This is WAFT.", ("intro", 1.0, 150), ["boom"], [], "on", {"WAFT"}),
+        ("WAFT hatches agents from an egg", ("intro", 12.6, 150), ["crack"], ["pop"], "on", {"egg"}),
+        ("and levels them up to AI demigod.", ("intro", 30.0, 300), ["riser"], ["airhorn"], "on", {"demigod."}),
+        ("I built it on an ancient MacBook to test local AI,", ("intro", 37.0, 150), ["whoosh"], [], "on",
+         {"ancient"}),
+        ("and I was unsuccessful.", ("intro", 53.0, -1), ["scratch"], ["bruh"], "off", {"unsuccessful."}),
+        ("So now I test it in public.", ("boxes" if EPISODE >= 3 else "block", 6.0, 301), ["boom"], [], "on",
+         {"public."}),
+    ]
+
+
+def build_beats_3() -> list:
+    """Episode 3 (CT, 2026-11-28): "Last video I told my WAFT agents to kick around a box. This time, I told
+    them to... stack two boxes?" and "Explain how this is being simulated in technically accurate detail but
+    also brainrotted". Every claim below is what the code does; every number is read from the run."""
+    run = json.loads((HERE / "runs" / "seed7" / "boxes" / "run.json").read_text())
+    s_ = run["summary"]
+    cur = s_["curiosity"]
+    stacks = [e for e in s_["events"] if e["what"] == "stacked"]
+    knocks = [e for e in s_["events"] if e["what"] == "knocked"]
+    say = lambda n: NUMBER_WORDS.get(n, str(n))
+    beats = intro_beats() + [
+        ("Last video, I told my WAFT agents to kick around a box.", ("block", 20.0, 301), ["@small"], [], "on",
+         {"box."}),
+        ("This time, I told them to stack two boxes.", ("boxes", 2.0, 301), ["@big"], [], "on", {"stack", "two"}),
+        ("Every tick, each agent loops. Observe. Decide. Act. Reflect.", ("boxes", 10.0, 301), ["@small"],
+         ["@sting"], "on", {"Observe.", "Decide.", "Act.", "Reflect."}),
+        ("Decide is a dice roll, weighted by personality.", ("boxes", 14.0, 301), ["@small"], [], "on", {"dice"}),
+        ("Curiosity over point six? Twenty percent chance to explore.", ("boxes", 16.0, 301), [], ["@sting"],
+         "on", {"six?", "explore."}),
+        ("Explore? Walk thirty percent closer to a box.", ("boxes", 18.0, 301), ["@small"], [], "on",
+         {"thirty"}),
+        ("Within four units? Kick.", ("boxes", 21.0, 301), [], ["@big"], "on", {"kick."}),
+        ("Boxes lose fifteen percent speed per tick.", ("boxes", 23.0, 301), ["@small"],
+         [], "on", {"fifteen"}),
+        ("Fast box hits still box? Stack. My rule, not theirs.", ("boxes", 25.0, 301), [], ["@big"], "on",
+         {"Stack.", "rule,"}),
+        ("So did they do it?", ("boxes", 30.0, 301), ["@small"], [], "on", {"it?"}),
+        (f"{run['ticks']} ticks. {s_['kicks']} kicks.", ("boxes", 34.0, 301), ["@big"], [], "on",
+         {f"{s_['kicks']}"}),
+    ]
+    if stacks:
+        st = stacks[0]
+        beats.append((f"{say(len(stacks)).capitalize()} stack{'s' if len(stacks) != 1 else ''}. Tick {st['tick']}.",
+                      ("boxes", st["tick"] * 3 / 24 + 0.5, 301, "hold"), ["@big"], [], "on", {"stack.", "stacks."}))
+        if cur.get(st["who"], 1) <= 0.6:
+            beats.append((f"By {st['who']}. Who can't even explore.",
+                          ("boxes", st["tick"] * 3 / 24 + 0.5, 301, "hold"), [], ["@sting"], "on", {st["who"] + "."}))
+        later = [k for k in knocks if k["tick"] >= st["tick"]]
+        if later:
+            k = later[0]
+            most = max(cur, key=cur.get) == k["who"]
+            beats.append((f"{say(k['tick'] - st['tick']).capitalize()} ticks later, {k['who']}"
+                          f"{', the most curious one,' if most else ''} knocked it over.",
+                          ("boxes", k["tick"] * 3 / 24 - 0.2, 301), [], [], "off", {k["who"] + ",", "over."}))
+    else:
+        beats.append(("Zero stacks.", ("boxes", 30.0, 301), [], ["@sting"], "off", {"Zero"}))
+    beats += [
+        ("No plan. Just dice and friction.", ("boxes", 40.0, 301), ["@small"], [], "on",
+         {"dice", "friction."}),
+        ("Give my agents their next task. Comment below.", ("boxes", 44.0, 301), ["@big"], [], "on",
+         {"task.", "Comment"}),
+        ("I also wrote a novel. WAFT didn't.", ("intro", 100.5, 150), ["@small"], [], "on", {"novel.", "didn't."}),
+        ("Surviving the Singularity. Link in my bio.", ("book", 0, 0), ["chaching"], [], "on",
+         {"Surviving", "Singularity."}),
+        ("Anyway.", ("black", 0, 0), [], ["foghorn"], "off", {"Anyway."}),
+        # a sign-off never used before (videos/waft-series.md in _workbench keeps the list)
+        ("Thank you for watching, and watch out for the Beatles.", ("boxes", 46.0, 301), ["@small"], [], "on",
+         {"Beatles."}),
+    ]
+    return beats
 
 
 def build_beats() -> list:
+    if EPISODE >= 3:
+        return build_beats_3()
     """(line, (picture, start s, crop x), effects in, effects out, music, yellow words)."""
     flat = json.loads((HERE / "runs" / "seed7" / "run.json").read_text())["measured"]
     blk = json.loads((HERE / "runs" / "seed7" / "block" / "run.json").read_text())["summary"]
@@ -514,7 +598,15 @@ def main():
                            "-crf", "21", str(raw)], stdin=subprocess.PIPE)
     # the isometric episode's town footage only (it starts after 26.8 s of intro and runs 30 s),
     # cut to its own file so the loop never reaches the episode's cards
-    bottom = frames_from(BLOCK, 0.0, n_total, "crop=700:560:290:120", (W, H - BOT_Y), loop=True)
+    bottom_start = 0.0
+    if EPISODE >= 3:
+        run3 = json.loads((HERE / "runs" / "seed7" / "boxes" / "run.json").read_text())
+        knock = [e for e in run3["summary"]["events"] if e["what"] == "knocked"]
+        line = next((b for b in plan if b["line"].endswith("knocked it over.")), None)
+        if knock and line:
+            clip_len = run3["summary"]["render"]["seconds"]
+            bottom_start = (knock[0]["tick"] * 3 / 24 - line["start"] - 0.4) % clip_len
+    bottom = frames_from(GAMEPLAY, bottom_start, n_total, "crop=700:560:290:120", (W, H - BOT_Y), loop=True)
     hit_frames = {}
     for t, s in hits:
         f0 = int(t * FPS)
@@ -526,13 +618,17 @@ def main():
         n = int(round((b["start"] + b["dur"]) * FPS)) - int(round(b["start"] * FPS))
         f_start = int(round(b["start"] * FPS))
         src = b["src"]
-        videos = {"intro": INTRO, "flat": FLAT, "block": BLOCK}
+        videos = {"intro": INTRO, "flat": FLAT, "block": BLOCK, "boxes": BOXES}
         if src[0] in ("book", "black"):
             top = None
         else:
             view = (f"crop=1280:640:0:0,scale={W}:-2:flags=neighbor,pad={W}:{TOP_H}:0:(oh-ih)/2:color=0x0c0a10"
                     if src[2] < 0 else f"crop=979:624:{src[2]}:0")      # crop x < 0: fit the whole frame
-            top = frames_from(videos[src[0]], src[1], n, view, (W, TOP_H), loop=True)
+            held = len(src) > 3 and src[3] == "hold"              # a still: nothing after this moment leaks in
+            top = frames_from(videos[src[0]], src[1], 1 if held else n, view, (W, TOP_H), loop=True)
+            if held:
+                still = next(top)
+                top = iter([still] * n)
         chunks = caption_chunks(b["line"], max(1, int(len(b["vo"]) / SR * FPS)))
         frozen = None
         vo_frames = int(len(b["vo"]) / SR * FPS) + 3
@@ -598,7 +694,7 @@ def main():
                 d.text((W / 2, TOP_H / 2), "ANYWAY.", font=font(170), fill=WHITE, anchor="mm",
                        stroke_width=14, stroke_fill=INK)
             ff.stdin.write(canvas.tobytes())
-            if b["line"].endswith("kicks.") and i == n - 6:
+            if b["line"].startswith(("One stack", "33 kicks")) and i == n - 6:
                 cover = canvas.copy()
     ff.stdin.close()
     if ff.wait() != 0:
