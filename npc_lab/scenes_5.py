@@ -338,7 +338,7 @@ def panel(name: str, i: int, n: int, ctx: dict) -> Image.Image:
         d.line([(0, 760), (W, 300)], fill=INK, width=8)
         cyc = (p * 1.6) % 1.0                          # push up slowly, roll back fast
         up = cyc / 0.8 if cyc < 0.8 else 1 - (cyc - 0.8) / 0.2
-        x = 180 + 600 * up
+        x = 180 + 480 * up
         y = 760 - (760 - 300) * x / W
         r_ = 95
         bx = x + 120
@@ -347,11 +347,11 @@ def panel(name: str, i: int, n: int, ctx: dict) -> Image.Image:
         d.ellipse([bx - r_, by - r_, bx + r_, by + r_], fill=(150, 145, 140), outline=INK, width=8)
         d.line([bx, by, bx + r_ * 0.8 * math.cos(math.radians(ang)), by + r_ * 0.8 * math.sin(math.radians(ang))],
                fill=(90, 85, 80), width=8)
-        put(img, one("east", i // 3 if cyc < 0.8 else None, 6), x, y + 10)
+        put(img, one("east", i // 3 if cyc < 0.8 else None, 5), x, y + 10)
         chip(d, W / 2, 90, "ONE MUST IMAGINE THEONE HAPPY", F(48), fg=YELLOW)
         if ctx.get("code"):
-            chip(d, W / 2, 190, 'experience["type"] = "positive"', F(40, "mono"), fg=(120, 255, 140))
-            chip(d, W / 2, 270, "WILL TO LIVE: 100. ALWAYS.", F(40), bg=GREEN)
+            chip(d, W / 2, 170, 'experience["type"] = "positive"', F(38, "mono"), fg=(120, 255, 140))
+            chip(d, W / 2, 238, "WILL TO LIVE: 100. ALWAYS.", F(38), bg=GREEN)
         return img
     if name == "news":                               # the study (coverage: TokenPost, CryptoBriefing, Nov 2026)
         img = plane((40, 40, 60))
@@ -584,7 +584,7 @@ def panel(name: str, i: int, n: int, ctx: dict) -> Image.Image:
         st, mx = r["after"]["stamina"], r["after"]["stamina_max"]
         stamina_bar(d, 140, 60, 940, st / mx, f"STAMINA {st:.0f}")
         chip(d, W / 2, 190, f"CYCLE {r['cycle']}: learn_skill", F(40, "mono"), fg=(120, 255, 140))
-        put(img, one("south", i // 2), W / 2 + rng.randint(-4, 4), 790)
+        put(img, one("south", i // 2, 8), W / 2 + rng.randint(-4, 4), 800)
         if p > 0.4:
             sweat(d, W / 2 + 110, 470, i)
         notes = ctx["notes"]

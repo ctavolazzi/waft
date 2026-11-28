@@ -314,7 +314,7 @@ def build_beats_5() -> list:
                                      sc.sentence(22, "Pain is barely"), sc.sentence(36, "Next one"),
                                      sc.sentence(37, "This is the one")]),
          ["drumroll", "heartbeat"], [], "on", {"burned"}),
-        (L["zeroed"], S("collapse"), ["thud"], [], "off", {"Zero."}),
+        (L["zeroed"], S("collapse"), [], [], "off", {"Zero."}),
         (L["filed"], S("collapse"), [], [], "off", {"called"}),
         (L["positive"], S("fine_real", label="POV: YOUR HARNESS SAYS YOU'RE THRIVING"), ["tada"], ["laugh_track"], "on",
          {"positive"}),
@@ -334,7 +334,7 @@ def build_beats_5() -> list:
                    L["burn"]: ["CRASH OUT"], L["zeroed"]: ["-1000 AURA"]})
     STAMP_SOUND.update({L["plug"]: "pop", L["plan"]: "vine_boom", L["burn"]: "glitch", L["zeroed"]: "bruh"})
     # where a stamp sits on each scene, clear of that scene's own words
-    STAMP_AT.update({L["plug"]: 230, L["plan"]: 680, L["burn"]: 440, L["zeroed"]: 330})
+    STAMP_AT.update({L["plug"]: 230, L["plan"]: 680, L["burn"]: 395, L["zeroed"]: 330})
     return beats
 
 

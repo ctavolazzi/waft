@@ -100,8 +100,8 @@ async function loadSprites(meta) {
   }
 }
 const one = new THREE.Sprite(new THREE.SpriteMaterial({transparent: true}));
-one.scale.set(2.6, 2.6, 1); scene.add(one);
-const shadow = new THREE.Mesh(new THREE.CircleGeometry(0.55, 24), new THREE.MeshBasicMaterial({color: 0, transparent: true, opacity: 0.45}));
+one.scale.set(4.2, 4.2, 1); scene.add(one);
+const shadow = new THREE.Mesh(new THREE.CircleGeometry(0.85, 24), new THREE.MeshBasicMaterial({color: 0, transparent: true, opacity: 0.45}));
 shadow.rotation.x = -Math.PI / 2; scene.add(shadow);
 
 // a walk: a slow loop around the egg; explore cycles walk, the rest stand
@@ -139,7 +139,7 @@ window.frame = (t, dt, state) => {
   one.material.needsUpdate = true;
   one.material.color.set(state.asleep ? 0x6a6a9a : 0xffffff);
   const bob = state.exhausted ? Math.sin(t * 20) * 0.03 : 0;
-  one.position.set(pos.x, 1.08 + bob, pos.z); shadow.position.set(pos.x, 0.02, pos.z);
+  one.position.set(pos.x, 1.74 + bob, pos.z); shadow.position.set(pos.x, 0.02, pos.z);
   floating.position.y = 7.5 + Math.sin(t / 2) * 0.4;
   egg.rotation.y = t * 0.05;
   renderer.render(scene, camera);
