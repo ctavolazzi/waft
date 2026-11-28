@@ -407,16 +407,35 @@ def main():
     n_total = int(total * FPS)
     print(f"timeline {total:.1f} s, {len(plan)} beats")
 
-    # ---- audio
-    mix = np.zeros(int(total * SR) + SR)
+    # ---- audio: three stems at set levels (CT: "The sound effects are in some cases louder than the voiceover")
+    n_s = int(total * SR) + SR
+    vo, fx, mus = np.zeros(n_s), np.zeros(n_s), np.zeros(n_s)
     music = music_loop(int(total * 150 / 60) + 8)
     hits = []                                              # (time, strength) for the picture to shake on
+    VO_RMS = 0.10                                          # every line is set to the same loudness
+    FX_CLEAR, FX_UNDER = -6.0, -12.0                       # effects vs voice, in dB: between lines, and over speech
 
-    def put(x, sec, gain):
+    def loudest(x, win=0.1):
+        w = int(win * SR)
+        return max(float(np.sqrt(np.mean(x[i:i + w] ** 2))) for i in range(0, max(1, len(x) - w), w // 2)) or 1e-9
+
+    def put(stem, x, sec):
         i = int(sec * SR)
-        mix[i:i + len(x)] += x[:max(0, len(mix) - i)] * gain
+        stem[i:i + len(x)] += x[:max(0, len(stem) - i)]
 
-    mus = np.zeros_like(mix)
+    for b in plan:
+        line = b["vo"] / (np.sqrt(np.mean(b["vo"][np.abs(b["vo"]) > 0.01] ** 2)) or 1) * VO_RMS
+        put(vo, line, b["start"] + 0.06)
+    for b in plan:
+        events = [(s_, b["start"]) for s_ in b["fx_in"]] + \
+                 [(s_, b["start"] + len(b["vo"]) / SR + 0.05) for s_ in b["fx_out"]]
+        for s_, when in events:
+            x = bank[s_]
+            i0 = int(when * SR)
+            over = np.any(np.abs(vo[i0:i0 + len(x)]) > 0.02)
+            target = VO_RMS * 10 ** ((FX_UNDER if over else FX_CLEAR) / 20)
+            put(fx, x * target / loudest(x), when)
+            hits.append((when, 1.0 if s_ in ("boom", "explosion", "airhorn", "foghorn") else 0.4))
     for b in plan:
         i0, i1 = int(b["start"] * SR), int((b["start"] + b["dur"]) * SR)
         if b["music"] == "on":
@@ -425,17 +444,27 @@ def main():
             stop = min(i1 - i0, int(0.25 * SR))
             seg = music[i0:i0 + stop * 2:2][:stop] * np.linspace(1, 0, stop)
             mus[i0:i0 + len(seg)] = seg
-    mix += mus * 0.32
-    for b in plan:
-        put(b["vo"], b["start"] + 0.06, 1.0)
-        for s in b["fx_in"]:
-            put(bank[s], b["start"], 0.55)
-            hits.append((b["start"], 1.0 if s in ("boom", "explosion", "airhorn", "foghorn") else 0.4))
-        for s in b["fx_out"]:
-            when = b["start"] + len(b["vo"]) / SR + 0.05
-            put(bank[s], when, 0.55)
-            hits.append((when, 1.0 if s in ("boom", "explosion", "airhorn", "foghorn") else 0.4))
-    mix = np.tanh(mix * 1.1) * 0.9
+    # the music and the effects duck while the voice talks (an envelope follower on the voice)
+    k = int(0.04 * SR)
+    talk = np.convolve((np.abs(vo) > 0.01).astype(float), np.ones(k) / k, mode="same").clip(0, 1)
+    mus *= VO_RMS * 10 ** (-14 / 20) / (np.sqrt(np.mean(music ** 2)) or 1)        # bed 14 dB under the voice
+    mus *= 1 - 0.55 * talk                                                       # and about 7 dB more under speech
+    fx *= 1 - 0.35 * talk
+    mix = vo + fx + mus
+    peak = np.max(np.abs(mix)) or 1
+    if peak > 0.95:
+        mix *= 0.95 / peak
+
+    # measure it: effects vs voice, in 400 ms windows
+    w = int(0.4 * SR)
+    db = lambda x: 20 * np.log10(max(float(np.sqrt(np.mean(x ** 2))), 1e-9))
+    windows = [(db(vo[i:i + w]), db(fx[i:i + w])) for i in range(0, n_s - w, w // 2)]
+    voiced = [v for v, f in windows if v > -40]
+    median_vo = float(np.median(voiced))
+    worst_over = max(f - v for v, f in windows if v > median_vo - 6)      # windows with real speech in them
+    loudest_fx = max(f for v, f in windows) - median_vo
+    print(f"levels: effects over speech at most {worst_over:+.1f} dB vs the voice; "
+          f"loudest effect {loudest_fx:+.1f} dB vs the voice's median")
     wav = OUT / "mix.wav"
     with wave.open(str(wav), "wb") as w:
         w.setnchannels(1)
